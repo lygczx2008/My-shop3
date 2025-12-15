@@ -1,0 +1,95 @@
+{
+  "environment": "cloud1-5gx7973w470e3dad",
+  "functions": [
+    "testGoodsQuery",
+    "goodsManager"
+  ],
+  "metrics": {
+    "performance": {
+      "responseTime": {
+        "threshold": 5000,
+        "unit": "ms"
+      },
+      "errorRate": {
+        "threshold": 5,
+        "unit": "%"
+      },
+      "memoryUsage": {
+        "threshold": 200,
+        "unit": "MB"
+      }
+    },
+    "business": {
+      "dailyCalls": {
+        "target": 1000,
+        "alertThreshold": 50
+      },
+      "successRate": {
+        "target": 99,
+        "alertThreshold": 95
+      }
+    }
+  },
+  "alerts": {
+    "channels": [
+      "console",
+      "webhook",
+      "email"
+    ],
+    "cooldown": 300,
+    "escalation": {
+      "level1": {
+        "threshold": 3,
+        "recipients": [
+          "developer"
+        ]
+      },
+      "level2": {
+        "threshold": 10,
+        "recipients": [
+          "teamlead",
+          "devops"
+        ]
+      }
+    }
+  },
+  "healthChecks": [
+    {
+      "name": "testGoodsQuery",
+      "endpoint": "testGoodsQuery",
+      "checkInterval": 60000,
+      "timeout": 10000,
+      "expectedResponse": {
+        "code": 0
+      },
+      "retries": 3
+    },
+    {
+      "name": "goodsManager",
+      "endpoint": "goodsManager",
+      "checkInterval": 60000,
+      "timeout": 10000,
+      "expectedResponse": {
+        "success": true
+      },
+      "retries": 3
+    }
+  ],
+  "rollback": {
+    "backupDir": "D:\\My shop3\\backups\\cloudfunctions",
+    "rollbackSteps": [
+      "停止当前云函数",
+      "恢复备份版本",
+      "重新部署云函数",
+      "验证功能正常",
+      "通知相关团队"
+    ],
+    "validationTests": [
+      "testGoodsQuery.getGoodsList",
+      "testGoodsQuery.getGoodsDetail",
+      "goodsManager.getGoodsList"
+    ]
+  },
+  "createdAt": "2025-12-08T02:08:45.375Z",
+  "version": "1.0.0"
+}

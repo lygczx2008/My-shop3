@@ -1,0 +1,366 @@
+/* 评价编写页面样式 */
+
+page {
+  background-color: #F5F5F5;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 页面标题 */
+.page-header {
+  background: #FFFFFF;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.page-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  text-align: center;
+}
+
+/* 商品信息 */
+.product-section {
+  background: #FFFFFF;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 20rpx;
+}
+
+.product-info {
+  display: flex;
+}
+
+.product-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+  background: #F8F8F8;
+  border: 1rpx solid #E0E0E0;
+}
+
+.product-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-name {
+  font-size: 28rpx;
+  color: #333333;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-bottom: 8rpx;
+}
+
+.product-spec {
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 8rpx;
+}
+
+.product-price {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #FF4400;
+}
+
+/* 评分 */
+.rating-section {
+  background: #FFFFFF;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.section-desc {
+  font-size: 22rpx;
+  color: #999999;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.rating-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+/* 兼容旧样式 */
+.rating-stars {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+/* 兼容旧样式 */
+.star {
+  font-size: 48rpx;
+  color: #ccc;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.star.active {
+  color: #FFD700;
+  text-shadow: 0 2rpx 8rpx rgba(255, 215, 0, 0.3);
+}
+
+.star:active {
+  transform: scale(1.2);
+}
+
+.rating-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 评价内容 */
+.content-section {
+  background: #FFFFFF;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 20rpx;
+  position: relative;
+}
+
+.review-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  font-size: 26rpx;
+  color: #333333;
+  line-height: 1.5;
+  resize: none;
+  box-sizing: border-box;
+  margin-bottom: 12rpx;
+}
+
+.content-count {
+  font-size: 22rpx;
+  color: #999999;
+  text-align: right;
+  display: block;
+}
+
+/* 图片上传 */
+.image-section {
+  background: #FFFFFF;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 20rpx;
+}
+
+.image-list {
+  display: flex;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+/* 已上传图片 */
+.image-item {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+  border: 1rpx solid #E0E0E0;
+  background: #F8F8F8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uploaded-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.delete-image {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: fadeIn 0.3s ease 0.1s forwards;
+}
+
+.delete-image:active {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.1);
+}
+
+.delete-icon {
+  color: #FFFFFF;
+  font-size: 20rpx;
+  font-weight: bold;
+}
+
+/* 上传按钮 */
+.upload-btn {
+  width: 150rpx;
+  height: 150rpx;
+  border: 2rpx dashed #E0E0E0;
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #F8F8F8;
+  transition: all 0.3s ease;
+}
+
+.upload-btn:active {
+  background: #E0E0E0;
+  border-color: #CCCCCC;
+}
+
+.upload-icon {
+  font-size: 48rpx;
+  color: #CCCCCC;
+  margin-bottom: 8rpx;
+}
+
+.upload-text {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+/* 提交按钮 */
+.submit-section {
+  padding: 0 20rpx 40rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #FF4400 0%, #FF6B35 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 25rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  box-shadow: 0 4rpx 16rpx rgba(255, 68, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.submit-btn:active {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF4400 100%);
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(255, 68, 0, 0.1);
+}
+
+.submit-btn:disabled {
+  background: #CCCCCC;
+  box-shadow: none;
+  transform: none;
+  color: #FFFFFF;
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .product-section,
+  .rating-section,
+  .content-section,
+  .image-section {
+    margin: 10rpx;
+    padding: 20rpx;
+  }
+  
+  .rating-stars {
+    gap: 16rpx;
+  }
+  
+  .star {
+    font-size: 40rpx;
+  }
+  
+  .image-item,
+  .upload-btn {
+    width: 130rpx;
+    height: 130rpx;
+  }
+  
+  .submit-section {
+    padding: 0 10rpx 30rpx;
+  }
+}
+
+@media (max-width: 320px) {
+  .product-image {
+    width: 100rpx;
+    height: 100rpx;
+  }
+  
+  .rating-stars {
+    gap: 12rpx;
+  }
+  
+  .star {
+    font-size: 36rpx;
+  }
+  
+  .image-item,
+  .upload-btn {
+    width: 110rpx;
+    height: 110rpx;
+  }
+  
+  .upload-icon {
+    font-size: 40rpx;
+  }
+  
+  .upload-text {
+    font-size: 20rpx;
+  }
+}

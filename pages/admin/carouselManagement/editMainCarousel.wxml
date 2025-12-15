@@ -1,0 +1,91 @@
+<!-- 编辑轮播图页面 -->
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-left" bindtap="goBack">
+      <icon type="back" size="24" color="#333333"></icon>
+    </view>
+    <text class="page-title">{{isEdit ? '编辑轮播图' : '新增轮播图'}}</text>
+    <view class="header-right"></view>
+  </view>
+
+  <!-- 轮播图编辑区域 -->
+  <view class="edit-form">
+    <!-- 轮播图标题 -->
+    <view class="form-item">
+      <text class="form-label">轮播图标题</text>
+      <input class="form-input" 
+             placeholder="请输入轮播图标题" 
+             value="{{carousel.title}}" 
+             bindinput="onTitleChange"></input>
+    </view>
+
+    <!-- 轮播图描述 -->
+    <view class="form-item">
+      <text class="form-label">轮播图描述</text>
+      <textarea class="form-textarea" 
+                placeholder="请输入轮播图描述" 
+                value="{{carousel.description}}" 
+                bindinput="onDescriptionChange" 
+                auto-height="true" 
+                maxlength="200"></textarea>
+    </view>
+
+    <!-- 轮播图图片 -->
+    <view class="form-item">
+      <view class="form-label-row">
+        <text class="form-label">轮播图图片</text>
+        <button class="validate-image-btn" bindtap="manualValidateImage" wx:if="{{carousel.imageUrl}}">
+          <text class="validate-btn-text">验证尺寸</text>
+        </button>
+      </view>
+      <view class="image-uploader">
+        <view class="uploader-area" bindtap="chooseImage">
+          <image class="preview-image" 
+                 src="{{carousel.imageUrl}}" 
+                 mode="aspectFill" 
+                 binderror="onImageError"></image>
+          <view class="uploader-overlay">
+            <text class="uploader-text">{{carousel.imageUrl ? '更换图片' : '上传图片'}}</text>
+          </view>
+        </view>
+        <text class="uploader-tip">尺寸要求：严格2:1比例（如1080×540px），系统将自动验证</text>
+      </view>
+    </view>
+
+    <!-- 轮播图排序 -->
+    <view class="form-item">
+      <text class="form-label">轮播图排序</text>
+      <view class="order-control">
+        <button class="order-btn" bindtap="decreaseOrder" disabled="{{carousel.order <= 1}}">-</button>
+        <input class="order-input" 
+               type="number" 
+               placeholder="1" 
+               value="{{carousel.order}}" 
+               bindinput="onOrderChange"
+               min="1"
+               step="1"
+               confirm-type="done"></input>
+        <button class="order-btn" bindtap="increaseOrder">+</button>
+      </view>
+    </view>
+
+    <!-- 轮播图状态 -->
+    <view class="form-item">
+      <view class="status-row">
+        <text class="form-label">轮播图状态</text>
+        <view class="status-text-wrapper {{carousel.isActive ? 'status-active' : 'status-inactive'}}">
+          <text class="status-text">{{carousel.isActive ? '已启用' : '已禁用'}}</text>
+        </view>
+        <switch checked="{{carousel.isActive}}" 
+                bindchange="onStatusChange" 
+                color="#FF4400"></switch>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作区域 -->
+  <view class="bottom-actions">
+    <button class="save-btn" bindtap="saveCarousel">保存</button>
+  </view>
+</view>

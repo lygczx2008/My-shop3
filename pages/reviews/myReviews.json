@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "我的评价",
+  "navigationBarTextStyle": "white",
+  "navigationBarBackgroundColor": "#FF4400",
+  "backgroundColor": "#F5F5F5",
+  "usingComponents": {
+    "star-rating": "/components/star-rating/star-rating"
+  }
+}

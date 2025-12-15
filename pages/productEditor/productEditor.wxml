@@ -1,0 +1,284 @@
+<!--productEditor.wxml - 商品编辑页面-->
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="header">
+    <view class="header-content">
+      <text class="back-btn" bindtap="goBack">
+        <text class="iconfont icon-back"></text>
+      </text>
+      <text class="header-title">{{mode === 'add' ? '添加商品' : mode === 'edit' ? '编辑商品' : '商品详情'}}</text>
+      <view class="header-actions" wx:if="{{mode !== 'view'}}">
+        <button class="save-btn" bindtap="saveProduct" disabled="{{isSaving}}">
+          {{isSaving ? '保存中...' : '保存'}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主内容区域 -->
+  <scroll-view class="content" scroll-y="true">
+    <!-- 基本信息 -->
+    <view class="section">
+      <view class="section-title">基本信息</view>
+      
+      <view class="form-group">
+        <text class="form-label required">商品名称 *</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入商品名称" 
+          value="{{formData.name}}"
+          bindinput="onNameInput"
+          maxlength="100"
+          disabled="{{mode === 'view'}}"
+        />
+        <text class="form-hint">{{formData.name.length}}/100</text>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label required">商品分类 *</text>
+        <view class="category-selector" bindtap="showCategoryPicker" disabled="{{mode === 'view'}}">
+          <text class="category-text {{!formData.category ? 'placeholder' : ''}}">
+            {{formData.category || '请选择商品分类'}}
+          </text>
+          <text class="iconfont icon-arrow"></text>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label required">SKU编码 *</text>
+        <input 
+          class="form-input" 
+          placeholder="自动生成或手动输入" 
+          value="{{formData.sku}}"
+          bindinput="onSkuInput"
+          maxlength="50"
+          disabled="{{mode === 'view'}}"
+        />
+        <text class="form-hint">用于库存管理的唯一编码</text>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">商品描述</text>
+        <textarea 
+          class="form-textarea" 
+          placeholder="请输入商品描述信息" 
+          value="{{formData.description}}"
+          bindinput="onDescriptionInput"
+          maxlength="500"
+          disabled="{{mode === 'view'}}"
+          auto-height
+        />
+        <text class="form-hint">{{formData.description.length}}/500</text>
+      </view>
+    </view>
+
+    <!-- 价格库存 -->
+    <view class="section">
+      <view class="section-title">价格库存</view>
+      
+      <view class="form-group">
+        <text class="form-label required">销售价格 *</text>
+        <view class="price-input-wrapper">
+          <text class="price-symbol">¥</text>
+          <input 
+            class="price-input" 
+            type="digit"
+            placeholder="0.00" 
+            value="{{formData.price}}"
+            bindinput="onPriceInput"
+            disabled="{{mode === 'view'}}"
+          />
+        </view>
+        <text class="form-hint">请输入商品销售价格</text>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">原价</text>
+        <view class="price-input-wrapper">
+          <text class="price-symbol">¥</text>
+          <input 
+            class="price-input" 
+            type="digit"
+            placeholder="0.00" 
+            value="{{formData.originalPrice}}"
+            bindinput="onOriginalPriceInput"
+            disabled="{{mode === 'view'}}"
+          />
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label required">库存数量 *</text>
+        <view class="stock-input-wrapper">
+          <button class="stock-btn" bindtap="decreaseStock" disabled="{{mode === 'view' || formData.stock <= 0}}">
+            <text class="iconfont icon-minus"></text>
+          </button>
+          <input 
+            class="stock-input" 
+            type="number"
+            value="{{formData.stock}}"
+            bindinput="onStockInput"
+            disabled="{{mode === 'view'}}"
+          />
+          <button class="stock-btn" bindtap="increaseStock" disabled="{{mode === 'view'}}">
+            <text class="iconfont icon-plus"></text>
+          </button>
+        </view>
+        <text class="form-hint">当前库存数量</text>
+      </view>
+    </view>
+
+    <!-- 商品图片 -->
+    <view class="section">
+      <view class="section-title">商品图片</view>
+      <text class="section-desc">最多上传9张图片，第一张为封面图</text>
+      
+      <view class="image-list">
+        <view class="image-item" wx:for="{{formData.images}}" wx:key="*this">
+          <image 
+            class="uploaded-image" 
+            src="{{item}}" 
+            mode="aspectFill"
+            bindtap="previewImage"
+            data-index="{{index}}"
+          />
+          <view class="image-actions" wx:if="{{mode !== 'view'}}">
+            <button class="image-btn delete" bindtap="deleteImage" data-index="{{index}}">
+              <text class="iconfont icon-delete"></text>
+            </button>
+          </view>
+          <view class="image-cover" wx:if="{{index === 0}}">
+            <text class="cover-text">封面</text>
+          </view>
+        </view>
+        
+        <view class="image-item upload" wx:if="{{formData.images.length < 9 && mode !== 'view'}}">
+          <button class="upload-btn" bindtap="chooseImage">
+            <text class="iconfont icon-camera"></text>
+            <text class="upload-text">上传图片</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商品属性 -->
+    <view class="section">
+      <view class="section-title">商品属性</view>
+      
+      <view class="attribute-list" wx:if="{{attributes.length > 0}}">
+        <view class="attribute-item" wx:for="{{attributes}}" wx:key="name">
+          <text class="attr-name">{{item.name}}</text>
+          <input 
+            class="attr-value" 
+            value="{{item.value}}"
+            bindinput="onAttributeInput"
+            data-index="{{index}}"
+            placeholder="请输入{{item.name}}"
+            disabled="{{mode === 'view'}}"
+          />
+        </view>
+      </view>
+      
+      <button class="add-attr-btn" wx:if="{{mode !== 'view'}}" bindtap="addAttribute">
+        <text class="iconfont icon-add"></text>
+        <text>添加属性</text>
+      </button>
+    </view>
+
+    <!-- 标签管理 -->
+    <view class="section">
+      <view class="section-title">商品标签</view>
+      
+      <view class="tag-list">
+        <view class="tag-item" wx:for="{{formData.tags}}" wx:key="*this">
+          <text class="tag-text">{{item}}</text>
+          <text class="tag-remove" bindtap="removeTag" data-index="{{index}}" wx:if="{{mode !== 'view'}}">×</text>
+        </view>
+        
+        <view class="tag-input-wrapper" wx:if="{{mode !== 'view'}}">
+          <input 
+            class="tag-input" 
+            placeholder="添加标签" 
+            value="{{tagInput}}"
+            bindinput="onTagInput"
+            bindconfirm="addTag"
+            maxlength="10"
+          />
+        </view>
+      </view>
+      
+      <text class="section-desc">按回车键添加标签，每个标签最多10个字符</text>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="bottom-placeholder"></view>
+  </scroll-view>
+
+  <!-- 分类选择器 -->
+  <view class="category-overlay {{showCategoryPicker ? 'show' : ''}}" bindtap="hideCategoryPicker">
+    <view class="category-picker" catchtap="">
+      <view class="picker-header">
+        <text class="picker-title">选择商品分类</text>
+        <text class="picker-close" bindtap="hideCategoryPicker">×</text>
+      </view>
+      
+      <scroll-view class="category-content" scroll-y="true">
+        <view class="category-list">
+          <view 
+            class="category-item {{selectedCategory === item ? 'selected' : ''}}" 
+            wx:for="{{categories}}" 
+            wx:key="id"
+            bindtap="selectCategory"
+            data-category="{{item}}"
+          >
+            <text class="category-name">{{item.name}}</text>
+            <text class="iconfont icon-check" wx:if="{{selectedCategory === item}}"></text>
+          </view>
+        </view>
+      </scroll-view>
+      
+      <view class="picker-footer">
+        <button class="confirm-btn" bindtap="confirmCategory">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 属性编辑弹窗 -->
+  <view class="attribute-overlay {{showAttributeModal ? 'show' : ''}}" bindtap="hideAttributeModal">
+    <view class="attribute-modal" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">添加属性</text>
+        <text class="modal-close" bindtap="hideAttributeModal">×</text>
+      </view>
+      
+      <view class="modal-content">
+        <view class="form-group">
+          <text class="form-label">属性名称</text>
+          <input 
+            class="form-input" 
+            placeholder="如：颜色、尺寸等" 
+            value="{{newAttribute.name}}"
+            bindinput="onAttributeNameInput"
+            maxlength="20"
+          />
+        </view>
+        
+        <view class="form-group">
+          <text class="form-label">属性值</text>
+          <input 
+            class="form-input" 
+            placeholder="属性对应的值" 
+            value="{{newAttribute.value}}"
+            bindinput="onAttributeValueInput"
+            maxlength="50"
+          />
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hideAttributeModal">取消</button>
+        <button class="confirm-btn" bindtap="confirmAttribute">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

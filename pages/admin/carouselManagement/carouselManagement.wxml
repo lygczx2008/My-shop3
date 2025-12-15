@@ -1,0 +1,130 @@
+<!-- 轮播图管理入口概览页面 -->
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-left" bindtap="goBack">
+      <icon type="back" size="24" color="#333333"></icon>
+    </view>
+    <text class="page-title">轮播图管理</text>
+    <view class="header-right"></view>
+  </view>
+
+  <!-- 统计概览区域 -->
+  <view class="stats-overview">
+    <view class="stat-card">
+      <text class="stat-label">轮播图总数</text>
+      <text class="stat-value">{{totalCarouselCount}}</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-label">已启用</text>
+      <text class="stat-value active">{{activeCarouselCount}}</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-label">已禁用</text>
+      <text class="stat-value inactive">{{inactiveCarouselCount}}</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-label">关联商品</text>
+      <text class="stat-value">{{relatedProductCount}}</text>
+    </view>
+  </view>
+
+  <!-- 最近更新轮播图 -->
+  <view class="recent-carousels">
+    <view class="section-header">
+      <text class="section-title">📅 最近更新</text>
+      <text class="section-more" bindtap="goToAllCarousels">查看全部</text>
+    </view>
+    <view class="recent-list">
+      <view class="recent-item" wx:for="{{recentCarousels}}" wx:key="_id" bindtap="goToEditCarousel" data-id="{{item._id}}">
+        <image class="recent-image" src="{{item.imageUrl || '/images/placehold.png'}}" mode="aspectFill"></image>
+        <view class="recent-info">
+          <text class="recent-title">{{item.title}}</text>
+          <text class="recent-meta">
+            <text class="recent-type">{{item.type === 'main' ? '主页' : '详情页'}}</text>
+            <text class="recent-status {{item.isActive ? 'active' : 'inactive'}}">
+              {{item.isActive ? '已启用' : '已禁用'}}
+            </text>
+            <text class="recent-time">{{formatTime(item.updateTime)}}</text>
+          </text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{recentCarousels.length === 0}}">
+      <text class="empty-text">暂无更新记录</text>
+    </view>
+  </view>
+
+  <!-- 轮播图分类入口 -->
+  <view class="carousel-categories">
+    <!-- 主页轮播图分类 -->
+    <view class="category-card main-carousel" bindtap="goToMainCarouselList">
+      <view class="category-header">
+        <text class="category-icon">📱</text>
+        <text class="category-title">主页轮播图</text>
+      </view>
+      <view class="category-stats">
+        <text class="stats-item">
+          <text class="stats-label">总数：</text>
+          <text class="stats-value">{{mainCarouselCount}}</text>
+        </text>
+        <text class="stats-item">
+          <text class="stats-label">启用：</text>
+          <text class="stats-value active">{{activeMainCarouselCount}}</text>
+        </text>
+      </view>
+      <view class="category-actions">
+        <button class="action-btn primary small" bindtap="addMainCarousel" catchtap="stopPropagation">新增轮播图</button>
+        <button class="action-btn secondary small" bindtap="goToMainCarouselList" catchtap="stopPropagation">管理全部</button>
+      </view>
+      <view class="category-footer">
+        <text class="footer-text">点击卡片进入主页轮播图管理</text>
+      </view>
+    </view>
+
+    <!-- 详情页轮播图分类 -->
+    <view class="category-card detail-carousel" bindtap="goToProductSelect">
+      <view class="category-header">
+        <text class="category-icon">🏷️</text>
+        <text class="category-title">详情页轮播图</text>
+      </view>
+      <view class="category-stats">
+        <text class="stats-item">
+          <text class="stats-label">关联商品：</text>
+          <text class="stats-value">{{relatedProductCount}}</text>
+        </text>
+      </view>
+      <view class="category-actions">
+        <button class="action-btn primary" bindtap="goToProductSelect" catchtap="stopPropagation">选择商品管理</button>
+      </view>
+      <view class="category-footer">
+        <text class="footer-text">点击卡片进入商品选择页面</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作快捷入口 -->
+  <view class="quick-actions">
+    <view class="section-header">
+      <text class="section-title">⚡ 快捷操作</text>
+    </view>
+    <view class="quick-actions-grid">
+      <view class="quick-action-item" bindtap="addMainCarousel">
+        <text class="quick-action-icon">➕</text>
+        <text class="quick-action-text">新增主页轮播图</text>
+      </view>
+      <view class="quick-action-item" bindtap="goToProductSelect">
+        <text class="quick-action-icon">🔗</text>
+        <text class="quick-action-text">管理详情页轮播图</text>
+      </view>
+      <view class="quick-action-item" bindtap="goToAllCarousels">
+        <text class="quick-action-icon">📋</text>
+        <text class="quick-action-text">查看全部轮播图</text>
+      </view>
+      <view class="quick-action-item" bindtap="goToCarouselSettings">
+        <text class="quick-action-icon">⚙️</text>
+        <text class="quick-action-text">轮播图设置</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,78 @@
+{
+  "planInfo": {
+    "planId": "rollback_1765161646218",
+    "environment": "cloud1-5gx7973w470e3dad",
+    "createdAt": "2025-12-08T02:40:46.218Z",
+    "version": "1.0.0"
+  },
+  "rollbackTriggers": [
+    "关键服务不可用或响应异常",
+    "数据一致性问题",
+    "性能严重下降",
+    "安全漏洞发现",
+    "业务功能异常"
+  ],
+  "rollbackSteps": [
+    {
+      "step": 1,
+      "name": "紧急响应",
+      "actions": [
+        "立即停止所有新请求",
+        "通知相关团队和用户",
+        "评估影响范围"
+      ],
+      "estimatedTime": "5分钟"
+    },
+    {
+      "step": 2,
+      "name": "备份当前状态",
+      "actions": [
+        "备份当前生产配置",
+        "记录错误日志",
+        "保存运行数据"
+      ],
+      "estimatedTime": "10分钟"
+    },
+    {
+      "step": 3,
+      "name": "执行回滚",
+      "actions": [
+        "使用备份脚本恢复到上一个稳定版本",
+        "验证回滚后的系统状态",
+        "确认所有服务正常"
+      ],
+      "estimatedTime": "15分钟"
+    },
+    {
+      "step": 4,
+      "name": "验证和恢复",
+      "actions": [
+        "执行功能验证测试",
+        "监控系统运行状态",
+        "恢复服务流量"
+      ],
+      "estimatedTime": "10分钟"
+    }
+  ],
+  "backupLocations": [
+    "backups/deployment/cloud1-5gx7973w470e3dad/2025-12-08T02-31-28",
+    "backups/cloudfunctions/2025-12-08T02-03-03-746Z",
+    "cloudbaserc-backup-before-fix.json"
+  ],
+  "rollbackCommands": {
+    "windows": "cd /d \"d:/My shop3\" && .\\rollback.sh",
+    "unix": "cd \"/d/My shop3\" && ./rollback.sh",
+    "script": "rollback.sh"
+  },
+  "contactInformation": {
+    "emergency": "技术支持团队",
+    "documentation": "DEPLOYMENT_SUMMARY.md",
+    "monitoring": "MONITORING_GUIDE.md"
+  },
+  "postRollbackValidation": [
+    "验证云函数调用成功率 > 99%",
+    "确认数据库连接正常",
+    "检查用户访问功能正常",
+    "监控性能指标在可接受范围"
+  ]
+}

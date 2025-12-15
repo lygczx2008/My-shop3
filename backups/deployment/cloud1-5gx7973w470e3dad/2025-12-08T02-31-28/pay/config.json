@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "openapi": [
+      "cloud.openapi.cloudpay.unifiedOrder",
+      "cloud.openapi.cloudpay.refund"
+    ],
+    "db": [
+      {
+        "resource": "orders",
+        "action": [
+          "collection.get",
+          "collection.update",
+          "collection.count"
+        ]
+      },
+      {
+        "resource": "goods",
+        "action": [
+          "collection.get",
+          "collection.update"
+        ]
+      },
+      {
+        "resource": "paymentLogs",
+        "action": [
+          "collection.add",
+          "collection.get",
+          "collection.count"
+        ]
+      }
+    ]
+  },
+  "environment": "cloud1-5gx7973w470e3dad",
+  "timeout": 20,
+  "memorySize": 256
+}

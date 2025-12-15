@@ -1,0 +1,85 @@
+<!--productManager.wxml - 商品管理系统主页面-->
+<view class="container">
+  <!-- Header -->
+  <view class="header">
+    <view class="title">商品管理</view>
+    <button class="add-btn" type="primary" bindtap="addProduct">新增商品</button>
+  </view>
+
+  <!-- Product List -->
+
+  <view class="product-list">
+    <view class="product-item" wx:for="{{products}}" wx:key="id">
+      <!-- Product Image -->
+      <view class="product-image-container">
+        <image class="product-image" src="{{item.images[0]}}" mode="aspectFit" binderror="onImageError" data-index="{{index}}">
+        </image>
+        <!-- Status Tag -->
+        <view class="status-tag {{item.status === 'active' ? 'on-sale' : 'off-sale'}}">
+          {{item.status === 'active' ? '上架' : '下架'}}
+        </view>
+      </view>
+
+      <!-- Product Info -->
+      <view class="product-info">
+        <view class="product-name">{{item.name}}</view>
+        
+        <view class="price-info">
+          <text class="current-price">¥{{item.price}}</text>
+          <text class="original-price" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+        </view>
+
+        <view class="stock-info">
+          <text>总库存: {{item.stock}} 件</text>
+        </view>
+
+        <!-- Operation Buttons -->
+        <view class="operation-buttons">
+          <button class="toggle-btn {{item.status === 'active' ? '' : 'default'}}" 
+                  bindtap="toggleProductStatus" 
+                  data-id="{{item.id}}"
+                  data-status="{{item.status}}">
+            {{item.status === 'active' ? '下架' : '上架'}}
+          </button>
+          <button class="edit-btn" 
+                  bindtap="editProduct" 
+                  data-id="{{item.id}}">编辑</button>
+          <button class="delete-btn" 
+                  type="warn" 
+                  bindtap="deleteProduct" 
+                  data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+    <!-- Loading More -->
+    <view class="load-more" wx:if="{{hasMore && !isLoading}}">
+      <text>加载更多</text>
+    </view>
+    <view class="no-more" wx:else>
+      <text>没有更多商品了</text>
+    </view>
+
+  <!-- Delete Confirm Modal -->
+  <view class="modal-mask {{showDeleteModal ? 'active' : ''}}"></view>
+  <view class="modal-content {{showDeleteModal ? 'active' : ''}}">
+    <view class="modal-title">删除确认</view>
+    <view class="modal-text">确定要删除此商品吗？删除后无法恢复。</view>
+    <view class="modal-buttons">
+      <button class="cancel-btn" bindtap="cancelDelete">取消</button>
+      <button class="confirm-btn" type="warn" bindtap="confirmDelete">确定</button>
+    </view>
+  </view>
+  
+  <!-- Status Change Confirm Modal -->
+  <view class="modal-mask {{showStatusModal ? 'active' : ''}}"></view>
+  <view class="modal-content light-bg {{showStatusModal ? 'active' : ''}}">
+    <view class="modal-title">操作确认</view>
+    <view class="modal-text">{{statusModalContent}}</view>
+    <view class="modal-buttons">
+      <button class="cancel-btn" bindtap="cancelStatusChange">取消</button>
+      <button class="confirm-btn" type="primary" bindtap="confirmStatusChange">确定</button>
+    </view>
+  </view>
+</view>

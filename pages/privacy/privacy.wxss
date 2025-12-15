@@ -1,0 +1,243 @@
+/* privacy.wxss - 隐私政策页面样式 */
+
+/* 全局样式 - 与个人中心保持一致 */
+page {
+  background-color: #F5F5F5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 页面标题 - 采用个人中心的标题样式 */
+.page-header {
+  background: #FFFFFF;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  display: block;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.last-update {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-top: 10rpx;
+}
+
+/* 隐私政策内容 - 采用个人中心的卡片式布局 */
+.privacy-content {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+/* 章节样式 - 与个人中心的列表项样式保持一致 */
+.section {
+  margin-bottom: 0;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+/* 章节标题 - 采用个人中心的功能项标题样式 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: all 0.3s ease;
+  background: #FFFFFF;
+}
+
+.section-header:last-child {
+  border-bottom: none;
+}
+
+.section-header:active {
+  background: #F8F8F8;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.section-arrow {
+  transition: all 0.3s ease;
+}
+
+/* 章节内容 - 优化文字排版 */
+.section-content {
+  padding: 20rpx 0 30rpx;
+  background: #FFFFFF;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.section-text {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.8;
+  white-space: pre-line;
+  text-align: justify;
+  letter-spacing: 0.5rpx;
+  word-break: break-word;
+}
+
+/* 底部信息 - 采用个人中心的底部样式 */
+.footer {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #999999;
+  line-height: 1.5;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 响应式设计 - 与个人中心保持一致 */
+@media (max-width: 320px) {
+  .page-header {
+    padding: 20rpx;
+  }
+  
+  .privacy-content,
+  .footer {
+    padding: 20rpx;
+  }
+  
+  .page-title {
+    font-size: 28rpx;
+    padding-bottom: 15rpx;
+    margin-bottom: 15rpx;
+  }
+  
+  .section-header {
+    padding: 20rpx 0;
+  }
+  
+  .section-title {
+    font-size: 26rpx;
+  }
+  
+  .section-text {
+    font-size: 24rpx;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 375px) {
+  .page-header {
+    padding: 25rpx;
+  }
+  
+  .privacy-content,
+  .footer {
+    padding: 25rpx;
+  }
+  
+  .page-title {
+    font-size: 30rpx;
+  }
+  
+  .section-title {
+    font-size: 27rpx;
+  }
+}
+
+@media (min-width: 768px) {
+  .privacy-content,
+  .page-header,
+  .footer {
+    padding: 40rpx;
+  }
+  
+  .page-title {
+    font-size: 36rpx;
+  }
+  
+  .section-title {
+    font-size: 30rpx;
+  }
+  
+  .section-text {
+    font-size: 28rpx;
+    line-height: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .privacy-content,
+  .page-header,
+  .footer {
+    max-width: 960rpx;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .page-title {
+    font-size: 38rpx;
+  }
+}
+
+/* 适配深色模式 - 与个人中心保持一致 */
+@media (prefers-color-scheme: dark) {
+  page {
+    background-color: #1a1a1a;
+  }
+  
+  .page-header,
+  .privacy-content,
+  .section-header,
+  .footer {
+    background-color: #2a2a2a;
+    border-color: #404040;
+  }
+  
+  .page-title,
+  .section-title {
+    color: #ffffff;
+  }
+  
+  .last-update,
+  .section-text,
+  .footer-text {
+    color: #b0b0b0;
+  }
+  
+  .section-header:active {
+    background-color: #333333;
+  }
+}

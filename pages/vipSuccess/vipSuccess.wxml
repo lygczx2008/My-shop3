@@ -1,0 +1,82 @@
+<!-- VIP开通成功页面 -->
+<view class="success-container">
+  <!-- 成功动画区域 -->
+  <view class="success-animation">
+    <view class="success-circle">
+      <view class="success-check">
+        <view class="check-mark"></view>
+      </view>
+    </view>
+    <text class="success-title">开通成功！</text>
+    <text class="success-subtitle">恭喜您成为尊贵的VIP会员</text>
+  </view>
+
+  <!-- 会员信息 -->
+  <view class="vip-info-section">
+    <view class="vip-card">
+      <view class="vip-header">
+        <icon type="star" size="32" color="#FFD700" class="vip-crown"></icon>
+        <text class="vip-level-name">{{vipPlan.name}}</text>
+      </view>
+      <view class="vip-details">
+        <view class="info-item">
+          <text class="info-label">会员等级</text>
+          <text class="info-value">{{vipPlan.name}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">有效期限</text>
+          <text class="info-value">1{{vipPlan.duration}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">专属折扣</text>
+          <text class="info-value discount">{{vipPlan.discount}}</text>
+        </view>
+        <view class="info-item highlight">
+          <text class="info-label">到期时间</text>
+          <text class="info-value">{{expireDate}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 权益说明 -->
+  <view class="benefits-section">
+    <text class="section-title">VIP专属权益</text>
+    <view class="benefits-list">
+      <view class="benefit-item">
+        <icon type="success" size="24" color="#FF4400" class="benefit-icon"></icon>
+        <view class="benefit-content">
+          <text class="benefit-name">购物折扣</text>
+          <text class="benefit-desc">享受专属会员折扣优惠</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <icon type="info" size="24" color="#FF4400" class="benefit-icon"></icon>
+        <view class="benefit-content">
+          <text class="benefit-name">专属优惠券</text>
+          <text class="benefit-desc">每月领取专属优惠券</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <icon type="location" size="24" color="#FF4400" class="benefit-icon"></icon>
+        <view class="benefit-content">
+          <text class="benefit-name">免运费特权</text>
+          <text class="benefit-desc">钻石会员全场免运费</text>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <icon type="success" size="24" color="#FF4400" class="benefit-icon"></icon>
+        <view class="benefit-content">
+          <text class="benefit-name">专属客服</text>
+          <text class="benefit-desc">优先接入专属客服</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions-section">
+    <button class="action-btn primary" bindtap="goToShopping">开始购物</button>
+    <button class="action-btn secondary" bindtap="viewBenefits">查看权益</button>
+  </view>
+</view>

@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/search/search",
+    "pages/productList/productList",
+    "pages/productDetail/productDetail",
+    "pages/chat/chat",
+    "pages/cart/cart",
+    "pages/checkout/checkout",
+    "pages/paymentResult/paymentResult",
+    "pages/paymentHistory/paymentHistory",
+    "pages/paymentQRCode/paymentQRCode",
+    "pages/paymentTest/paymentTest",
+    "pages/orders/orders",
+    "pages/profile/profile",
+    "pages/profile/profileEdit",
+    "pages/profile/vipDetail",
+    "pages/address/addressList",
+    "pages/address/addressEdit",
+    "pages/vip/index",
+    "pages/vipPayment/vipPayment",
+    "pages/vipSuccess/vipSuccess"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "U乐数码铺",
+    "navigationBarBackgroundColor": "#FF4400",
+    "backgroundColor": "#F5F5F5"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#FF4400",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/productList/productList",
+        "text": "商品"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "cloud": true,
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

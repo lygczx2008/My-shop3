@@ -1,0 +1,298 @@
+/* agreement.wxss - 用户协议页面样式 */
+
+/* 全局样式 - 与个人中心保持一致 */
+page {
+  background-color: #F5F5F5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 页面标题 - 采用个人中心的标题样式 */
+.page-header {
+  background: #FFFFFF;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  display: block;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.last-update {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-top: 10rpx;
+}
+
+/* 用户协议内容 - 采用个人中心的卡片式布局 */
+.agreement-content {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+/* 章节样式 - 与个人中心的列表项样式保持一致 */
+.section {
+  margin-bottom: 0;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+/* 章节标题 - 采用个人中心的功能项标题样式 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: all 0.3s ease;
+  background: #FFFFFF;
+}
+
+.section-header:last-child {
+  border-bottom: none;
+}
+
+.section-header:active {
+  background: #F8F8F8;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333333;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.section-arrow {
+  transition: all 0.3s ease;
+}
+
+/* 章节内容 - 优化文字排版 */
+.section-content {
+  padding: 20rpx 0 30rpx;
+  background: #FFFFFF;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.section-text {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.8;
+  white-space: pre-line;
+  text-align: justify;
+  letter-spacing: 0.5rpx;
+  word-break: break-word;
+}
+
+/* 已阅读并同意 - 样式 */
+.agreement-actions {
+  background: #FFFFFF;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  margin-bottom: 30rpx;
+}
+
+.agree-checkbox {
+  transform: scale(1.2);
+  margin-right: 10rpx;
+}
+
+.agree-text {
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 1.3;
+}
+
+.confirm-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #FF4400 0%, #FF6B35 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 25rpx;
+  padding: 25rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.confirm-btn:disabled {
+  background: #CCCCCC;
+  color: #FFFFFF;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 响应式设计 - 与个人中心保持一致 */
+@media (max-width: 320px) {
+  .page-header {
+    padding: 20rpx;
+  }
+  
+  .agreement-content,
+  .agreement-actions {
+    padding: 20rpx;
+  }
+  
+  .page-title {
+    font-size: 28rpx;
+    padding-bottom: 15rpx;
+    margin-bottom: 15rpx;
+  }
+  
+  .section-header {
+    padding: 20rpx 0;
+  }
+  
+  .section-title {
+    font-size: 26rpx;
+  }
+  
+  .section-text {
+    font-size: 24rpx;
+    line-height: 1.7;
+  }
+  
+  .agree-text {
+    font-size: 26rpx;
+  }
+  
+  .confirm-btn {
+    padding: 20rpx;
+    font-size: 26rpx;
+  }
+}
+
+@media (max-width: 375px) {
+  .page-header {
+    padding: 25rpx;
+  }
+  
+  .agreement-content,
+  .agreement-actions {
+    padding: 25rpx;
+  }
+  
+  .page-title {
+    font-size: 30rpx;
+  }
+  
+  .section-title {
+    font-size: 27rpx;
+  }
+}
+
+@media (min-width: 768px) {
+  .agreement-content,
+  .page-header,
+  .agreement-actions {
+    padding: 40rpx;
+  }
+  
+  .page-title {
+    font-size: 36rpx;
+  }
+  
+  .section-title {
+    font-size: 30rpx;
+  }
+  
+  .section-text {
+    font-size: 28rpx;
+    line-height: 2;
+  }
+  
+  .agree-text {
+    font-size: 30rpx;
+  }
+  
+  .confirm-btn {
+    padding: 30rpx;
+    font-size: 30rpx;
+  }
+}
+
+@media (min-width: 1024px) {
+  .agreement-content,
+  .page-header,
+  .agreement-actions {
+    max-width: 960rpx;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .page-title {
+    font-size: 38rpx;
+  }
+}
+
+/* 适配深色模式 - 与个人中心保持一致 */
+@media (prefers-color-scheme: dark) {
+  page {
+    background-color: #1a1a1a;
+  }
+  
+  .page-header,
+  .agreement-content,
+  .section-header,
+  .agreement-actions {
+    background-color: #2a2a2a;
+    border-color: #404040;
+  }
+  
+  .page-title,
+  .section-title,
+  .agree-text {
+    color: #ffffff;
+  }
+  
+  .last-update,
+  .section-text {
+    color: #b0b0b0;
+  }
+  
+  .section-header:active {
+    background-color: #333333;
+  }
+  
+  .confirm-btn {
+    background: linear-gradient(135deg, #FF4400 0%, #FF6B35 100%);
+    color: #ffffff;
+  }
+  
+  .confirm-btn:disabled {
+    background: #404040;
+    color: #808080;
+  }
+}

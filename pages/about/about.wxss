@@ -1,0 +1,286 @@
+/* about.wxss - 品牌介绍页样式 */
+
+/* 全局样式 */
+.about-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 顶部导航栏 */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  padding: 0 16px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left, .nav-right {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* 品牌信息 */
+.brand-info-section {
+  padding: 32px 20px;
+  background-color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.brand-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 8px;
+}
+
+.brand-slogan {
+  font-size: 14px;
+  color: #666666;
+  text-align: center;
+}
+
+/* 通用章节样式 */
+.section {
+  background-color: #ffffff;
+  margin-bottom: 16px;
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* 品牌故事 */
+.story-content {
+  line-height: 1.8;
+}
+
+.story-text {
+  font-size: 14px;
+  color: #666666;
+  text-indent: 2em;
+}
+
+/* 核心价值观 */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.value-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.value-item:active {
+  transform: scale(0.98);
+  background-color: #f0f0f0;
+}
+
+.value-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.value-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.value-desc {
+  font-size: 12px;
+  color: #666666;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 发展历程 */
+.timeline {
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline-item {
+  margin-bottom: 24px;
+  display: flex;
+}
+
+.timeline-year {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ff4400;
+  width: 60px;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 16px;
+}
+
+.timeline-content {
+  flex: 1;
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -28px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  background-color: #ff4400;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 1px #ff4400;
+  z-index: 2;
+}
+
+.timeline-line {
+  position: absolute;
+  left: -22px;
+  top: 18px;
+  width: 2px;
+  height: calc(100% + 12px);
+  background-color: #e5e5e5;
+  z-index: 1;
+}
+
+.timeline-item:last-child .timeline-line {
+  display: none;
+}
+
+.timeline-event {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.6;
+  background-color: #f9f9f9;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: block;
+}
+
+/* 品牌荣誉 */
+.honors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.honor-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.honor-item:active {
+  transform: scale(0.98);
+  background-color: #f0f0f0;
+}
+
+.honor-content {
+  flex: 1;
+  margin-right: 16px;
+}
+
+.honor-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.honor-desc {
+  font-size: 12px;
+  color: #999999;
+  display: block;
+}
+
+/* 底部信息 */
+.footer {
+  padding: 24px 20px;
+  text-align: center;
+  background-color: #ffffff;
+  margin-top: 16px;
+}
+
+.footer-text {
+  font-size: 12px;
+  color: #999999;
+}
+
+/* 响应式设计 */
+@media (min-width: 768px) {
+  .about-container {
+    max-width: 768px;
+    margin: 0 auto;
+  }
+  
+  .values-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .section {
+    padding: 24px 24px;
+  }
+  
+  .brand-info-section {
+    padding: 40px 24px;
+  }
+}
+
+@media (max-width: 375px) {
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .section {
+    padding: 16px 16px;
+  }
+  
+  .brand-info-section {
+    padding: 24px 16px;
+  }
+  
+  .brand-name {
+    font-size: 20px;
+  }
+}

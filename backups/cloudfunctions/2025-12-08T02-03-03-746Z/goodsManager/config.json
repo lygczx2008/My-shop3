@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "openapi": [],
+    "db": [
+      {
+        "resource": "products",
+        "action": [
+          "collection.add",
+          "collection.get",
+          "collection.update",
+          "collection.count"
+        ]
+      }
+    ]
+  }
+}

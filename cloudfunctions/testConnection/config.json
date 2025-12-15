@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "openapi": [],
+    "db": [
+      {
+        "resource": "goods",
+        "action": [
+          "collection.get",
+          "collection.count"
+        ]
+      },
+      {
+        "resource": "orders",
+        "action": [
+          "collection.get",
+          "collection.count"
+        ]
+      },
+      {
+        "resource": "userInfo",
+        "action": [
+          "collection.get",
+          "collection.count"
+        ]
+      }
+    ]
+  },
+  "environment": "cloud1-5gx7973w470e3dad",
+  "timeout": 10,
+  "memorySize": 128
+}

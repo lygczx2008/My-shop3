@@ -1,0 +1,73 @@
+<!-- about.wxml - 品牌介绍页 -->
+<view class="about-container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <icon type="back" size="24" color="#333333"></icon>
+    </view>
+    <text class="nav-title">品牌介绍</text>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 品牌信息 -->
+  <view class="brand-info-section">
+    <view class="brand-header">
+      <text class="brand-name">{{brandInfo.brandName}}</text>
+      <text class="brand-slogan">{{brandInfo.brandSlogan}}</text>
+    </view>
+  </view>
+
+  <!-- 品牌故事 -->
+  <view class="section">
+    <text class="section-title">品牌故事</text>
+    <view class="story-content">
+      <text class="story-text">{{brandInfo.brandStory}}</text>
+    </view>
+  </view>
+
+  <!-- 核心价值观 -->
+  <view class="section">
+    <text class="section-title">核心价值观</text>
+    <view class="values-grid">
+      <view class="value-item" wx:for="{{brandInfo.coreValues}}" wx:key="id">
+        <text class="value-icon">{{item.icon}}</text>
+        <text class="value-title">{{item.title}}</text>
+        <text class="value-desc">{{item.description}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 发展历程 -->
+  <view class="section">
+    <text class="section-title">发展历程</text>
+    <view class="timeline">
+      <view class="timeline-item" wx:for="{{brandInfo.developmentHistory}}" wx:key="year">
+        <view class="timeline-year">{{item.year}}</view>
+        <view class="timeline-content">
+          <view class="timeline-dot"></view>
+          <view class="timeline-line"></view>
+          <text class="timeline-event">{{item.event}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 品牌荣誉 -->
+  <view class="section">
+    <text class="section-title">品牌荣誉</text>
+    <view class="honors-list">
+      <view class="honor-item" wx:for="{{brandInfo.brandHonors}}" wx:key="id">
+        <view class="honor-content">
+          <text class="honor-title">{{item.title}}</text>
+          <text class="honor-desc">{{item.description}}</text>
+        </view>
+        <icon type="success" size="28" color="#FFD700"></icon>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer">
+    <text class="footer-text">© 2018-{{currentYear}} {{brandInfo.brandName}} 版权所有</text>
+  </view>
+</view>

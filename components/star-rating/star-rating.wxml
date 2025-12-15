@@ -1,0 +1,39 @@
+<!-- 星级评分组件 -->
+<view class="star-rating-container {{interactive ? 'interactive' : ''}}">
+  <!-- 评分数值显示 -->
+  <view wx:if="{{showScore}}" class="rating-score">
+    <text class="score-value">{{Math.floor(displayRating)}}</text>
+    <text class="score-decimal">.{{Math.round((displayRating - Math.floor(displayRating)) * 10)}}</text>
+  </view>
+  
+  <!-- 星星显示 -->
+  <view class="stars-container">
+    <view 
+      wx:for="{{stars}}" 
+      wx:key="index" 
+      class="star-wrapper"
+      bindtap="onStarTap"
+      data-index="{{item.index}}"
+    >
+      <!-- 黄色实心星星 -->
+      <view wx:if="{{item.filled && !item.half}}" class="star-icon star-filled" style="font-size: {{size}};">
+        <text class="star-text">★</text>
+      </view>
+      
+      <!-- 半星 -->
+      <view wx:elif="{{item.half}}" class="star-icon star-half" style="font-size: {{size}};">
+        <text class="star-text">★</text>
+      </view>
+      
+      <!-- 空心星星 -->
+      <view wx:else class="star-icon star-empty" style="font-size: {{size}};">
+        <text class="star-text">☆</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 无评分提示 -->
+  <view wx:if="{{rating === 0 || rating === null || rating === undefined}}" class="no-rating">
+    <text class="no-rating-text">暂无评分</text>
+  </view>
+</view>

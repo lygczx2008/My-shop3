@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "openapi": [
+      "database.collection.get",
+      "database.collection.add",
+      "database.collection.remove",
+      "database.collection.create"
+    ]
+  },
+  "triggers": [],
+  "environment": "cloud1-5gx7973w470e3dad",
+  "timeout": 20,
+  "memorySize": 256
+}

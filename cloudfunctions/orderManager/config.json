@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "openapi": [],
+    "db": [
+      {
+        "resource": "orders",
+        "action": [
+          "collection.add",
+          "collection.get", 
+          "collection.update",
+          "collection.count",
+          "collection.remove"
+        ]
+      },
+      {
+        "resource": "paymentLogs",
+        "action": [
+          "collection.add",
+          "collection.get",
+          "collection.count"
+        ]
+      },
+      {
+        "resource": "paymentErrors",
+        "action": [
+          "collection.add",
+          "collection.get",
+          "collection.update"
+        ]
+      }
+    ]
+  }
+}

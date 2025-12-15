@@ -1,0 +1,418 @@
+/* 客服聊天页面样式 */
+
+/* 容器样式 */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 聊天头部 */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: #ffffff;
+  border-bottom: 1rpx solid #e0e0e0;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.header-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+/* 聊天消息区域 */
+.chat-messages {
+  flex: 1;
+  padding: 20rpx 0;
+  overflow-y: auto;
+  background-color: #f5f5f5;
+}
+
+/* 系统消息 */
+.system-message {
+  display: flex;
+  justify-content: center;
+  margin: 20rpx 0;
+  padding: 0 20rpx;
+}
+
+.system-message text {
+  background-color: #e6e6e6;
+  color: #666666;
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+/* 消息项 */
+.message-item {
+  display: flex;
+  margin-bottom: 30rpx;
+  align-items: flex-end;
+  padding: 0 20rpx; /* 添加左右内边距，确保头像不会超出屏幕 */
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* 用户消息 */
+.user-message {
+  justify-content: flex-end;
+}
+
+.user-message-content {
+  display: flex;
+  align-items: flex-end;
+  gap: 15rpx;
+  justify-content: flex-end;
+  max-width: 100%; /* 确保内容不超出屏幕 */
+}
+
+/* 客服消息 */
+.service-message {
+  justify-content: flex-start;
+}
+
+.service-message-content {
+  display: flex;
+  align-items: flex-end;
+  gap: 15rpx;
+  justify-content: flex-start;
+  max-width: 100%; /* 确保内容不超出屏幕 */
+}
+
+/* 消息头像 */
+.message-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  flex-shrink: 0; /* 防止头像被压缩 */
+  object-fit: cover; /* 确保图片填充整个容器，保持比例 */
+  overflow: hidden;
+}
+
+/* 移除静态背景色，使用图片显示 */
+.user-avatar {
+  background-color: transparent;
+}
+
+.service-avatar {
+  background-color: transparent;
+}
+
+/* 确保头像在小屏幕上完整显示 */
+@media (max-width: 375px) {
+  .message-avatar {
+    width: 50rpx;
+    height: 50rpx;
+  }
+  
+  .user-message-content,
+  .service-message-content {
+    gap: 10rpx; /* 减小头像与消息气泡的间距 */
+  }
+}
+
+/* 消息气泡 */
+.message-bubble {
+  max-width: 70%;
+  padding: 20rpx 25rpx;
+  border-radius: 20rpx;
+  position: relative;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.user-bubble {
+  background-color: #4CAF50;
+  color: #ffffff;
+  border-bottom-right-radius: 8rpx;
+}
+
+.service-bubble {
+  background-color: #ffffff;
+  color: #333333;
+  border-bottom-left-radius: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 消息文本 */
+.message-text {
+  font-size: 28rpx;
+  line-height: 1.5;
+  display: block;
+}
+
+/* 消息图片 */
+.message-image {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12rpx;
+  margin: 10rpx 0;
+}
+
+/* 图片预览样式 */
+.preview-image {
+  max-width: 100%;
+  max-height: 80vh;
+  margin: 0 auto;
+  display: block;
+}
+
+/* 消息状态 */
+.message-status {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 5rpx;
+  text-align: right;
+}
+
+/* 输入区域 */
+.input-area {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: #ffffff;
+  border-top: 1rpx solid #e0e0e0;
+  box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 输入容器 */
+.input-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 15rpx;
+}
+
+/* 输入左侧区域（包含图标和输入框） */
+.input-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 15rpx;
+}
+
+/* 带上传按钮的输入框容器 */
+.input-with-upload {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* 消息输入框 */
+.message-input {
+  width: 100%;
+  height: 80rpx;
+  background-color: #f5f5f5;
+  border-radius: 40rpx;
+  padding: 0 80rpx 0 30rpx; /* 右侧预留上传按钮空间 */
+  font-size: 28rpx;
+  color: #333333;
+  border: none;
+  outline: none;
+}
+
+/* 嵌入输入框的图片上传按钮 */
+.embedded-upload-btn {
+  position: absolute;
+  right: 10rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42rpx; /* 直径缩小30%：60rpx * 0.7 = 42rpx */
+  height: 42rpx; /* 直径缩小30%：60rpx * 0.7 = 42rpx */
+  background-color: transparent;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  /* 添加醒目的圆圈标记 */
+  border: 4rpx solid #333333; /* 深黑色边框 */
+  box-shadow: 0 0 0 2rpx rgba(51, 51, 51, 0.2); /* 深黑色阴影 */
+}
+
+.embedded-upload-btn:active {
+  background-color: rgba(51, 51, 51, 0.1); /* 深黑色背景透明度 */
+  transform: translateY(-50%) scale(0.95);
+  box-shadow: 0 0 0 4rpx rgba(51, 51, 51, 0.3); /* 深黑色阴影 */
+}
+
+/* 上传按钮文字 */
+.upload-btn-text {
+  font-size: 24rpx; /* 文字大小相应缩小 */
+  font-weight: bold;
+  color: #333333; /* 深黑色文字 */
+  line-height: 1;
+  text-shadow: 0 0 2rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 发送按钮 */
+.send-btn {
+  width: 100rpx;
+  height: 80rpx;
+  background-color: #4CAF50;
+  color: #ffffff;
+  border: none;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.send-btn:disabled {
+  background-color: #cccccc;
+  color: #ffffff;
+}
+
+/* 图片预览区域 */
+.image-preview-area {
+  padding: 20rpx;
+  background-color: #fafafa;
+  border-top: 1rpx solid #e0e0e0;
+  border-bottom: 1rpx solid #e0e0e0;
+}
+
+/* 预览图片 */
+.preview-image {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 8rpx;
+  background-color: #ffffff;
+  margin-bottom: 20rpx;
+}
+
+/* 预览操作按钮区域 */
+.preview-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 15rpx;
+  margin-bottom: 20rpx;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+/* 预览按钮 */
+.preview-btn {
+  flex: 1;
+  min-width: 0;
+  padding: 0 20rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  border-radius: 35rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 取消按钮样式 */
+.cancel-btn {
+  background-color: #ffffff;
+  color: #666666;
+  border: 2rpx solid #e0e0e0;
+}
+
+/* 上传按钮样式 */
+.preview-actions .upload-btn {
+  background-color: #2196F3;
+  color: #ffffff;
+  border: none;
+  flex: 1.2;
+}
+
+/* 重新选择按钮样式 */
+.reselect-btn {
+  background-color: #FFC107;
+  color: #ffffff;
+  border: none;
+  flex: 1;
+}
+
+/* 上传进度显示 */
+.upload-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+/* 进度条 */
+.upload-progress progress {
+  width: 100%;
+  height: 20rpx;
+}
+
+/* 进度文本 */
+.progress-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 滚动条样式 */
+.chat-messages::-webkit-scrollbar {
+  width: 6rpx;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+  border-radius: 3rpx;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background-color: #c1c1c1;
+  border-radius: 3rpx;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background-color: #a8a8a8;
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .message-bubble {
+    max-width: 80%;
+  }
+  
+  .message-text {
+    font-size: 26rpx;
+  }
+  
+  .input-area {
+    padding: 15rpx 20rpx;
+  }
+}
+
+@media (min-width: 768px) {
+  .message-bubble {
+    max-width: 60%;
+  }
+  
+  .message-text {
+    font-size: 30rpx;
+  }
+}

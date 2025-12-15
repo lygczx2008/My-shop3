@@ -1,0 +1,40 @@
+{
+  "timestamp": "2025-12-08T07:50:53.826Z",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "resource": "goods",
+  "requiredActions": [
+    "collection.get",
+    "collection.add",
+    "collection.update",
+    "collection.count"
+  ],
+  "results": [
+    {
+      "function": "testGoodsQuery",
+      "valid": true,
+      "config": {
+        "environment": "cloud1-5gx7973w470e3dad",
+        "timeout": 20,
+        "memorySize": 256,
+        "permissions": 4
+      }
+    },
+    {
+      "function": "goodsManager",
+      "valid": true,
+      "config": {
+        "environment": "cloud1-5gx7973w470e3dad",
+        "timeout": 20,
+        "memorySize": 256,
+        "permissions": 4
+      }
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "valid": 2,
+    "invalid": 0,
+    "successRate": "100.0%",
+    "allValid": true
+  }
+}

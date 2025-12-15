@@ -1,0 +1,29 @@
+{
+  "timestamp": "2025-12-08T02:07:22.236Z",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "summary": {
+    "totalTests": 4,
+    "passedTests": 4,
+    "failedTests": 0,
+    "passRate": "100.00%"
+  },
+  "testResults": [
+    {
+      "testName": "查询商品列表",
+      "success": true
+    },
+    {
+      "testName": "查询商品详情",
+      "success": true
+    },
+    {
+      "testName": "按分类查询商品",
+      "success": true
+    },
+    {
+      "testName": "商品管理-查询列表",
+      "success": true
+    }
+  ],
+  "status": "所有测试通过"
+}

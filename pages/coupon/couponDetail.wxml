@@ -1,0 +1,81 @@
+<!-- 优惠券详情页面 -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">优惠券详情</text>
+  </view>
+
+  <!-- 优惠券详情卡片 -->
+  <view class="coupon-card" wx:if="{{coupon}}">
+    <!-- 优惠券顶部 -->
+    <view class="coupon-header">
+      <view class="coupon-amount-section">
+        <text class="amount-symbol">¥</text>
+        <text class="coupon-amount">{{coupon.amount}}</text>
+      </view>
+      <view class="coupon-info">
+        <text class="coupon-name">{{coupon.name}}</text>
+        <text class="coupon-condition" wx:if="{{coupon.condition > 0}}">满{{coupon.condition}}元可用</text>
+        <text class="coupon-condition" wx:else>无门槛使用</text>
+      </view>
+    </view>
+
+    <!-- 优惠券中部 -->
+    <view class="coupon-body">
+      <view class="coupon-desc">{{coupon.desc}}</view>
+      <view class="coupon-location">
+        <text class="location-icon">📍</text>
+        <text class="location-text">{{coupon.city === '全国' ? '全国通用' : coupon.city + '专享'}}</text>
+      </view>
+    </view>
+
+    <!-- 优惠券底部 -->
+    <view class="coupon-footer">
+      <view class="coupon-expire">
+        <text class="expire-label">有效期至：</text>
+        <text class="expire-date">{{coupon.expireDate}}</text>
+      </view>
+      <view class="coupon-status" wx:if="{{isExpired}}">
+        <text class="status-text">已过期</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">❌</text>
+    <text class="empty-text">优惠券不存在或已删除</text>
+  </view>
+
+  <!-- 使用说明 -->
+  <view class="usage-section" wx:if="{{coupon}}">
+    <view class="section-title">使用说明</view>
+    <view class="usage-list">
+      <view class="usage-item">
+        <text class="usage-icon">•</text>
+        <text class="usage-text">本优惠券仅可在指定城市使用</text>
+      </view>
+      <view class="usage-item">
+        <text class="usage-icon">•</text>
+        <text class="usage-text">每个订单限用一张优惠券</text>
+      </view>
+      <view class="usage-item">
+        <text class="usage-icon">•</text>
+        <text class="usage-text">优惠券不可叠加使用</text>
+      </view>
+      <view class="usage-item">
+        <text class="usage-icon">•</text>
+        <text class="usage-text">过期优惠券不可使用</text>
+      </view>
+      <view class="usage-item">
+        <text class="usage-icon">•</text>
+        <text class="usage-text">优惠券最终解释权归商家所有</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 返回按钮 -->
+  <view class="back-section">
+    <button class="back-btn" bindtap="goBack">返回列表</button>
+  </view>
+</view>

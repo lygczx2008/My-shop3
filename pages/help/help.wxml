@@ -1,0 +1,133 @@
+<!-- help.wxml - 帮助中心页面 -->
+<scroll-view class="container" scroll-y>
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-container">
+      <icon type="search" size="20" color="#999999" class="search-icon"></icon>
+      <input 
+        class="search-input" 
+        placeholder="搜索帮助内容" 
+        placeholder-class="search-placeholder" 
+        value="{{searchKeyword}}" 
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+      <view class="search-clear" wx:if="{{searchKeyword}}" bindtap="clearSearch">
+        <icon type="clear" size="16" color="#999999"></icon>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="search-results" wx:if="{{showSearchResults}}">
+    <text class="results-title">搜索结果 ({{searchResults.length}})</text>
+    <view class="result-list">
+      <view class="result-item" wx:for="{{searchResults}}" wx:key="id">
+        <view class="result-header">
+          <text class="result-category">{{item.category}}</text>
+        </view>
+        <text class="result-title">{{item.title}}</text>
+        <text class="result-content">{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 帮助分类 -->
+  <view class="categories-section" wx:if="{{!showSearchResults}}">
+    <text class="section-title">帮助分类</text>
+    <view class="categories-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToCategoryDetail" data-category-id="{{item.id}}">
+        <view class="category-icon">{{item.icon}}</view>
+        <text class="category-name">{{item.name}}</text>
+        <text class="category-count">{{item.items.length}}个问题</text>
+        <icon type="arrow" size="16" color="#999999" class="category-arrow"></icon>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 分类详情 -->
+  <view class="category-detail" wx:if="{{selectedCategory}}">
+    <view class="category-detail-header">
+      <text class="category-detail-title">{{selectedCategory.name}}</text>
+      <icon type="back" size="24" color="#333333" bindtap="goBackToCategories"></icon>
+    </view>
+    
+    <view class="category-items">
+      <view class="category-item-detail" wx:for="{{selectedCategory.items}}" wx:key="id" bindtap="toggleItemExpanded" data-item-id="{{item.id}}">
+        <view class="item-header">
+          <text class="item-title">{{item.title}}</text>
+          <icon 
+            type="{{expandedItemId === item.id ? 'arrowup' : 'arrowdown'}}" 
+            size="16" 
+            color="#999999" 
+            class="item-arrow"
+          />
+        </view>
+        <view class="item-content" wx:if="{{expandedItemId === item.id}}">
+          <text class="item-text">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 常见问题 -->
+  <view class="faq-section" wx:if="{{!showSearchResults}}">
+    <text class="section-title">常见问题</text>
+    <view class="faq-list">
+      <view class="faq-item" wx:for="{{faqs}}" wx:key="id">
+        <view class="faq-header" bindtap="toggleFaqExpanded" data-id="{{item.id}}">
+          <text class="faq-title">{{item.title}}</text>
+          <icon 
+            type="{{expandedFaqId === item.id ? 'arrowup' : 'arrowdown'}}" 
+            size="16" 
+            color="#999999" 
+            class="faq-arrow"
+          />
+        </view>
+        <view class="faq-content" wx:if="{{expandedFaqId === item.id}}">
+          <text class="faq-text">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系支持 -->
+  <view class="support-section" wx:if="{{!showSearchResults}}">
+    <text class="section-title">联系支持</text>
+    <view class="support-list">
+      <view class="support-item" bindtap="contactService">
+        <view class="support-left">
+          <icon type="info" size="24" color="#666666" class="support-icon"></icon>
+          <view class="support-info">
+            <text class="support-name">在线客服</text>
+            <text class="support-desc">工作日 9:00-18:00</text>
+          </view>
+        </view>
+        <icon type="arrow" size="16" color="#999999"></icon>
+      </view>
+      
+      <view class="support-item" bindtap="makePhoneCall">
+        <view class="support-left">
+          <icon type="success" size="24" color="#666666" class="support-icon"></icon>
+          <view class="support-info">
+            <text class="support-name">电话客服</text>
+            <text class="support-desc">400-123-4567</text>
+          </view>
+        </view>
+        <icon type="arrow" size="16" color="#999999"></icon>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer" wx:if="{{!showSearchResults}}">
+    <text class="footer-text">如有其他问题，欢迎随时联系我们</text>
+    <view class="footer-links">
+      <text class="footer-link" bindtap="goToAbout">关于我们</text>
+      <text class="footer-divider">|</text>
+      <text class="footer-link" bindtap="goToPrivacy">隐私政策</text>
+      <text class="footer-divider">|</text>
+      <text class="footer-link" bindtap="goToAgreement">用户协议</text>
+    </view>
+  </view>
+</scroll-view>

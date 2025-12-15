@@ -1,0 +1,243 @@
+<!--结算页面-->
+<scroll-view class="container" scroll-y>
+  <!-- 收货地址 -->
+  <view class="address-section">
+    <view class="address-header">
+      <view class="address-title-wrapper">
+        <text class="address-title">收货地址</text>
+      </view>
+      <view class="address-actions-wrapper">
+        <button class="edit-btn" bindtap="toEditAddress">编辑</button>
+      </view>
+    </view>
+    
+    <!-- 默认地址标记 -->
+    <view class="default-tag" wx:if="{{address && address.isDefault}}">默认</view>
+    
+    <view class="address-content" wx:if="{{address}}" bindtap="selectAddress">
+      <!-- 地址信息 -->
+      <view class="address-info">
+        <view class="address-top">
+          <text class="contact-name" wx:if="{{address.name}}">{{address.name}}</text>
+          <text class="contact-phone" wx:if="{{address.phone}}">{{address.phone}}</text>
+        </view>
+        <text class="detail-address" wx:if="{{address.province && address.city && address.district && address.address}}">{{address.province}}{{address.city}}{{address.district}}{{address.address}}</text>
+        <text class="missing-info" wx:if="{{!address.province || !address.city || !address.district || !address.address}}">地址信息不完整</text>
+        <text class="postal-code" wx:if="{{address.postalCode}}">邮编：{{address.postalCode}}</text>
+      </view>
+    </view>
+    
+    <view class="no-address" wx:else bindtap="selectAddress">
+      <view class="no-address-content">
+        <icon type="info" size="20" color="#FF4400"></icon>
+        <text class="no-address-text">请选择收货地址</text>
+        <icon type="arrow" size="16" color="#999999"></icon>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="products-section">
+    <view class="section-title">商品清单</view>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{isEmpty}}">
+      <image src="/images/empty-cart.png" class="empty-image"></image>
+      <text class="empty-text">购物车为空</text>
+      <button class="empty-btn" bindtap="goToHome">去首页</button>
+    </view>
+    
+    <!-- 骨架屏 -->
+    <view class="skeleton-container" wx:if="{{showSkeleton}}">
+      <view class="skeleton-item" wx:for="{{[1, 2, 3]}}" wx:key="*this">
+        <view class="skeleton-image"></view>
+        <view class="skeleton-info">
+          <view class="skeleton-name"></view>
+          <view class="skeleton-specs">
+            <view class="skeleton-spec"></view>
+            <view class="skeleton-spec"></view>
+          </view>
+          <view class="skeleton-footer">
+            <view class="skeleton-price"></view>
+            <view class="skeleton-quantity"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 实际商品列表 -->
+    <view class="product-list" wx:if="{{!showSkeleton && !isEmpty}}">
+      <view class="product-item" wx:for="{{orderData.products}}" wx:key="productId" bindtap="goToProductDetail" data-product-id="{{item.productId}}" data-index="{{index}}">
+        <view class="product-image-container">
+          <image src="{{item.image}}" class="product-image" mode="aspectFill" wx:if="{{item.image && item.image !== '/images/placehold.png'}}" binderror="onProductImageError" data-index="{{index}}"></image>
+          <view class="product-image-placeholder" wx:else>
+            <!-- 优雅的占位图设计 -->
+            <view class="placeholder-icon"></view>
+            <view class="placeholder-text">商品图片</view>
+          </view>
+        </view>
+        
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          
+          <view class="product-specs">
+            <text class="spec">{{item.capacity}}</text>
+            <text class="spec">{{item.interface}}</text>
+          </view>
+          
+          <view class="product-footer">
+            <text class="product-price">¥{{item.price}}</text>
+            <text class="product-quantity">×{{item.quantity}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 配送信息 -->
+  <view class="delivery-section">
+    <view class="delivery-item">
+      <text class="delivery-label">配送方式</text>
+      <text class="delivery-value">普通快递</text>
+    </view>
+    
+    <view class="delivery-item">
+      <text class="delivery-label">预计送达</text>
+      <text class="delivery-value">{{estimatedDelivery}}</text>
+    </view>
+  </view>
+
+  <!-- 支付方式 -->
+  <view class="payment-section">
+    <view class="section-title">支付方式</view>
+    
+    <view class="payment-methods">
+      <view class="payment-item {{paymentMethod === 'wechat' ? 'active' : ''}}" bindtap="selectPaymentMethod" data-method="wechat">
+        <view class="payment-icon wechat-icon">
+          <text class="payment-icon-text">微</text>
+        </view>
+        <text class="payment-name">微信支付</text>
+        <icon type="{{paymentMethod === 'wechat' ? 'success' : 'circle'}}" size="20" color="{{paymentMethod === 'wechat' ? '#FF4400' : '#999999'}}"></icon>
+      </view>
+      
+      <view class="payment-item {{paymentMethod === 'alipay' ? 'active' : ''}}" bindtap="selectPaymentMethod" data-method="alipay">
+        <view class="payment-icon alipay-icon">
+          <text class="payment-icon-text">支</text>
+        </view>
+        <text class="payment-name">支付宝</text>
+        <icon type="{{paymentMethod === 'alipay' ? 'success' : 'circle'}}" size="20" color="{{paymentMethod === 'alipay' ? '#1677FF' : '#999999'}}"></icon>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单备注 -->
+  <view class="remark-section">
+    <view class="section-title">订单备注</view>
+    <textarea class="remark-input" placeholder="请输入备注信息（选填）" value="{{remark}}" bindinput="onRemarkInput" maxlength="200"></textarea>
+    <text class="remark-count">{{remark.length}}/200</text>
+  </view>
+
+  <!-- 费用明细 -->
+  <view class="cost-section">
+    <view class="cost-item">
+      <text class="cost-label">商品金额</text>
+      <text class="cost-value">¥{{orderData.totalAmount}}</text>
+    </view>
+    
+    <view class="cost-item">
+      <text class="cost-label">运费</text>
+      <text class="cost-value {{shippingFee === 0 ? 'text-primary' : ''}}">{{shippingFee === 0 ? '免运费' : '¥' + shippingFee}}</text>
+    </view>
+    
+    <view class="cost-item discount" wx:if="{{discountAmount > 0}}">
+      <text class="cost-label">优惠金额</text>
+      <text class="cost-value">-¥{{discountAmount}}</text>
+    </view>
+    
+    <view class="cost-total">
+      <text class="total-label">实付金额</text>
+      <text class="total-value">¥{{actualAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 服务协议 -->
+  <view class="agreement-section">
+    <label class="agreement-label">
+      <checkbox value="agreement" checked="{{agreed}}" bindchange="onAgreementChange" color="#FF4400"></checkbox>
+      <text class="agreement-text">我已阅读并同意</text>
+      <text class="agreement-link" bindtap="showAgreement">《购买须知》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link" bindtap="showPrivacy">《隐私政策》</text>
+    </label>
+  </view>
+</scroll-view>
+
+<!-- 底部提交栏 -->
+<view class="submit-bar">
+  <view class="submit-info">
+    <text class="submit-total">合计：</text>
+    <text class="submit-amount">¥{{actualAmount}}</text>
+  </view>
+  
+  <button class="submit-btn {{!canSubmit ? 'disabled' : ''}}" bindtap="submitOrder" disabled="{{!canSubmit}}">
+    {{paymentMethod === 'wechat' ? '微信支付' : paymentMethod === 'alipay' ? '支付宝支付' : '提交订单'}}
+  </button>
+</view>
+
+<!-- 协议弹窗 -->
+<view class="agreement-modal {{showAgreementModal ? 'show' : ''}}" bindtap="hideAgreementModal">
+  <scroll-view class="agreement-content" scroll-y catchtap="stopPropagation">
+    <view class="agreement-header">
+      <text>{{agreementType === 'purchase' ? '购买须知' : '隐私政策'}}</text>
+      <icon type="clear" size="20" bindtap="hideAgreementModal"></icon>
+    </view>
+    
+    <view class="agreement-body">
+      <view wx:if="{{agreementType === 'purchase'}}">
+        <text class="agreement-section-title">购买须知</text>
+        <text class="agreement-section-content">
+1. 商品质量保证：本店所有商品均为正品，提供7天无理由退换货服务。
+
+2. 发货说明：下单后24小时内发货，正常情况下3-5天送达。
+
+3. 价格说明：商品价格可能因促销活动有所变动，以订单提交时的价格为准。
+
+4. 库存说明：商品库存实时更新，如遇库存不足将及时通知。
+
+5. 售后服务：提供一年质保，质量问题免费维修或更换。
+
+6. 发票说明：如需发票，请在下单时备注或联系客服。
+
+7. 物流说明：支持全国大部分地区配送，偏远地区可能需要额外运费。
+
+8. 退换货说明：7天内无理由退换，商品需保持原包装完好。
+        </text>
+      </view>
+      
+      <view wx:else>
+        <text class="agreement-section-title">隐私政策</text>
+        <text class="agreement-section-content">
+1. 信息收集：我们仅收集为完成交易所必需的个人信息。
+
+2. 信息使用：个人信息仅用于订单处理、配送和客户服务。
+
+3. 信息保护：采用行业标准的安全措施保护您的个人信息。
+
+4. 信息共享：未经您的同意，不会向第三方分享您的个人信息。
+
+5. Cookie使用：使用Cookie改善用户体验，可选择性关闭。
+
+6. 数据存储：您的数据存储在安全的云服务器中。
+
+7. 权利说明：您有权访问、修改或删除您的个人信息。
+
+8. 联系方式：如有隐私相关问题，请联系我们的客服。
+        </text>
+      </view>
+    </view>
+    
+    <view class="agreement-footer">
+      <button class="agree-btn" bindtap="hideAgreementModal">我已阅读</button>
+    </view>
+  </scroll-view>
+</view>

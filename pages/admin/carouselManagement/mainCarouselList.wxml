@@ -1,0 +1,234 @@
+<!-- 主页轮播图列表页面 -->
+<view class="container" bindtap="onTap">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <!-- 返回按钮 -->
+    <view class="back-btn" bindtap="goBack">
+      <icon type="back" size="24" color="#333333"></icon>
+    </view>
+    
+    <!-- 标题区域 -->
+    <view class="header-content">
+      <!-- 标题文本 -->
+      <view class="title-section">
+        <text class="page-title">主页轮播图列表</text>
+      </view>
+      
+      <!-- 按钮区域 -->
+      <view class="button-section">
+        <button class="category-btn" bindtap="toggleCategoryManager">
+          <text class="category-btn-text">分类管理</text>
+        </button>
+        <button class="add-btn" bindtap="showCategorySelect">
+          <text class="add-btn-text">+ 新增</text>
+        </button>
+        <button class="validate-btn" bindtap="validateAllBanners">
+          <text class="validate-btn-text">验证尺寸</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类管理弹窗 -->
+  <view class="category-manager-popup {{showCategoryManager ? 'show' : ''}}" catchtap="stopPropagation">
+    <view class="popup-content">
+      <view class="popup-header">
+        <text class="popup-title">分类管理</text>
+        <view class="popup-close" bindtap="toggleCategoryManager">×</view>
+      </view>
+      <scroll-view class="popup-scroll-view" 
+                   scroll-y="true" 
+                   refresher-enabled="true" 
+                   refresher-triggered="{{refresherTriggered}}" 
+                   refresher-threshold="100" 
+                   refresher-default-style="black" 
+                   bindrefresherpulling="onRefresherPulling" 
+                   bindrefresherrefresh="onRefresherRefresh" 
+                   bindrefresherrestore="onRefresherRestore" 
+                   bindrefresherabort="onRefresherAbort">
+        <view class="popup-body">
+          <view class="drag-list">
+            <view class="drag-item" wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" 
+                  bindtouchstart="touchStart" 
+                  bindtouchmove="touchMove" 
+                  bindtouchend="touchEnd">
+              <view class="drag-handle">⋮⋮</view>
+              <view class="drag-content">{{item.name}}</view>
+              <view class="drag-actions">
+                <button class="drag-btn edit-btn" bindtap="editCategory" data-id="{{item.id}}">编辑</button>
+                <button class="drag-btn delete-btn" bindtap="deleteCategory" data-id="{{item.id}}">删除</button>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      
+      <!-- 新增分类按钮 - 底部居中布局 -->
+      <view class="popup-footer">
+        <button class="add-category-btn" bindtap="addNewCategory">+ 新增分类</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 自定义新增分类弹窗 -->
+  <view class="custom-modal {{showAddCategoryModal ? 'show' : ''}}" catchtap="hideAddCategoryModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">新增分类</text>
+      </view>
+      <view class="modal-body">
+        <input class="category-input" 
+               placeholder="请输入分类名称" 
+               placeholder-style="color: #999999" 
+               bindinput="onCategoryInput" 
+               value="{{newCategoryName}}" 
+               maxlength="20" 
+               focus="{{focusInput}}">
+        </input>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel-btn" bindtap="hideAddCategoryModal">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="confirmAddCategory">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类选择弹窗 -->
+  <view class="category-select-popup {{showCategorySelect ? 'show' : ''}}" catchtap="stopPropagation">
+    <view class="popup-content">
+      <view class="popup-header">
+        <text class="popup-title">选择分类</text>
+        <view class="popup-close" bindtap="closeCategorySelect">×</view>
+      </view>
+      <view class="popup-body">
+        <view class="category-list">
+          <view class="category-item" wx:for="{{categories}}" wx:key="id" 
+                bindtap="selectCategory" data-id="{{item.id}}">
+            <text class="category-name">{{item.name}}</text>
+            <text class="category-count">({{item.count}}/5)</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 轮播图分类卡片列表 -->
+  <view class="carousel-category-container">
+    <view class="category-grid">
+      <!-- 分类卡片 -->
+      <view class="category-card {{!category.isActive ? 'disabled' : ''}}" 
+            wx:for="{{categories}}" wx:key="id"
+            data-id="{{category.id}}"
+            data-index="{{index}}">
+        
+        <!-- 移除左上角重复分类标签 -->
+        
+        <!-- 右上角更多按钮 -->
+        <view class="card-actions">
+          <view class="action-menu" bindtap="toggleCardMenu" data-category-id="{{category.id}}">
+            <text class="menu-icon">⋮</text>
+          </view>
+          <view class="menu-dropdown {{activeCardMenu === category.id ? 'show' : ''}}" catchtap="stopPropagation">
+            <view class="menu-item" bindtap="editCategory" data-id="{{category.id}}">
+              <text class="menu-item-text">编辑分类</text>
+            </view>
+            <view class="menu-item" bindtap="toggleCategoryStatus" data-id="{{category.id}}" data-active="{{category.isActive}}">
+              <text class="menu-item-text">{{category.isActive ? '禁用' : '启用'}}</text>
+            </view>
+            <view class="menu-item" bindtap="viewCategoryDetail" data-id="{{category.id}}">
+              <text class="menu-item-text">查看详情</text>
+            </view>
+            <view class="menu-item menu-item-danger" bindtap="deleteCategory" data-id="{{category.id}}">
+              <text class="menu-item-text">删除分类</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 左侧图片预览窗口 -->
+        <view class="image-preview-container">
+          <scroll-view class="image-preview-scroll" 
+                       scroll-x="true" 
+                       scroll-y="false"
+                       bindtap="toggleImageZoom"
+                       data-category-id="{{category.id}}">
+            <view class="image-preview-item" wx:for="{{category.banners}}" wx:for-item="banner" wx:key="_id">
+              <image class="preview-main-image" 
+                     src="{{banner.imageUrl}}" 
+                     mode="aspectFit"
+                     lazy-load="{{true}}">
+              </image>
+            </view>
+          </scroll-view>
+        </view>
+        
+        <!-- 右侧卡片内容 -->
+        <view class="category-card-content">
+          <!-- 分类头部 -->
+          <view class="category-header">
+            <!-- 分类文字标签 -->
+            <view class="category-label-container">
+              <view class="category-label {{category.id === 'discount' ? 'discount-label' : ''}} {{category.id === 'new' ? 'new-label' : ''}} {{category.id === 'hot' ? 'hot-label' : ''}} {{category.id === 'member' ? 'member-label' : ''}} {{category.id === 'festival' ? 'festival-label' : ''}}">
+                <text class="category-label-text">{{category.name}}</text>
+              </view>
+            </view>
+            
+            <view class="category-title-row">
+              <!-- 移除原有序号，保留为空 -->
+            </view>
+            <text class="category-status-detail">{{category.activeCount}} 张启用 / {{category.hiddenCount}} 张隐藏</text>
+          </view>
+          
+          <!-- 右下角区域：排序文本 + 开关 -->
+          <view class="card-actions-bottom">
+            <!-- 排序文本 -->
+            <text class="sort-text">排序：{{index + 1}}</text>
+            
+            <!-- 启用/禁用开关 -->
+            <view class="toggle-switch-container">
+              <view class="toggle-switch {{category.isActive ? 'active' : ''}}" bindtap="toggleCategoryStatus" data-id="{{category.id}}" data-active="{{category.isActive}}">
+                <view class="toggle-slider"></view>
+              </view>
+            </view>
+          </view>
+          
+          <!-- 轮播图缩略图预览 -->
+          <view class="carousel-previews">
+            <view class="preview-item" wx:for="{{category.banners}}" wx:for-item="banner" wx:key="_id">
+              <image class="preview-image" 
+                     src="{{banner.imageUrl}}" 
+                     mode="aspectFill"
+                     lazy-load="{{true}}">
+              </image>
+              <view class="preview-loading" wx:if="{{!banner.imageLoaded}}">
+                <view class="loading-spinner"></view>
+              </view>
+              <view class="preview-error" wx:if="{{banner.loadError}}">
+                <text>加载失败</text>
+                <text class="retry-btn" bindtap="retryImageLoad" data-category-id="{{category.id}}" data-banner-index="{{index}}">
+                  重试
+                </text>
+              </view>
+            </view>
+            <!-- 占位预览项 -->
+            <view class="preview-item placeholder" wx:for="{{category.placeholderCount}}" wx:for-item="placeholder" wx:key="index">
+              <view class="preview-placeholder"></view>
+              <text class="add-preview">+</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 半透明遮罩层（禁用状态） -->
+        <view class="card-mask" wx:if="{{!category.isActive}}"></view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空状态显示 -->
+  <view class="empty-state" wx:if="{{categories.length === 0}}">
+    <view class="empty-content">
+      <text class="empty-icon">🖼️</text>
+      <text class="empty-text">暂无分类数据</text>
+      <button class="empty-add-btn" bindtap="addNewCategory">立即添加分类</button>
+    </view>
+  </view>
+</view>

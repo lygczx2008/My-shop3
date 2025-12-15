@@ -1,0 +1,54 @@
+/* 支付宝图标样式 - 支持多种显示方式 */
+
+.alipay-icon-bg {
+  background: linear-gradient(135deg, #1677FF 0%, #0056D2 100%);
+}
+
+.alipay-icon-text {
+  color: #FFFFFF;
+  font-weight: bold;
+  font-size: 18rpx;
+  letter-spacing: 1rpx;
+}
+
+/* 支付宝品牌色 */
+.alipay-primary {
+  color: #1677FF;
+}
+
+.alipay-primary-bg {
+  background-color: #1677FF;
+}
+
+.alipay-border {
+  border-color: #1677FF;
+}
+
+/* 支付宝渐变背景 */
+.alipay-gradient {
+  background: linear-gradient(135deg, #1677FF 0%, #0056D2 100%);
+}
+
+/* 支付浅色背景 */
+.alipay-light-bg {
+  background: #F0F5FF;
+}
+
+/* 支付宝边框样式 */
+.alipay-border-active {
+  border: 1rpx solid #1677FF;
+  box-shadow: 0 2rpx 8rpx rgba(22, 119, 255, 0.2);
+}
+
+/* 响应式支付宝图标 */
+@media screen and (max-width: 375px) {
+  .alipay-icon-text {
+    font-size: 16rpx;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .alipay-icon-text {
+    font-size: 20rpx;
+  }
+}

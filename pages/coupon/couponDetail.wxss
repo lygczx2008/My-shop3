@@ -1,0 +1,300 @@
+/* 优惠券详情页面样式 */
+
+page {
+  background-color: #F5F5F5;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+/* 页面标题 */
+.page-header {
+  background: #FFFFFF;
+  padding: 30rpx;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.page-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  text-align: center;
+}
+
+/* 优惠券卡片 */
+.coupon-card {
+  background: linear-gradient(135deg, #FFF8F5 0%, #FFF0EB 100%);
+  border: 1rpx solid #FFECE3;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(255, 68, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.coupon-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12rpx;
+  height: 100%;
+  background: linear-gradient(180deg, #FF4400 0%, #FF6B35 100%);
+}
+
+/* 优惠券顶部 */
+.coupon-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx dashed #FFD0B8;
+}
+
+/* 金额部分 */
+.coupon-amount-section {
+  display: flex;
+  align-items: baseline;
+  margin-right: 30rpx;
+}
+
+.amount-symbol {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF4400;
+  margin-right: 8rpx;
+}
+
+.coupon-amount {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #FF4400;
+  line-height: 1;
+}
+
+/* 优惠券信息 */
+.coupon-info {
+  flex: 1;
+}
+
+.coupon-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.coupon-condition {
+  font-size: 24rpx;
+  color: #FF6B35;
+  display: block;
+}
+
+/* 优惠券中部 */
+.coupon-body {
+  margin-bottom: 30rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx dashed #FFD0B8;
+}
+
+.coupon-desc {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.5;
+  margin-bottom: 20rpx;
+}
+
+.coupon-location {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.location-icon {
+  font-size: 24rpx;
+  color: #FF4400;
+}
+
+.location-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 优惠券底部 */
+.coupon-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coupon-expire {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.expire-label {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.expire-date {
+  font-size: 22rpx;
+  color: #FF4400;
+  font-weight: bold;
+}
+
+.coupon-status {
+  background: rgba(255, 68, 0, 0.1);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.status-text {
+  font-size: 22rpx;
+  color: #FF4400;
+  font-weight: bold;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 20rpx;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  gap: 20rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  color: #CCCCCC;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+  text-align: center;
+}
+
+/* 使用说明 */
+.usage-section {
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.usage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.usage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+}
+
+.usage-icon {
+  font-size: 24rpx;
+  color: #FF4400;
+  line-height: 1.5;
+  margin-top: 4rpx;
+}
+
+.usage-text {
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* 返回按钮 */
+.back-section {
+  padding: 0 30rpx 30rpx;
+}
+
+.back-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #FF4400 0%, #FF6B35 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 25rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  box-shadow: 0 4rpx 16rpx rgba(255, 68, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.back-btn:active {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF4400 100%);
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(255, 68, 0, 0.1);
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .container {
+    padding: 10rpx;
+  }
+  
+  .coupon-card {
+    padding: 20rpx;
+  }
+  
+  .coupon-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20rpx;
+  }
+  
+  .coupon-amount-section {
+    margin-right: 0;
+  }
+  
+  .coupon-amount {
+    font-size: 60rpx;
+  }
+  
+  .usage-section {
+    padding: 20rpx;
+  }
+}
+
+@media (max-width: 320px) {
+  .coupon-amount {
+    font-size: 52rpx;
+  }
+  
+  .coupon-name {
+    font-size: 28rpx;
+  }
+  
+  .usage-text {
+    font-size: 22rpx;
+  }
+}

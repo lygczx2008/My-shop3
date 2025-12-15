@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "openapi": [
+      "wx.cloud.callFunction"
+    ],
+    "db": [
+      {
+        "resource": "orders",
+        "action": [
+          "collection.add",
+          "collection.get",
+          "collection.update"
+        ]
+      },
+      {
+        "resource": "paymentLogs",
+        "action": [
+          "collection.add",
+          "collection.get"
+        ]
+      },
+      {
+        "resource": "paymentErrors",
+        "action": [
+          "collection.add",
+          "collection.get"
+        ]
+      }
+    ]
+  }
+}

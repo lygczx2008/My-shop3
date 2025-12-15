@@ -1,0 +1,117 @@
+<!--购物车页面-->
+<view class="container">
+  <!-- 空购物车状态 -->
+  <view class="empty-cart" wx:if="{{cartItems.length === 0 && !loading}}">
+    <image src="/images/placehold.png" mode="aspectFit"></image>
+    <text class="empty-text">购物车还是空的</text>
+    <button class="go-shopping-btn" bindtap="goShopping">去逛逛</button>
+  </view>
+
+  <!-- 购物车列表 -->
+  <view class="cart-content" wx:else>
+    <!-- 购物车商品列表 -->
+    <view class="cart-list">
+      <view class="cart-item" wx:for="{{cartItems}}" wx:key="id">
+        <!-- 选择框 -->
+        <view class="item-select" bindtap="toggleItemSelect" data-id="{{item._id}}">
+          <icon type="{{item.selected ? 'success' : 'circle'}}" size="20" color="{{item.selected ? '#FF4400' : '#999999'}}"></icon>
+        </view>
+
+        <!-- 商品信息 -->
+        <view class="item-info">
+          <!-- 商品图片容器，用于实现占位图和阴影效果，点击跳转到商品详情 -->
+          <view class="item-image-container" bindtap="goToDetail" data-id="{{item.productId}}">
+            <!-- 占位图，使用CSS实现非真实商品图片设计 -->
+            <view class="item-image-placeholder"></view>
+            <!-- 实际商品图片 -->
+            <image src="{{item.image}}" class="item-image" mode="aspectFill" binderror="onCartItemImageError" data-index="{{index}}" data-url="{{item.image}}" bindload="onCartItemImageLoad" data-index="{{index}}" data-url="{{item.image}}"></image>
+          </view>
+          
+          <view class="item-details">
+            <text class="item-name">{{item.name}}</text>
+            
+            <!-- 规格信息 -->
+            <view class="item-specs">
+              <text class="spec">{{item.capacity}}</text>
+              <text class="spec">{{item.interface}}</text>
+            </view>
+            
+            <!-- 价格和数量 -->
+            <view class="item-footer">
+              <view class="item-price">
+                <text class="price">¥{{item.price}}</text>
+                <text class="original-price" wx:if="{{item.originalPrice && item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+              </view>
+              
+              <view class="quantity-control">
+                <view class="quantity-btn {{item.quantity <= 1 ? 'disabled' : ''}}" catchtap="decreaseQuantity" data-id="{{item._id}}">-</view>
+                <input class="quantity-input" type="number" value="{{item.quantity}}" bindinput="onQuantityInput" data-id="{{item._id}}" />
+                <view class="quantity-btn {{item.quantity >= item.stock ? 'disabled' : ''}}" catchtap="increaseQuantity" data-id="{{item._id}}">+</view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 删除按钮 -->
+        <view class="item-delete" bindtap="deleteItem" data-id="{{item._id}}">
+          <icon type="clear" size="20" color="#999999"></icon>
+        </view>
+      </view>
+    </view>
+
+    <!-- 推荐商品 -->
+    <view class="recommend-section">
+      <view class="recommend-header">
+        <text>猜你喜欢</text>
+      </view>
+      <view class="recommend-grid">
+        <view class="recommend-item" wx:for="{{recommendProducts}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
+          <image src="{{item.image}}" class="recommend-image" mode="aspectFill" binderror="onRecommendImageError" data-index="{{index}}" data-url="{{item.image}}"></image>
+          <text class="recommend-name">{{item.name}}</text>
+          <view class="recommend-price">
+            <text class="price">¥{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>
+
+<!-- 底部结算栏 -->
+<view class="checkout-bar" wx:if="{{cartItems.length > 0}}">
+  <view class="checkout-left">
+    <view class="select-all" bindtap="toggleSelectAll">
+      <icon type="{{allSelected ? 'success' : 'circle'}}" size="20" color="{{allSelected ? '#FF4400' : '#999999'}}"></icon>
+      <text>全选</text>
+    </view>
+    <view class="total-info">
+      <text class="total-label">合计：</text>
+      <text class="total-price">¥{{totalAmount}}</text>
+    </view>
+  </view>
+  
+  <button class="checkout-btn {{selectedCount === 0 ? 'disabled' : ''}}" bindtap="goToCheckout" disabled="{{selectedCount === 0}}">
+    结算({{selectedCount}})
+  </button>
+</view>
+
+<!-- 确认删除弹窗 -->
+<view class="delete-modal {{showDeleteModal ? 'show' : ''}}" bindtap="hideDeleteModal">
+  <view class="delete-content" catchtap="stopPropagation">
+    <view class="delete-header">
+      <text>确认删除</text>
+    </view>
+    <view class="delete-body">
+      <text>确定要删除选中的商品吗？</text>
+    </view>
+    <view class="delete-actions">
+      <button class="cancel-btn" bindtap="hideDeleteModal">取消</button>
+      <button class="confirm-btn" bindtap="confirmDelete">确定</button>
+    </view>
+  </view>
+</view>

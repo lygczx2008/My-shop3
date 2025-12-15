@@ -1,0 +1,19 @@
+{
+  "version": "2025-12-08T02-31-28",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "timestamp": "2025-12-08T02:31:31.142Z",
+  "functions": [
+    "testGoodsQuery",
+    "goodsManager",
+    "createOrder",
+    "pay",
+    "paymentCallback"
+  ],
+  "configFiles": [
+    "cloudbaserc.json",
+    "project.config.json",
+    "app.json",
+    "app.js"
+  ],
+  "description": "部署前自动备份"
+}

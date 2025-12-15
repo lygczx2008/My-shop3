@@ -1,0 +1,73 @@
+<!-- VIP开通页面 -->
+<view class="vip-container">
+  <view class="vip-header">
+    <text class="vip-title">开通VIP享受更多优惠</text>
+  </view>
+  
+  <view class="vip-content">
+    <view class="vip-benefits">
+      <text class="benefits-title">VIP专属权益</text>
+      <view class="benefits-list">
+        <view class="benefit-item">
+          <icon type="success" size="24" color="#FF4400"></icon>
+          <text class="benefit-text">购物折扣：银卡9.5折，金卡9折，钻石8.5折</text>
+        </view>
+        <view class="benefit-item">
+          <icon type="success" size="24" color="#FF4400"></icon>
+          <text class="benefit-text">专属优惠券：每月领取专属优惠券</text>
+        </view>
+        <view class="benefit-item">
+          <icon type="success" size="24" color="#FF4400"></icon>
+          <text class="benefit-text">免运费：钻石会员全场免运费</text>
+        </view>
+        <view class="benefit-item">
+          <icon type="success" size="24" color="#FF4400"></icon>
+          <text class="benefit-text">专属客服：优先接入专属客服</text>
+        </view>
+        <view class="benefit-item">
+          <icon type="success" size="24" color="#FF4400"></icon>
+          <text class="benefit-text">生日特权：生日当月享受双倍积分</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="vip-plans">
+      <text class="plans-title">VIP套餐</text>
+      <view class="plans-list">
+        <view class="plan-item" bindtap="selectPlan" data-plan-id="{{vipPlans[0].id}}">
+          <text class="plan-name">{{vipPlans[0].name}}</text>
+          <text class="plan-price">¥{{vipPlans[0].price}}<span class="plan-duration">/{{vipPlans[0].duration}}</span></text>
+          <text class="plan-desc">{{vipPlans[0].name}}，享受专属优惠</text>
+          <button class="buy-btn {{selectedPlan === vipPlans[0].id ? 'btn-selected' : ''}}" 
+                  type="primary" 
+                  catchtap="buyVip" 
+                  data-plan-id="{{vipPlans[0].id}}"
+                  data-plan="{{vipPlans[0]}}">立即开通</button>
+        </view>
+        
+        <view class="plan-item recommended" bindtap="selectPlan" data-plan-id="{{vipPlans[1].id}}">
+          <view class="recommend-tag">推荐</view>
+          <text class="plan-name">{{vipPlans[1].name}}</text>
+          <text class="plan-price">¥{{vipPlans[1].price}}<span class="plan-duration">/{{vipPlans[1].duration}}</span></text>
+          <text class="plan-desc">{{vipPlans[1].name}}，享受专属优惠</text>
+          <button class="buy-btn {{selectedPlan === vipPlans[1].id ? 'btn-selected' : ''}}" 
+                  type="primary" 
+                  catchtap="buyVip" 
+                  data-plan-id="{{vipPlans[1].id}}"
+                  data-plan="{{vipPlans[1]}}">立即开通</button>
+        </view>
+        
+        <view class="plan-item" bindtap="selectPlan" data-plan-id="{{vipPlans[2].id}}">
+          <text class="plan-name">{{vipPlans[2].name}}</text>
+          <text class="plan-price">¥{{vipPlans[2].price}}<span class="plan-duration">/{{vipPlans[2].duration}}</span></text>
+          <text class="plan-desc">{{vipPlans[2].name}}，享受专属优惠</text>
+          <button class="buy-btn {{selectedPlan === vipPlans[2].id ? 'btn-selected' : ''}}" 
+                  type="primary" 
+                  catchtap="buyVip" 
+                  data-plan-id="{{vipPlans[2].id}}"
+                  data-plan="{{vipPlans[2]}}">立即开通</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

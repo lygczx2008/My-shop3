@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "openapi": [
+      "database.query.collection",
+      "database.collection.get",
+      "database.collection.count"
+    ]
+  },
+  "triggers": [],
+  "environment": "cloud1-5gx7973w470e3dad",
+  "timeout": 20,
+  "memorySize": 256
+}

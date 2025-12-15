@@ -1,0 +1,34 @@
+{
+  "timestamp": "2025-12-08T08:25:08.354Z",
+  "error": {
+    "code": "-502005",
+    "message": "database collection not exists",
+    "collection": "products",
+    "function": "generateGoodsId"
+  },
+  "environment": "cloud1-5gx7973w470e3dad",
+  "solution": {
+    "primary": "使用 initDatabase 云函数初始化数据库",
+    "alternatives": [
+      "手动创建集合",
+      "数据库导入工具"
+    ],
+    "status": "ready"
+  },
+  "steps": [
+    "部署 initDatabase 云函数",
+    "运行数据库初始化",
+    "测试 generateGoodsId 功能",
+    "验证数据完整性"
+  ],
+  "expectedResults": [
+    "products 集合创建成功",
+    "示例商品数据导入完成",
+    "generateGoodsId 函数正常工作",
+    "ID格式：前缀+日期+序号"
+  ],
+  "createdFiles": [
+    "cloudfunctions/initDatabase/",
+    "database-test-complete.js"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "version": "1.0.0",
+  "backupTime": "2025-12-07T15-18-50",
+  "totalFunctions": 16,
+  "functions": [
+    {
+      "name": "alipayPayment",
+      "version": "1.0.0",
+      "description": "支付宝支付API对接云函数",
+      "lastModified": "2025-12-07T07:50:09.216Z",
+      "size": 19016
+    },
+    {
+      "name": "createOrder",
+      "version": "1.0.0",
+      "description": "创建订单云函数",
+      "lastModified": "2025-12-07T07:16:09.354Z",
+      "size": 8186
+    },
+    {
+      "name": "goodsManager",
+      "version": "1.0.0",
+      "description": "商品管理云函数",
+      "lastModified": "2025-12-07T14:38:18.683Z",
+      "size": 5608
+    },
+    {
+      "name": "login",
+      "version": "1.0.0",
+      "description": "用户登录云函数",
+      "lastModified": "2025-11-30T04:31:30.638Z",
+      "size": 2271
+    },
+    {
+      "name": "orderManager",
+      "version": "1.0.0",
+      "description": "订单管理云函数",
+      "lastModified": "2025-12-07T13:23:49.475Z",
+      "size": 6926
+    },
+    {
+      "name": "pay",
+      "version": "1.0.0",
+      "description": "支付管理云函数",
+      "lastModified": "2025-12-07T13:23:49.600Z",
+      "size": 9758
+    },
+    {
+      "name": "paymentCallback",
+      "version": "1.0.0",
+      "description": "支付回调云函数",
+      "lastModified": "2025-12-07T03:59:25.425Z",
+      "size": 8659
+    },
+    {
+      "name": "paymentCallbackEnhanced",
+      "version": "1.0.0",
+      "description": "统一支付回调处理云函数，支持微信支付和支付宝支付",
+      "lastModified": "2025-12-07T07:47:15.348Z",
+      "size": 15269
+    },
+    {
+      "name": "paymentErrorHandler",
+      "version": "1.0.0",
+      "description": "支付错误处理云函数",
+      "lastModified": "2025-12-07T04:23:09.546Z",
+      "size": 5659
+    },
+    {
+      "name": "paymentRecovery",
+      "version": "1.0.0",
+      "description": "支付异常处理和错误恢复机制云函数",
+      "lastModified": "2025-12-07T07:52:48.685Z",
+      "size": 23825
+    },
+    {
+      "name": "paymentSecurity",
+      "version": "1.0.0",
+      "description": "支付安全验证和防重复支付机制云函数",
+      "lastModified": "2025-12-07T07:54:47.022Z",
+      "size": 26443
+    },
+    {
+      "name": "paymentSync",
+      "version": "1.0.0",
+      "description": "支付状态同步机制云函数",
+      "lastModified": "2025-12-07T07:51:31.790Z",
+      "size": 21580
+    },
+    {
+      "name": "testConnection",
+      "version": "1.0.0",
+      "description": "云开发连接测试云函数",
+      "lastModified": "2025-12-07T15:07:30.674Z",
+      "size": 7447
+    },
+    {
+      "name": "updateOrderStatus",
+      "version": "1.0.0",
+      "description": "更新订单状态云函数",
+      "lastModified": "2025-11-18T12:52:57.082Z",
+      "size": 7633
+    },
+    {
+      "name": "userManager",
+      "version": "1.0.0",
+      "description": "用户管理云函数",
+      "lastModified": "2025-12-07T08:44:04.954Z",
+      "size": 3908
+    },
+    {
+      "name": "wechatPayment",
+      "version": "1.0.0",
+      "description": "微信支付API对接云函数",
+      "lastModified": "2025-12-07T07:48:39.870Z",
+      "size": 15166
+    }
+  ]
+}

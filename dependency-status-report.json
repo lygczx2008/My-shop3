@@ -1,0 +1,30 @@
+{
+  "timestamp": "2025-12-08T07:55:59.384Z",
+  "function": "generateGoodsId",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "status": {
+    "hasDeps": false,
+    "files": [
+      "index.js",
+      "package.json",
+      "config.json"
+    ]
+  },
+  "dependencies": {
+    "required": [
+      "wx-server-sdk"
+    ],
+    "installed": [],
+    "missing": [
+      "wx-server-sdk"
+    ]
+  },
+  "deploymentReady": false,
+  "recommendations": [
+    "使用微信开发者工具安装依赖",
+    "选择\"云端安装依赖\"部署方式",
+    "部署后测试函数功能"
+  ],
+  "riskLevel": "high",
+  "warning": "直接上传可能导致云函数无法运行"
+}

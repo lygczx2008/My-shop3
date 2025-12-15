@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "openapi": [
+      "wx.cloud.downloadFile",
+      "wx.cloud.uploadFile"
+    ]
+  },
+  "triggers": []
+}

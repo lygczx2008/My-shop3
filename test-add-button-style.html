@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品管理 - 新增商品按钮样式测试</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .test-container {
+            max-width: 750rpx;
+            margin: 0 auto;
+            background: white;
+            padding: 40rpx;
+            border-radius: 12rpx;
+            box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
+            transform: scale(1.33); /* 模拟小程序rpx单位 */
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20rpx;
+            padding: 25rpx 30rpx;
+            background-color: white;
+            border-radius: 12rpx;
+            box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
+            border: 1rpx solid #f0f0f0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .title {
+            font-size: 36rpx;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            flex: 1;
+            margin-right: 20rpx;
+        }
+        
+        /* 优化后的新增商品按钮样式 */
+        .add-btn {
+            font-size: 28rpx;
+            padding: 15rpx calc(2em + 10rpx);
+            border-radius: 10rpx;
+            line-height: normal;
+            height: auto;
+            background: linear-gradient(135deg, #1989fa 0%, #409eff 100%);
+            box-shadow: 0 4rpx 12rpx rgba(25, 137, 250, 0.3);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            min-width: fit-content;
+            max-width: 200rpx;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .add-btn:hover {
+            transform: translateY(-2rpx);
+            box-shadow: 0 6rpx 16rpx rgba(25, 137, 250, 0.4);
+        }
+        
+        .add-btn:active {
+            transform: translateY(0);
+        }
+        
+        .add-btn::after {
+            border: none;
+        }
+        
+        /* 响应式设计 */
+        @media screen and (max-width: 750rpx) {
+            .add-btn {
+                font-size: 26rpx;
+                padding: 12rpx calc(1.8em + 8rpx);
+                max-width: 180rpx;
+            }
+        }
+        
+        @media screen and (max-width: 600rpx) {
+            .add-btn {
+                font-size: 24rpx;
+                padding: 10rpx calc(1.6em + 6rpx);
+                max-width: 160rpx;
+            }
+        }
+        
+        .comparison {
+            margin-top: 40rpx;
+            padding: 30rpx;
+            background: #f8f9fa;
+            border-radius: 12rpx;
+        }
+        
+        .old-btn {
+            font-size: 28rpx;
+            padding: 15rpx 30rpx;
+            border-radius: 10rpx;
+            background: linear-gradient(135deg, #1989fa 0%, #409eff 100%);
+            color: white;
+            border: none;
+            margin-bottom: 20rpx;
+        }
+        
+        .btn-label {
+            font-size: 24rpx;
+            color: #666;
+            margin-bottom: 10rpx;
+        }
+        
+        .features {
+            margin-top: 30rpx;
+            padding: 20rpx;
+            background: #e8f4fd;
+            border-radius: 8rpx;
+        }
+        
+        .features h3 {
+            font-size: 28rpx;
+            color: #1989fa;
+            margin-bottom: 15rpx;
+        }
+        
+        .features ul {
+            font-size: 24rpx;
+            color: #333;
+            padding-left: 20rpx;
+        }
+        
+        .features li {
+            margin-bottom: 8rpx;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h2 style="text-align: center; margin-bottom: 30rpx; color: #333;">商品管理 - 新增商品按钮样式优化效果</h2>
+        
+        <!-- 模拟商品管理页面头部 -->
+        <div class="header">
+            <div class="title">商品管理</div>
+            <button class="add-btn">新增商品</button>
+        </div>
+        
+        <!-- 对比展示 -->
+        <div class="comparison">
+            <div style="margin-bottom: 30rpx;">
+                <div class="btn-label">优化后的按钮（当前）：</div>
+                <button class="add-btn">新增商品</button>
+            </div>
+            
+            <div style="margin-bottom: 30rpx;">
+                <div class="btn-label">优化前的按钮（对比）：</div>
+                <button class="old-btn">新增商品</button>
+            </div>
+        </div>
+        
+        <!-- 优化特性说明 -->
+        <div class="features">
+            <h3>✨ 优化特性</h3>
+            <ul>
+                <li>✅ 缩减按钮整体宽度，文字两端各保留相当于两个文字宽度的留白空间</li>
+                <li>✅ 设置最大宽度限制（200rpx），防止按钮过宽</li>
+                <li>✅ 使用 min-width: fit-content 确保按钮适应内容</li>
+                <li>✅ 添加 white-space: nowrap 防止文字换行</li>
+                <li>✅ 响应式设计：不同屏幕尺寸下自动调整</li>
+                <li>✅ 保持视觉一致性和交互体验</li>
+                <li>✅ 文字始终居中显示</li>
+            </ul>
+        </div>
+        
+        <!-- 响应式测试提示 -->
+        <div style="margin-top: 30rpx; padding: 20rpx; background: #fff3cd; border-radius: 8rpx; border-left: 4rpx solid #ffc107;">
+            <p style="font-size: 24rpx; color: #856404; margin: 0;">
+                💡 提示：调整浏览器窗口大小可测试响应式效果。在小屏幕下按钮会自动缩放。
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // 模拟按钮点击效果
+        document.querySelector('.add-btn').addEventListener('click', function() {
+            this.style.transform = 'translateY(0) scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = '';
+                console.log('新增商品按钮点击效果正常');
+            }, 150);
+        });
+        
+        // 显示当前屏幕尺寸信息
+        function updateScreenInfo() {
+            const width = window.innerWidth;
+            const breakpoint = width <= 600 ? '小屏幕' : width <= 750 ? '中等屏幕' : '大屏幕';
+            console.log(`当前屏幕: ${breakpoint} (${width}px)`);
+        }
+        
+        updateScreenInfo();
+        window.addEventListener('resize', updateScreenInfo);
+    </script>
+</body>
+</html>

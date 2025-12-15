@@ -1,0 +1,380 @@
+/* VIP支付页面样式 */
+
+page {
+  background-color: #F5F5F5;
+  min-height: 100vh;
+}
+
+.payment-container {
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 200rpx;
+}
+
+/* 头部导航 */
+.payment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.back-icon {
+  padding: 10rpx;
+  border-radius: 50%;
+  background: #F8F8F8;
+  transition: all 0.3s ease;
+}
+
+.back-icon:active {
+  background: #E8E8E8;
+  transform: scale(0.9);
+}
+
+.header-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.header-placeholder {
+  width: 40rpx;
+}
+
+/* 订单信息 */
+.order-section {
+  background: #FFFFFF;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 25rpx;
+  display: block;
+}
+
+.order-card {
+  background: #F8F8F8;
+  border-radius: 8rpx;
+  padding: 25rpx;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.order-item.highlight {
+  background: #FFF4E6;
+  margin: -25rpx;
+  margin-bottom: 20rpx;
+  padding: 25rpx;
+  border-radius: 8rpx;
+  border-left: 4rpx solid #FF4400;
+}
+
+.item-label {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.item-value {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+.item-value.discount {
+  color: #FF4400;
+  background: #FFF4E6;
+  padding: 4rpx 8rpx;
+  border-radius: 4rpx;
+}
+
+.item-value.original {
+  color: #999999;
+  text-decoration: line-through;
+}
+
+.item-value.current {
+  font-size: 36rpx;
+  color: #FF4400;
+}
+
+/* 支付方式 */
+.payment-section {
+  background: #FFFFFF;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  padding: 30rpx;
+}
+
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx;
+  border: 2rpx solid #E0E0E0;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+}
+
+.payment-item.selected {
+  border-color: #FF4400;
+  background: #FFF4E6;
+  box-shadow: 0 4rpx 12rpx rgba(255, 68, 0, 0.1);
+}
+
+.payment-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex: 1;
+}
+
+.payment-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.payment-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.payment-desc {
+  font-size: 24rpx;
+  color: #666666;
+  margin-top: 5rpx;
+}
+
+.payment-right {
+  width: 32rpx;
+  height: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 优惠信息 */
+.benefits-section {
+  background: #FFFFFF;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  padding: 30rpx;
+}
+
+.benefits-card {
+  background: linear-gradient(135deg, #FFF4E6 0%, #FFE6CC 100%);
+  border-radius: 8rpx;
+  padding: 20rpx;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  padding: 15rpx 0;
+}
+
+.benefit-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.benefit-text {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+/* 服务协议 */
+.agreement-section {
+  background: #FFFFFF;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  padding: 20rpx 30rpx;
+  display: flex;
+  gap: 30rpx;
+}
+
+.agreement-item {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 10rpx 0;
+  cursor: pointer;
+}
+
+.agreement-text {
+  font-size: 24rpx;
+  color: #666666;
+  transition: color 0.3s ease;
+}
+
+.agreement-item:active .agreement-text {
+  color: #FF4400;
+}
+
+/* 底部支付按钮 */
+.payment-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  padding: 30rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.amount-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.amount-label {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.amount-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #FF4400;
+}
+
+.payment-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.pay-btn {
+  background: linear-gradient(135deg, #FF4400 0%, #FF6B35 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 25rpx;
+  padding: 25rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(255, 68, 0, 0.15);
+}
+
+.pay-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(255, 68, 0, 0.2);
+}
+
+.pay-btn.disabled {
+  background: linear-gradient(135deg, #CCCCCC 0%, #DDDDDD 100%);
+  color: #999999;
+  box-shadow: none;
+}
+
+.loading-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15rpx;
+}
+
+.loading-spinner {
+  width: 32rpx;
+  height: 32rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.3);
+  border-top: 3rpx solid #FFFFFF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.security-tips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  margin-top: 20rpx;
+}
+
+.tips-text {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+/* 适配不同屏幕尺寸 */
+@media (min-width: 768px) {
+  .payment-methods {
+    flex-direction: row;
+    gap: 20rpx;
+  }
+  
+  .payment-item {
+    flex: 1;
+  }
+  
+  .agreement-section {
+    justify-content: center;
+  }
+  
+  .payment-footer {
+    max-width: 600rpx;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 320px) {
+  .payment-container {
+    padding-bottom: 180rpx;
+  }
+  
+  .section-title {
+    font-size: 28rpx;
+  }
+  
+  .payment-header {
+    padding: 20rpx;
+  }
+  
+  .order-section,
+  .payment-section,
+  .benefits-section,
+  .agreement-section {
+    margin: 15rpx;
+    padding: 20rpx;
+  }
+  
+  .pay-btn {
+    font-size: 28rpx;
+    padding: 20rpx;
+  }
+}

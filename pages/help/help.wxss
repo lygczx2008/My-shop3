@@ -1,0 +1,561 @@
+/* help.wxss - 帮助中心页面样式 */
+
+/* 全局样式 - 与个人中心保持一致 */
+page {
+  background-color: #F5F5F5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 搜索栏 - 优化样式 */
+.search-section {
+  background: #FFFFFF;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  background: #F5F5F5;
+  border-radius: 25rpx;
+  padding: 0 20rpx;
+  height: 60rpx;
+  position: relative;
+}
+
+.search-icon {
+  margin-right: 15rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+  background: transparent;
+  border: none;
+  outline: none;
+  height: 100%;
+}
+
+.search-placeholder {
+  color: #999999;
+  font-size: 28rpx;
+}
+
+.search-clear {
+  margin-left: 15rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32rpx;
+  height: 32rpx;
+}
+
+/* 搜索结果 - 优化样式 */
+.search-results {
+  background: #FFFFFF;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.results-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.result-item {
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 8rpx;
+}
+
+.result-header {
+  margin-bottom: 10rpx;
+}
+
+.result-category {
+  font-size: 22rpx;
+  color: #FF4400;
+  background: #FFF4E6;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.result-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.result-content {
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 1.8;
+  display: block;
+}
+
+/* 通用章节样式 - 采用个人中心的卡片式布局 */
+.categories-section,
+.faq-section,
+.support-section {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+/* 标题样式 - 与个人中心保持一致 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  display: block;
+}
+
+/* 帮助分类 - 优化布局 */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150rpx, 1fr));
+  gap: 20rpx;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25rpx;
+  background: #F8F8F8;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.category-item:active {
+  background: #FFF4E6;
+  transform: scale(0.98);
+}
+
+.category-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+  line-height: 1;
+}
+
+.category-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.category-count {
+  font-size: 22rpx;
+  color: #999999;
+  display: block;
+}
+
+/* 常见问题 - 优化样式 */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item {
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 0;
+  transition: all 0.3s ease;
+}
+
+.faq-header:active {
+  background: #F8F8F8;
+}
+
+.faq-title {
+  font-size: 28rpx;
+  color: #333333;
+  flex: 1;
+  margin-right: 20rpx;
+  line-height: 1.3;
+}
+
+.faq-arrow {
+  transition: all 0.3s ease;
+}
+
+.faq-content {
+  padding: 0 0 25rpx 0;
+}
+
+.faq-text {
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 1.8;
+  display: block;
+  white-space: pre-line;
+}
+
+/* 联系支持 - 采用个人中心的列表项样式 */
+.support-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.support-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: all 0.3s ease;
+}
+
+.support-item:last-child {
+  border-bottom: none;
+}
+
+.support-item:active {
+  background: #F8F8F8;
+}
+
+.support-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.support-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.support-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5rpx;
+}
+
+.support-name {
+  font-size: 28rpx;
+  color: #333333;
+  display: block;
+}
+
+.support-desc {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+}
+
+/* 底部信息 - 采用个人中心的底部样式 */
+.footer {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20rpx;
+  font-size: 24rpx;
+}
+
+.footer-link {
+  color: #FF4400;
+  transition: all 0.3s ease;
+}
+
+.footer-link:active {
+  text-decoration: underline;
+}
+
+.footer-divider {
+  color: #E0E0E0;
+}
+
+/* 分类详情 - 优化样式 */
+.category-detail {
+  background: #FFFFFF;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.category-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  margin-bottom: 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.category-detail-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  flex: 1;
+}
+
+.category-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.category-item-detail {
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.category-item-detail:last-child {
+  border-bottom: none;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 0;
+  transition: all 0.3s ease;
+}
+
+.item-header:active {
+  background: #F8F8F8;
+}
+
+.item-title {
+  font-size: 28rpx;
+  color: #333333;
+  flex: 1;
+  margin-right: 20rpx;
+  line-height: 1.5;
+}
+
+.item-arrow {
+  transition: all 0.3s ease;
+}
+
+.item-content {
+  padding: 0 0 25rpx 0;
+}
+
+.item-text {
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 1.8;
+  display: block;
+  white-space: pre-line;
+}
+
+/* 响应式设计 - 与个人中心保持一致 */
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+    margin: 0 auto;
+  }
+  
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .categories-section,
+  .faq-section,
+  .support-section,
+  .search-section,
+  .search-results,
+  .category-detail,
+  .footer {
+    padding: 40rpx;
+  }
+  
+  .section-title,
+  .category-detail-title,
+  .results-title {
+    font-size: 36rpx;
+  }
+  
+  .category-name,
+  .faq-title,
+  .support-name,
+  .item-title {
+    font-size: 30rpx;
+  }
+  
+  .category-count,
+  .faq-text,
+  .support-desc,
+  .item-text,
+  .footer-text {
+    font-size: 26rpx;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 960rpx;
+    margin: 0 auto;
+  }
+  
+  .section-title,
+  .category-detail-title,
+  .results-title {
+    font-size: 38rpx;
+  }
+}
+
+@media (max-width: 375px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .categories-section,
+  .faq-section,
+  .support-section,
+  .search-section,
+  .search-results,
+  .category-detail,
+  .footer {
+    padding: 20rpx;
+  }
+  
+  .section-title,
+  .category-detail-title,
+  .results-title {
+    font-size: 28rpx;
+    padding-bottom: 15rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .category-item {
+    padding: 15rpx;
+  }
+  
+  .category-icon {
+    font-size: 40rpx;
+  }
+  
+  .category-name,
+  .faq-title,
+  .support-name,
+  .item-title {
+    font-size: 26rpx;
+  }
+  
+  .category-count,
+  .faq-text,
+  .support-desc,
+  .item-text,
+  .footer-text {
+    font-size: 22rpx;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-results,
+.category-item,
+.faq-item,
+.support-item {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 适配深色模式 - 与个人中心保持一致 */
+@media (prefers-color-scheme: dark) {
+  page {
+    background-color: #1a1a1a;
+  }
+  
+  .search-section,
+  .search-results,
+  .categories-section,
+  .faq-section,
+  .support-section,
+  .footer,
+  .category-detail {
+    background-color: #2a2a2a;
+    border-color: #404040;
+  }
+  
+  .search-input,
+  .results-title,
+  .result-title,
+  .section-title,
+  .category-name,
+  .faq-title,
+  .support-name,
+  .footer-link,
+  .category-detail-title,
+  .item-title {
+    color: #ffffff;
+  }
+  
+  .search-placeholder,
+  .result-category,
+  .result-content,
+  .category-count,
+  .faq-text,
+  .support-desc,
+  .footer-text,
+  .item-text {
+    color: #b0b0b0;
+  }
+  
+  .search-container,
+  .result-item,
+  .category-item {
+    background-color: #333333;
+  }
+  
+  .faq-header:active,
+  .support-item:active,
+  .item-header:active {
+    background-color: #333333;
+  }
+}

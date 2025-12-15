@@ -1,0 +1,24 @@
+{
+  "timestamp": "2025-12-08T07:50:34.520Z",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "resource": "goods",
+  "actions": [
+    "collection.get",
+    "collection.add",
+    "collection.update",
+    "collection.count"
+  ],
+  "results": {
+    "updated": [
+      "testGoodsQuery",
+      "goodsManager"
+    ],
+    "failed": []
+  },
+  "summary": {
+    "total": 2,
+    "success": 2,
+    "failed": 0,
+    "successRate": "100.0%"
+  }
+}

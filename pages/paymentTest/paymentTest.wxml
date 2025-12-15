@@ -1,0 +1,169 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="title">💳 支付功能测试</view>
+    <view class="subtitle">全面测试支付系统的稳定性和安全性</view>
+  </view>
+
+  <!-- 测试控制面板 -->
+  <view class="control-panel">
+    <view class="control-buttons">
+      <button class="control-btn primary" bindtap="runAllTests" disabled="{{testRunning}}">
+        <text class="btn-icon">🚀</text>
+        <text class="btn-text">{{testRunning ? '测试中...' : '运行所有测试'}}</text>
+      </button>
+      
+      <button class="control-btn secondary" bindtap="clearResults" disabled="{{testRunning}}">
+        <text class="btn-icon">🗑️</text>
+        <text class="btn-text">清除结果</text>
+      </button>
+      
+      <button class="control-btn secondary" bindtap="exportReport" disabled="{{!testResults || testRunning}}">
+        <text class="btn-icon">📋</text>
+        <text class="btn-text">导出报告</text>
+      </button>
+    </view>
+
+    <!-- 测试进度 -->
+    <view class="progress-section" wx:if="{{testRunning}}">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{testProgress}}%"></view>
+      </view>
+      <text class="progress-text">{{currentTest}}</text>
+    </view>
+  </view>
+
+  <!-- 测试套件分类 -->
+  <view class="test-categories">
+    <view class="category-title">🧪 测试套件</view>
+    
+    <view class="category-list">
+      <view 
+        class="category-item {{item.expanded ? 'expanded' : ''}}" 
+        wx:for="{{testCategories}}" 
+        wx:key="name"
+        data-index="{{index}}"
+        bindtap="toggleCategory"
+      >
+        <view class="category-header">
+          <text class="category-icon">{{item.icon}}</text>
+          <text class="category-name">{{item.name}}</text>
+          <text class="category-arrow">{{item.expanded ? '▼' : '▶'}}</text>
+        </view>
+        
+        <view class="category-content" wx:if="{{item.expanded}}">
+          <button 
+            class="suite-btn" 
+            data-suite="{{item.suiteKey || item.name}}"
+            bindtap="runTestSuite"
+            disabled="{{testRunning}}"
+          >
+            运行 {{item.name}} 测试
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 测试总结 -->
+  <view class="test-summary" wx:if="{{testSummary.total > 0}}">
+    <view class="summary-title">📊 测试总结</view>
+    
+    <view class="summary-cards">
+      <view class="summary-card total">
+        <text class="summary-number">{{testSummary.total}}</text>
+        <text class="summary-label">总测试</text>
+      </view>
+      
+      <view class="summary-card passed">
+        <text class="summary-number">{{testSummary.passed}}</text>
+        <text class="summary-label">通过</text>
+      </view>
+      
+      <view class="summary-card failed">
+        <text class="summary-number">{{testSummary.failed}}</text>
+        <text class="summary-label">失败</text>
+      </view>
+      
+      <view class="summary-card rate">
+        <text class="summary-number">{{testSummary.passRate}}%</text>
+        <text class="summary-label">通过率</text>
+      </view>
+    </view>
+
+    <!-- 总体状态 -->
+    <view class="overall-status {{testSummary.passRate >= 90 ? 'excellent' : testSummary.passRate >= 70 ? 'good' : testSummary.passRate >= 50 ? 'warning' : 'critical'}}">
+      <text class="status-icon">
+        {{testSummary.passRate >= 90 ? '🎉' : testSummary.passRate >= 70 ? '✅' : testSummary.passRate >= 50 ? '⚠️' : '❌'}}
+      </text>
+      <text class="status-text">
+        {{testSummary.passRate >= 90 ? '系统运行优秀' : testSummary.passRate >= 70 ? '系统运行良好' : testSummary.passRate >= 50 ? '系统需要优化' : '系统存在严重问题'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 测试结果详情 -->
+  <view class="test-results" wx:if="{{testResults}}">
+    <view class="results-title">📋 测试结果</view>
+    
+    <!-- 按套件分组显示 -->
+    <scroll-view class="results-scroll" scroll-y>
+      <view class="result-group" wx:for="{{testResults.categories}}" wx:key="name" wx:if="{{testResults.categories}}">
+        <view class="result-group-header">
+          <text class="group-icon">{{item.name === '微信支付API' ? '💚' : item.name === '支付宝支付API' ? '💙' : item.name === '支付安全验证' ? '🔒' : item.name === '支付状态同步' ? '🔄' : '⚠️'}}</text>
+          <text class="group-name">{{item.name}}</text>
+          <text class="group-stats">{{item.passed}}/{{item.length}} 通过</text>
+        </view>
+        
+        <view class="result-list">
+          <view 
+            class="result-item {{test.passed ? 'passed' : 'failed'}}" 
+            wx:for="{{item}}" 
+            wx:for-item="test"
+            wx:key="testName"
+            data-result="{{test}}"
+            bindtap="viewTestDetail"
+          >
+            <view class="result-status">
+              <text class="status-icon">{{test.passed ? '✅' : '❌'}}</text>
+            </view>
+            
+            <view class="result-content">
+              <text class="result-name">{{test.testName}}</text>
+              <text class="result-message">{{test.message}}</text>
+            </view>
+            
+            <view class="result-actions">
+              <text class="detail-hint">点击查看详情</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 错误结果 -->
+      <view class="error-section" wx:if="{{testResults.error}}">
+        <view class="error-title">❌ 测试运行错误</view>
+        <text class="error-message">{{testResults.error}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!testResults && !testRunning}}">
+    <view class="empty-icon">🧪</view>
+    <text class="empty-text">点击"运行所有测试"开始测试</text>
+    <text class="empty-desc">测试将验证支付系统的各项功能</text>
+  </view>
+
+  <!-- 测试说明 -->
+  <view class="test-info">
+    <view class="info-title">ℹ️ 测试说明</view>
+    <view class="info-content">
+      <text class="info-item">• 微信支付测试：验证微信支付API对接和功能</text>
+      <text class="info-item">• 支付宝支付测试：验证支付宝支付API对接和功能</text>
+      <text class="info-item">• 安全验证测试：验证支付安全机制和防重复支付</text>
+      <text class="info-item">• 状态同步测试：验证支付状态同步和监控</text>
+      <text class="info-item">• 异常处理测试：验证错误恢复和异常处理机制</text>
+    </view>
+  </view>
+</view>

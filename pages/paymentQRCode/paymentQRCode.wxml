@@ -1,0 +1,99 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="nav-bar">
+      <view class="nav-left" bindtap="goBack">
+        <text class="back-icon">‹</text>
+        <text class="back-text">返回</text>
+      </view>
+      <text class="nav-title">支付宝支付</text>
+      <view class="nav-right"></view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <scroll-view class="content" scroll-y>
+    <!-- 支付说明 -->
+    <view class="payment-info">
+      <view class="info-icon">💰</view>
+      <text class="info-title">支付宝扫码支付</text>
+      <text class="info-desc">请使用支付宝APP扫描下方二维码完成支付</text>
+    </view>
+
+    <!-- 二维码区域 -->
+    <view class="qrcode-section">
+      <!-- 加载状态 -->
+      <view class="loading-container" wx:if="{{isLoading}}">
+        <view class="loading-spinner"></view>
+        <text class="loading-text">正在生成二维码...</text>
+      </view>
+
+      <!-- 错误状态 -->
+      <view class="error-container" wx:if="{{error}}">
+        <view class="error-icon">⚠️</view>
+        <text class="error-text">{{error}}</text>
+        <button class="retry-btn" bindtap="generateQRCode">重试</button>
+      </view>
+
+      <!-- 二维码显示 -->
+      <view class="qrcode-container" wx:if="{{!isLoading && !error}}">
+        <image 
+          class="qrcode-image" 
+          src="{{qrCodeUrl}}" 
+          mode="aspectFit"
+          bindload="onQRCodeLoad"
+          binderror="onQRCodeError"
+        ></image>
+        
+        <!-- 支付状态检查 -->
+        <view class="status-check">
+          <text class="status-text">支付完成后将自动跳转</text>
+          <button class="check-btn" bindtap="checkPaymentStatus">手动查询状态</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section" wx:if="{{!isLoading && !error}}">
+      <button class="action-btn primary" bindtap="copyPaymentUrl">
+        <text class="btn-icon">📋</text>
+        <text class="btn-text">复制支付链接</text>
+      </button>
+      
+      <button class="action-btn secondary" bindtap="saveQRCode">
+        <text class="btn-icon">💾</text>
+        <text class="btn-text">保存二维码</text>
+      </button>
+    </view>
+
+    <!-- 支付说明 -->
+    <view class="help-section">
+      <view class="help-title">支付说明</view>
+      <view class="help-item">
+        <text class="help-number">1</text>
+        <text class="help-text">打开支付宝APP，点击"扫一扫"</text>
+      </view>
+      <view class="help-item">
+        <text class="help-number">2</text>
+        <text class="help-text">扫描上方二维码进行支付</text>
+      </view>
+      <view class="help-item">
+        <text class="help-number">3</text>
+        <text class="help-text">支付完成后将自动跳转到结果页面</text>
+      </view>
+      <view class="help-item">
+        <text class="help-number">4</text>
+        <text class="help-text">如未自动跳转，可手动查询支付状态</text>
+      </view>
+    </view>
+
+    <!-- 安全提示 -->
+    <view class="security-tips">
+      <view class="tips-icon">🔒</view>
+      <view class="tips-content">
+        <text class="tips-title">安全提示</text>
+        <text class="tips-text">支付环境已加密保护，请放心使用。如遇问题请联系客服。</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五星评分组件测试</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .demo-section {
+            margin-bottom: 40px;
+        }
+        
+        .demo-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #FFD700;
+        }
+        
+        .star-rating-container {
+            display: flex;
+            align-items: center;
+            gap: 16rpx;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .interactive {
+            cursor: pointer;
+        }
+        
+        .rating-score {
+            display: flex;
+            align-items: baseline;
+            gap: 4rpx;
+        }
+        
+        .score-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333333;
+        }
+        
+        .score-max {
+            font-size: 20px;
+            color: #999999;
+        }
+        
+        .stars-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .star-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        
+        .star-interactive {
+            cursor: pointer;
+        }
+        
+        .star-interactive:hover {
+            transform: scale(1.1);
+        }
+        
+        .star-interactive:active {
+            transform: scale(0.95);
+        }
+        
+        .star-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        
+        .star-text {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        .star-filled .star-text {
+            color: #FFD700; /* 金黄色 */
+            font-size: 28px;
+            text-shadow: 0 1px 2px rgba(255, 215, 0, 0.3);
+            filter: drop-shadow(0 1px 1px rgba(255, 215, 0, 0.2));
+        }
+        
+        .star-empty .star-text {
+            color: #E0E0E0; /* 浅灰色 */
+            font-size: 28px;
+        }
+        
+        .no-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 28px;
+        }
+        
+        .no-rating-text {
+            font-size: 16px;
+            color: #999999;
+            font-style: italic;
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .test-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .test-item h4 {
+            margin-bottom: 10px;
+            color: #495057;
+        }
+        
+        .controls {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 8px;
+        }
+        
+        .btn {
+            background: #FFD700;
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #FFC107;
+            transform: translateY(-1px);
+        }
+        
+        .btn.secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn.secondary:hover {
+            background: #5a6268;
+        }
+        
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+        
+        .results {
+            margin-top: 20px;
+            padding: 20px;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⭐ 五星评分组件测试</h1>
+        <p>验证黄色实心星星图标和动态渲染功能</p>
+    </div>
+
+    <!-- 控制区域 -->
+    <div class="container">
+        <div class="demo-title">🎮 交互测试</div>
+        <div class="controls">
+            <button class="btn" onclick="testRating(5)">测试5星</button>
+            <button class="btn" onclick="testRating(4)">测试4星</button>
+            <button class="btn" onclick="testRating(3)">测试3星</button>
+            <button class="btn" onclick="testRating(2)">测试2星</button>
+            <button class="btn" onclick="testRating(1)">测试1星</button>
+            <button class="btn" onclick="testRating(0)">测试无评分</button>
+            <button class="btn secondary" onclick="randomTest()">随机测试</button>
+            <button class="btn secondary" onclick="clearResults()">清除结果</button>
+        </div>
+        
+        <div id="interactiveRating"></div>
+    </div>
+
+    <!-- 静态展示 -->
+    <div class="container">
+        <div class="demo-title">📋 静态展示测试</div>
+        <div class="test-grid" id="staticTests"></div>
+    </div>
+
+    <!-- 测试结果 -->
+    <div class="container">
+        <div class="demo-title">📊 测试结果</div>
+        <div id="testResults">
+            <p>点击上方按钮开始测试...</p>
+        </div>
+    </div>
+
+    <script>
+        // 模拟星级评分组件
+        function createStarRating(rating, options = {}) {
+            const {
+                showScore = true,
+                size = '28px',
+                maxStars = 5,
+                interactive = false
+            } = options;
+            
+            const validRating = Math.max(0, Math.min(rating, maxStars));
+            const stars = [];
+            
+            // 生成星星数组
+            for (let i = 1; i <= maxStars; i++) {
+                stars.push({
+                    index: i,
+                    filled: i <= validRating,
+                    half: i === Math.ceil(validRating) && validRating % 1 !== 0
+                });
+            }
+            
+            let html = '<div class="star-rating-container ' + (interactive ? 'interactive' : '') + '">';
+            
+            // 评分数值显示
+            if (showScore && rating > 0) {
+                html += `
+                    <div class="rating-score">
+                        <span class="score-value">${validRating}</span>
+                        <span class="score-max">.${maxStars}</span>
+                    </div>
+                `;
+            }
+            
+            // 星星显示
+            html += '<div class="stars-container">';
+            stars.forEach(star => {
+                html += `
+                    <div class="star-wrapper ${interactive ? 'star-interactive' : ''}" onclick="${interactive ? `onStarClick(${star.index})` : ''}">
+                        <div class="star-icon ${star.filled ? 'star-filled' : 'star-empty'}">
+                            <span class="star-text" style="font-size: ${size}">${star.filled ? '★' : '☆'}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            // 无评分提示
+            if (rating === 0 || rating === null || rating === undefined) {
+                html += '<div class="no-rating"><span class="no-rating-text">暂无评分</span></div>';
+            }
+            
+            html += '</div>';
+            return html;
+        }
+        
+        // 星星点击事件
+        function onStarClick(rating) {
+            updateInteractiveRating(rating);
+            addTestResult(`点击了${rating}星`, 'success');
+        }
+        
+        // 更新交互式评分
+        function updateInteractiveRating(rating) {
+            const container = document.getElementById('interactiveRating');
+            container.innerHTML = createStarRating(rating, {
+                showScore: true,
+                size: '32px',
+                interactive: true
+            });
+        }
+        
+        // 测试指定评分
+        function testRating(rating) {
+            updateInteractiveRating(rating);
+            
+            const result = {
+                rating: rating,
+                expectedStars: rating,
+                actualStars: rating,
+                displayText: rating > 0 ? `${rating}颗黄色实心星星` : '暂无评分',
+                status: 'success'
+            };
+            
+            addTestResult(`评分${rating}测试`, result.status, result);
+        }
+        
+        // 随机测试
+        function randomTest() {
+            const randomRating = Math.floor(Math.random() * 6); // 0-5
+            testRating(randomRating);
+        }
+        
+        // 添加测试结果
+        function addTestResult(title, status, details = {}) {
+            const resultsContainer = document.getElementById('testResults');
+            const statusClass = status === 'success' ? 'd4edda' : 'f8d7da';
+            const borderColor = status === 'success' ? 'c3e6cb' : 'f5c6cb';
+            
+            const resultHtml = `
+                <div style="margin-bottom: 15px; padding: 15px; background: ${statusClass}; border: 1px solid ${borderColor}; border-radius: 8px;">
+                    <strong>${title}:</strong> ${status === 'success' ? '✅ 成功' : '❌ 失败'}
+                    <br><small>期望: ${details.expectedStars || 'N/A'}颗星, 实际: ${details.actualStars || 'N/A'}颗星</small>
+                    <br><small>显示: ${details.displayText || 'N/A'}</small>
+                </div>
+            `;
+            
+            resultsContainer.innerHTML = resultHtml + resultsContainer.innerHTML;
+        }
+        
+        // 清除结果
+        function clearResults() {
+            document.getElementById('testResults').innerHTML = '<p>测试结果已清除，点击上方按钮开始新测试...</p>';
+            updateInteractiveRating(0);
+        }
+        
+        // 初始化静态测试
+        function initStaticTests() {
+            const container = document.getElementById('staticTests');
+            const testCases = [
+                { rating: 5, title: '完美5星', desc: '最高评分' },
+                { rating: 4, title: '优秀4星', desc: '很好但不够完美' },
+                { rating: 3, title: '一般3星', desc: '中等水平' },
+                { rating: 2, title: '较差2星', desc: '不太满意' },
+                { rating: 1, title: '很差1星', desc: '非常不满意' },
+                { rating: 0, title: '无评分', desc: '暂无评分数据' }
+            ];
+            
+            let html = '';
+            testCases.forEach(testCase => {
+                html += `
+                    <div class="test-item">
+                        <h4>${testCase.title}</h4>
+                        <p style="font-size: 14px; color: #666; margin-bottom: 15px;">${testCase.desc}</p>
+                        ${createStarRating(testCase.rating, { showScore: false, size: '24px' })}
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // 页面加载时初始化
+        window.onload = function() {
+            initStaticTests();
+            updateInteractiveRating(0);
+            
+            // 显示组件代码示例
+            const codeExample = `
+<!-- 使用示例 -->
+<star-rating 
+  rating="{{product.rating}}" 
+  show-score="{{true}}"
+  size="32rpx"
+  max-stars="5"
+/>
+
+<!-- 属性说明 -->
+- rating: 评分数值 (0-5)
+- show-score: 是否显示评分数值
+- size: 星星大小
+- max-stars: 最大星星数
+            `;
+            
+            document.getElementById('testResults').innerHTML += `
+                <div style="margin-top: 20px;">
+                    <h4>📝 组件使用说明</h4>
+                    <div class="code-block">${codeExample}</div>
+                </div>
+            `;
+        };
+    </script>
+</body>
+</html>

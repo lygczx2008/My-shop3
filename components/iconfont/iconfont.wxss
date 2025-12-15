@@ -1,0 +1,37 @@
+/* iconfont.wxss - 图标字体样式 */
+
+@font-face {
+  font-family: 'iconfont';
+  /* 本地图标字体文件 */
+  src: url('data:font/woff2;base64,d09GMgABAAAAAAJAAA4AAAAAAAEQAAAGpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGkAbGNoYWYAbAAAABsCAAEAAAAAAAAAAAAAAAAAAAAAAGgAbGhzZGxkAWAAAKABcBMAE2BCy0AyUATAr8Cy0AAQAFBQQABQgkQkRCBQYAEQqYASAApYBqBCy0BCqAAgATUAkBCy0BCqAAgAWUAkBCy0BCqAAAQAGuA0BQ8AqQ8qBQAqBCgAAAAAIAIEAAAAA/k8AAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAQABAQABAQAAAAAAA');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.iconfont {
+  font-family: 'iconfont' !important;
+  font-size: inherit;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 商品管理相关图标 */
+.icon-back::before { content: '\e600'; }
+.icon-add::before { content: '\e601'; }
+.icon-minus::before { content: '\e602'; }
+.icon-plus::before { content: '\e603'; }
+.icon-delete::before { content: '\e604'; }
+.icon-edit::before { content: '\e605'; }
+.icon-search::before { content: '\e606'; }
+.icon-camera::before { content: '\e607'; }
+.icon-quick::before { content: '\e608'; }
+.icon-batch::before { content: '\e609'; }
+.icon-import::before { content: '\e60a'; }
+.icon-export::before { content: '\e60b'; }
+.icon-category::before { content: '\e60c'; }
+.icon-arrow::before { content: '\e60d'; }
+.icon-check::before { content: '\e60e'; }
+.icon-pause::before { content: '\e60f'; }
+.icon-play::before { content: '\e610'; }
+.icon-empty::before { content: '\e611'; }

@@ -1,0 +1,67 @@
+<!-- 评价编写页面 -->
+<scroll-view class="container" scroll-y>
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">{{isEdit ? '编辑评价' : '发表评价'}}</text>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="product-section" wx:if="{{productInfo}}">
+    <view class="product-info">
+      <image class="product-image" wx:if="{{productInfo.productImage}}" src="{{productInfo.productImage}}" mode="aspectFill"></image>
+      <view class="product-details">
+        <text class="product-name">{{productInfo.productName}}</text>
+        <text class="product-spec">{{productInfo.productSpec || ''}}</text>
+        <text class="product-price">¥{{productInfo.productPrice}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评分 -->
+  <view class="rating-section">
+    <text class="section-title">评分</text>
+    <view class="rating-container">
+      <star-rating 
+        rating="{{rating}}" 
+        show-score="{{false}}"
+        size="56rpx"
+        max-stars="5"
+        interactive="{{true}}"
+        bindchange="onRatingChange"
+      />
+    </view>
+    <text class="rating-text">{{ratingText}}</text>
+  </view>
+
+  <!-- 评价内容 -->
+  <view class="content-section">
+    <text class="section-title">评价内容</text>
+    <textarea class="review-textarea" placeholder="请写下您的评价，分享给其他用户参考" maxlength="500" bindinput="onContentInput" value="{{reviewText}}"></textarea>
+    <text class="content-count">{{reviewText.length}}/500</text>
+  </view>
+
+  <!-- 图片上传 -->
+  <view class="image-section" wx:if="{{reviewImages && reviewImages.length > 0 || true}}">
+    <text class="section-title">添加图片</text>
+    <text class="section-desc">最多可上传5张图片</text>
+    <view class="image-list">
+      <!-- 已上传图片 -->
+      <view class="image-item" wx:for="{{reviewImages}}" wx:key="index" wx:if="{{item}}">
+        <image class="uploaded-image" src="{{item}}" mode="aspectFill" binderror="onImageError" data-img-index="{{index}}"></image>
+        <view class="delete-image" bindtap="deleteImage" data-index="{{index}}">
+          <text class="delete-icon">✕</text>
+        </view>
+      </view>
+      <!-- 上传按钮 -->
+      <view class="upload-btn" wx:if="{{reviewImages.length < 5}}" bindtap="chooseImage">
+        <text class="upload-icon">+</text>
+        <text class="upload-text">添加图片</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitReview" disabled="{{!canSubmit}}">{{isEdit ? '保存修改' : '提交评价'}}</button>
+  </view>
+</scroll-view>

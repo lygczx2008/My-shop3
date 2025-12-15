@@ -1,0 +1,15 @@
+{
+  "name": "paymentSecurity",
+  "version": "1.0.0",
+  "description": "支付安全验证和防重复支付机制云函数",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "wx-server-sdk": "latest",
+    "crypto": "latest"
+  },
+  "author": "Your Name",
+  "license": "ISC"
+}

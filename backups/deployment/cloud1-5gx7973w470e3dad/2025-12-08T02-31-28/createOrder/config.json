@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "openapi": [],
+    "db": [
+      {
+        "resource": "orders",
+        "action": [
+          "collection.add",
+          "collection.get"
+        ]
+      },
+      {
+        "resource": "products",
+        "action": [
+          "collection.get",
+          "collection.count"
+        ]
+      },
+      {
+        "resource": "cart",
+        "action": [
+          "collection.get",
+          "collection.remove"
+        ]
+      },
+      {
+        "resource": "users",
+        "action": [
+          "collection.get"
+        ]
+      }
+    ]
+  }
+}

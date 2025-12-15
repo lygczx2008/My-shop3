@@ -1,0 +1,58 @@
+{
+  "envId": "cloud1-5gx7973w470e3dad",
+  "functionRoot": "cloudfunctions",
+  "envVars": {
+    "ENVIRONMENT": "production",
+    "DEBUG": "false",
+    "WX_PAY_ENABLED": "false",
+    "DATABASE_TIMEOUT": "5000",
+    "LOG_LEVEL": "info"
+  },
+  "functions": {
+    "testGoodsQuery": {
+      "env": "cloud1-5gx7973w470e3dad",
+      "timeout": 20,
+      "memorySize": 256,
+      "envVars": {
+        "ENVIRONMENT": "production",
+        "WX_PAY_ENABLED": "false"
+      }
+    },
+    "goodsManager": {
+      "env": "cloud1-5gx7973w470e3dad",
+      "timeout": 20,
+      "memorySize": 256,
+      "envVars": {
+        "ENVIRONMENT": "production",
+        "WX_PAY_ENABLED": "false"
+      }
+    },
+    "createOrder": {
+      "env": "cloud1-5gx7973w470e3dad",
+      "timeout": 20,
+      "memorySize": 256,
+      "envVars": {
+        "ENVIRONMENT": "production",
+        "WX_PAY_ENABLED": "false"
+      }
+    },
+    "pay": {
+      "env": "cloud1-5gx7973w470e3dad",
+      "timeout": 20,
+      "memorySize": 256,
+      "envVars": {
+        "ENVIRONMENT": "production",
+        "WX_PAY_ENABLED": "false"
+      }
+    },
+    "paymentCallback": {
+      "env": "cloud1-5gx7973w470e3dad",
+      "timeout": 20,
+      "memorySize": 256,
+      "envVars": {
+        "ENVIRONMENT": "production",
+        "WX_PAY_ENABLED": "false"
+      }
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "version": "2.0",
+  "envId": "cloud1-5gx7973w470e3dad",
+  "functionRoot": "cloudfunctions",
+  "region": "ap-shanghai",
+  "isAutoOverwrite": false,
+  "functions": [
+    {
+      "name": "goodsManager",
+      "timeout": 20,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 256,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "orderManager",
+      "timeout": 20,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 256,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "userManager",
+      "timeout": 20,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 256,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "pay",
+      "timeout": 20,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production",
+        "MCHID": "YOUR_MCHID",
+        "WECHAT_PAY_KEY": "YOUR_WECHAT_PAY_KEY",
+        "WECHAT_PAY_CERT_PATH": "cert/apiclient_cert.pem"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 256,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "createOrder",
+      "timeout": 20,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 256,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "paymentCallbackEnhanced",
+      "timeout": 30,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production",
+        "WECHAT_APP_ID": "wx12e27e182728a1e6"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 512,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "wechatPayment",
+      "timeout": 30,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production",
+        "WECHAT_APP_ID": "wx12e27e182728a1e6",
+        "WECHAT_MCH_ID": "YOUR_WECHAT_MCH_ID"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 512,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "alipayPayment",
+      "timeout": 30,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production",
+        "ALIPAY_APP_ID": "YOUR_ALIPAY_APP_ID",
+        "ALIPAY_PRIVATE_KEY": "YOUR_ALIPAY_PRIVATE_KEY",
+        "ALIPAY_PUBLIC_KEY": "YOUR_ALIPAY_PUBLIC_KEY"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 512,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "paymentSync",
+      "timeout": 20,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 256,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "paymentSecurity",
+      "timeout": 15,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production",
+        "JWT_SECRET": "your_jwt_secret_key_here"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 256,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "paymentRecovery",
+      "timeout": 25,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 256,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "paymentErrorHandler",
+      "timeout": 15,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 256,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "testConnection",
+      "timeout": 10,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 128,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    },
+    {
+      "name": "updateOrderStatus",
+      "timeout": 15,
+      "envVariables": {
+        "ENV_ID": "cloud1-5gx7973w470e3dad",
+        "NODE_ENV": "production"
+      },
+      "runtime": "Nodejs18",
+      "memorySize": 256,
+      "ignore": [
+        "node_modules",
+        "*.test.js",
+        "*.md"
+      ]
+    }
+  ],
+  "databases": [
+    {
+      "envId": "cloud1-5gx7973w470e3dad",
+      "collectionName": "goods",
+      "description": "商品数据集合",
+      "permissions": {
+        "read": true,
+        "write": true
+      }
+    },
+    {
+      "envId": "cloud1-5gx7973w470e3dad",
+      "collectionName": "orders",
+      "description": "订单数据集合",
+      "permissions": {
+        "read": true,
+        "write": true
+      }
+    },
+    {
+      "envId": "cloud1-5gx7973w470e3dad",
+      "collectionName": "userInfo",
+      "description": "用户信息集合",
+      "permissions": {
+        "read": true,
+        "write": true
+      }
+    },
+    {
+      "envId": "cloud1-5gx7973w470e3dad",
+      "collectionName": "paymentLogs",
+      "description": "支付日志集合",
+      "permissions": {
+        "read": true,
+        "write": true
+      }
+    },
+    {
+      "envId": "cloud1-5gx7973w470e3dad",
+      "collectionName": "paymentTokens",
+      "description": "支付令牌集合",
+      "permissions": {
+        "read": true,
+        "write": true
+      }
+    },
+    {
+      "envId": "cloud1-5gx7973w470e3dad",
+      "collectionName": "errorLogs",
+      "description": "错误日志集合",
+      "permissions": {
+        "read": true,
+        "write": true
+      }
+    }
+  ],
+  "storage": {
+    "envId": "cloud1-5gx7973w470e3dad",
+    "rules": [
+      {
+        "action": "read",
+        "resource": "*"
+      },
+      {
+        "action": "write",
+        "resource": "user-uploads/*"
+      }
+    ]
+  },
+  "plugins": [],
+  "framework": {
+    "name": "wxapp",
+    "plugins": {},
+    "components": []
+  }
+}

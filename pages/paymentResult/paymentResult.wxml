@@ -1,0 +1,108 @@
+<!-- 支付结果页面 -->
+<view class="payment-result-container">
+  <!-- 头部状态展示 -->
+  <view class="result-header {{status === 'success' ? 'success' : (status === 'fail' ? 'fail' : 'detail')}}">
+    <view class="status-icon">
+      <icon type="{{status === 'success' ? 'success' : (status === 'fail' ? 'info' : 'success')}}" size="80" color="{{status === 'success' ? '#1AAD19' : (status === 'fail' ? '#FF4400' : '#1AAD19')}}"></icon>
+    </view>
+    <text class="status-title">{{status === 'success' ? '支付成功' : (status === 'fail' ? '支付失败' : '订单详情')}}</text>
+    <text class="status-desc">{{status === 'success' ? '您的订单已支付成功' : (status === 'fail' ? (errorMessage || '支付过程中出现问题') : '查看订单详细信息')}}</text>
+  </view>
+
+  <!-- 订单信息卡片 -->
+  <view class="order-info-card" wx:if="{{orderData}}">
+    <view class="card-header">
+      <text class="card-title">订单信息</text>
+    </view>
+    
+    <view class="info-item">
+      <text class="info-label">订单号</text>
+      <text class="info-value">{{orderData.orderNo}}</text>
+    </view>
+    
+    <view class="info-item">
+      <text class="info-label">支付金额</text>
+      <text class="info-value amount">¥{{orderData.actualAmount}}</text>
+    </view>
+    
+    <view class="info-item">
+      <text class="info-label">支付时间</text>
+      <text class="info-value">{{orderData.paymentTime || '--'}}</text>
+    </view>
+    
+    <view class="info-item">
+      <text class="info-label">支付方式</text>
+      <text class="info-value">{{orderData.paymentMethod === 'wechat' ? '微信支付' : orderData.paymentMethod}}</text>
+    </view>
+    
+    <view class="info-item" wx:if="{{orderData.transactionId}}">
+      <text class="info-label">交易单号</text>
+      <text class="info-value transaction-id">{{orderData.transactionId}}</text>
+    </view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="products-section" wx:if="{{orderData && orderData.products}}">
+    <view class="section-title">商品清单</view>
+    <view class="product-list">
+      <view class="product-item" wx:for="{{orderData.products}}" wx:key="productId">
+        <image src="{{item.image}}" class="product-image" mode="aspectFill" wx:if="{{item.image}}"></image>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <view class="product-specs">
+            <text class="spec">{{item.capacity}}</text>
+            <text class="spec">{{item.interface}}</text>
+          </view>
+          <view class="product-footer">
+            <text class="product-price">¥{{item.price}}</text>
+            <text class="product-quantity">×{{item.quantity}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="backToOrders" wx:if="{{status === 'detail'}}">
+      返回订单列表
+    </button>
+    
+    <button class="btn-primary" bindtap="viewOrderDetail" wx:if="{{status !== 'detail'}}">
+      查看订单详情
+    </button>
+    
+    <button class="btn-secondary" bindtap="continueShopping" wx:if="{{status === 'success'}}">
+      继续购物
+    </button>
+    
+    <button class="btn-retry" bindtap="retryPayment" wx:if="{{status === 'fail'}}">
+      重新支付
+    </button>
+    
+    <button class="btn-contact" bindtap="contactService" wx:if="{{status === 'fail'}}">
+      联系客服
+    </button>
+  </view>
+
+  <!-- 支付成功后的额外信息 -->
+  <view class="success-extra" wx:if="{{status === 'success'}}">
+    <view class="extra-title">支付成功提示</view>
+    <view class="extra-content">
+      <text class="extra-item">• 订单将在24小时内发货</text>
+      <text class="extra-item">• 您可以在"我的订单"中查看物流信息</text>
+      <text class="extra-item">• 如有问题，可随时联系客服</text>
+    </view>
+  </view>
+
+  <!-- 支付失败后的帮助信息 -->
+  <view class="fail-help" wx:if="{{status === 'fail'}}">
+    <view class="help-title">常见问题</view>
+    <view class="help-content">
+      <text class="help-item">• 请检查微信支付账户余额是否充足</text>
+      <text class="help-item">• 确认网络连接正常</text>
+      <text class="help-item">• 如多次失败，建议更换支付方式</text>
+      <text class="help-item">• 或联系客服寻求帮助</text>
+    </view>
+  </view>
+</view>

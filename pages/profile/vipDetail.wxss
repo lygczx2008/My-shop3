@@ -1,0 +1,299 @@
+/* pages/profile/vipDetail.wxss */
+
+/* 页面容器 */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #F5F5F5;
+}
+
+/* 页面标题栏 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: #FFFFFF;
+  border-bottom: 1rpx solid #F0F0F0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  flex: 1;
+  text-align: center;
+}
+
+.header-right {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+/* 会员状态显示 */
+.vip-status-section {
+  background-color: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 40rpx 30rpx;
+  text-align: center;
+}
+
+.vip-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.vip-status-icon {
+  margin-bottom: 10rpx;
+}
+
+.vip-status-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #FF4400;
+}
+
+.vip-status-desc {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+/* 通用标题 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  display: block;
+}
+
+/* 会员等级说明 */
+.vip-levels-section {
+  background-color: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+.vip-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.vip-level {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.vip-level.active {
+  background: #FFF4E6;
+  border-left: 4rpx solid #FF4400;
+}
+
+.level-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.level-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5rpx;
+}
+
+.level-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.level-desc {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* VIP权益展示区 */
+.vip-benefits-section {
+  background-color: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.benefit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.benefit-item:active {
+  background: #FFF4E6;
+}
+
+.benefit-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.benefit-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.benefit-desc {
+  font-size: 22rpx;
+  color: #666666;
+  line-height: 1.3;
+}
+
+/* 价格方案展示 */
+.vip-price-section {
+  background-color: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+.price-plans {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.price-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15rpx;
+  padding: 25rpx;
+  background: #F8F8F8;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.price-plan:active {
+  background: #FFF4E6;
+  transform: scale(0.98);
+}
+
+.plan-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10rpx;
+}
+
+.current-price {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #FF4400;
+}
+
+.original-price {
+  font-size: 28rpx;
+  color: #999999;
+  text-decoration: line-through;
+}
+
+.plan-duration {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.plan-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10rpx;
+  margin-top: 10rpx;
+}
+
+.benefit-tag {
+  background: #FF4400;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  padding: 5rpx 15rpx;
+  border-radius: 15rpx;
+}
+
+.plan-btn {
+  background: #FF4400;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 25rpx;
+  padding: 12rpx 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-top: 10rpx;
+  min-width: 200rpx;
+}
+
+.plan-btn:active {
+  background: #FF6B35;
+}
+
+/* 适配不同屏幕尺寸 */
+@media (min-width: 768px) {
+  .benefits-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .price-plans {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  
+  .price-plan {
+    flex: 1;
+    margin: 0 10rpx;
+  }
+}
+
+@media (max-width: 320px) {
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .price-plans {
+    flex-direction: column;
+  }
+}

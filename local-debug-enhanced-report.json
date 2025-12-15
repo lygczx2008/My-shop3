@@ -1,0 +1,107 @@
+{
+  "timestamp": "2025-12-08T02:29:53.635Z",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "mode": "本地调试验证",
+  "summary": {
+    "totalTests": 6,
+    "passedTests": 6,
+    "failedTests": 0
+  },
+  "results": {
+    "connection": {
+      "success": true,
+      "latency": 1765160987691
+    },
+    "database": [
+      {
+        "operation": "products.read",
+        "success": true,
+        "result": {
+          "data": [],
+          "total": 0
+        }
+      },
+      {
+        "operation": "products.count",
+        "success": true,
+        "result": {
+          "total": 0
+        }
+      },
+      {
+        "operation": "debug.add",
+        "success": true,
+        "result": {
+          "_id": "test_1765160987693"
+        }
+      }
+    ],
+    "functions": [
+      {
+        "function": "testGoodsQuery",
+        "success": true,
+        "latency": 641,
+        "response": {
+          "code": 0,
+          "data": [],
+          "msg": "查询成功",
+          "total": 0
+        }
+      },
+      {
+        "function": "goodsManager",
+        "success": true,
+        "latency": 865,
+        "response": {
+          "success": true,
+          "list": [],
+          "total": 0,
+          "page": 1,
+          "size": 5
+        }
+      },
+      {
+        "function": "createOrder",
+        "success": true,
+        "latency": 864,
+        "response": {
+          "code": 1,
+          "msg": "测试模式，订单创建已禁用"
+        }
+      }
+    ],
+    "storage": {
+      "success": true,
+      "fileID": "cloud://test-env/debug/test.jpg",
+      "tempURL": "https://temp.example.com/cloud://test-env/debug/test.jpg"
+    },
+    "consistency": {
+      "success": true,
+      "reads": [
+        0,
+        0,
+        0
+      ],
+      "consistent": true
+    },
+    "performance": [
+      {
+        "test": "concurrent-calls",
+        "success": true,
+        "totalTime": 1409,
+        "avgTime": 281.8,
+        "concurrentCalls": 5
+      }
+    ]
+  },
+  "performance": [
+    {
+      "test": "concurrent-calls",
+      "success": true,
+      "totalTime": 1409,
+      "avgTime": 281.8,
+      "concurrentCalls": 5
+    }
+  ],
+  "recommendations": []
+}

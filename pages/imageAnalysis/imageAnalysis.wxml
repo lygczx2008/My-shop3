@@ -1,0 +1,84 @@
+<!-- 图片分析页面 -->
+<view class="image-analysis-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-left" bindtap="goBack">
+      <icon type="back" size="24" color="#333"></icon>
+      <text class="header-title">图片分析</text>
+    </view>
+    <view class="header-right">
+      <icon type="list" size="24" color="#333" bindtap="showImageHistory"></icon>
+    </view>
+  </view>
+
+  <!-- 图片上传区域 -->
+  <view class="upload-section">
+    <view class="upload-title">上传图片</view>
+    <view class="upload-tips">支持JPG、PNG、GIF格式，单张不超过5MB</view>
+    
+    <!-- 上传按钮 -->
+    <view class="upload-btn" bindtap="chooseImage">
+      <icon type="add" size="48" color="#999"></icon>
+      <text class="upload-text">点击上传图片</text>
+    </view>
+    
+    <!-- 图片预览区域 -->
+    <view class="preview-section" wx:if="{{selectedImage}}">
+      <image src="{{selectedImage}}" class="preview-image" mode="aspectFit"></image>
+      <view class="preview-actions">
+        <button class="action-btn cancel-btn" bindtap="cancelPreview">取消</button>
+        <button class="action-btn send-btn" bindtap="sendImageToChat">发送到聊天</button>
+        <button class="action-btn analyze-btn" bindtap="analyzeImage" loading="{{isAnalyzing}}">开始分析</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分析结果区域 -->
+  <view class="result-section" wx:if="{{analysisResult}}">
+    <view class="result-title">分析结果</view>
+    <view class="result-content">
+      <view class="result-item">
+        <text class="result-label">图片类型：</text>
+        <text class="result-value">{{analysisResult.imageType}}</text>
+      </view>
+      <view class="result-item">
+        <text class="result-label">主要内容：</text>
+        <text class="result-value">{{analysisResult.mainContent}}</text>
+      </view>
+      <view class="result-item">
+        <text class="result-label">关键元素：</text>
+        <view class="keywords">
+          <text class="keyword-item" wx:for="{{analysisResult.keywords}}" wx:key="{{index}}">{{item}}</text>
+        </view>
+      </view>
+      <view class="result-item">
+        <text class="result-label">分析时间：</text>
+        <text class="result-value">{{analysisResult.analyzeTime}}</text>
+      </view>
+    </view>
+    <button class="save-btn" bindtap="saveAnalysisResult">保存分析结果</button>
+  </view>
+
+  <!-- 图片历史记录弹窗 -->
+  <view class="history-modal" wx:if="{{showHistoryModal}}">
+    <view class="history-modal-content">
+      <view class="history-header">
+        <text class="history-title">上传历史</text>
+        <icon type="clear" size="24" color="#999" bindtap="hideImageHistory"></icon>
+      </view>
+      <scroll-view class="history-list" scroll-y>
+        <view class="history-item" wx:for="{{imageHistory}}" wx:key="{{item.id}}" bindtap="viewHistoryImage" data-index="{{index}}">
+          <image src="{{item.imagePath}}" class="history-image" mode="aspectFill"></image>
+          <view class="history-info">
+            <text class="history-time">{{item.uploadTime}}</text>
+            <text class="history-type">{{item.imageType}}</text>
+          </view>
+          <icon type="delete" size="20" color="#ff4444" bindtap="deleteHistoryImage" data-index="{{index}}" catchtap></icon>
+        </view>
+        <view class="empty-history" wx:if="{{imageHistory.length === 0}}">
+          <text>暂无上传历史</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

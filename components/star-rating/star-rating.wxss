@@ -1,0 +1,187 @@
+/* 星级评分组件样式 */
+
+.star-rating-container {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.interactive {
+  cursor: pointer;
+}
+
+/* 评分数值样式 */
+.rating-score {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.score-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.score-decimal {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+/* 星星容器 */
+.stars-container {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+/* 可交互的星星容器，增加间距 */
+.star-rating-container.interactive .stars-container {
+  gap: 24rpx;
+}
+
+/* 星星包装器 */
+.star-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.star-wrapper.star-interactive {
+  cursor: pointer;
+}
+
+.star-wrapper.star-interactive:hover {
+  transform: scale(1.1);
+}
+
+.star-wrapper.star-interactive:active {
+  transform: scale(0.95);
+}
+
+/* 星星图标基础样式 */
+.star-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* 星星文字 */
+.star-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 黄色实心星星 */
+.star-filled .star-text {
+  color: #FFD700; /* 金黄色 */
+  text-shadow: 0 1rpx 2rpx rgba(255, 215, 0, 0.3);
+  filter: drop-shadow(0 1rpx 1rpx rgba(255, 215, 0, 0.2));
+}
+
+/* 半星样式 */
+.star-half .star-text {
+  color: #FFD700; /* 金黄色 */
+  text-shadow: 0 1rpx 2rpx rgba(255, 215, 0, 0.3);
+  filter: drop-shadow(0 1rpx 1rpx rgba(255, 215, 0, 0.2));
+  opacity: 0.5; /* 半透明效果 */
+}
+
+/* 空心星星 */
+.star-empty .star-text {
+  color: #E0E0E0; /* 浅灰色 */
+}
+
+/* 无评分样式 */
+.no-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28rpx;
+}
+
+.no-rating-text {
+  font-size: 24rpx;
+  color: #999999;
+  font-style: italic;
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .stars-container {
+    gap: 4rpx;
+  }
+  
+  .score-value {
+    font-size: 28rpx;
+  }
+  
+  .score-decimal {
+    font-size: 18rpx;
+  }
+  
+  .no-rating-text {
+    font-size: 22rpx;
+  }
+}
+
+@media (max-width: 320px) {
+  .star-rating-container {
+    gap: 12rpx;
+  }
+  
+  .stars-container {
+    gap: 2rpx;
+  }
+  
+  .score-value {
+    font-size: 24rpx;
+  }
+  
+  .score-decimal {
+    font-size: 16rpx;
+  }
+  
+  .no-rating-text {
+    font-size: 20rpx;
+  }
+}
+
+/* 动画效果 */
+@keyframes starPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.star-filled,
+.star-half {
+  animation: starPulse 0.3s ease-in-out;
+}
+
+/* 可交互状态的星星 */
+.star-interactive .star-text {
+  transition: all 0.2s ease;
+}
+
+.star-interactive:hover .star-filled .star-text,
+.star-interactive:hover .star-half .star-text {
+  color: #FFC107; /* 更亮的金黄色 */
+  transform: scale(1.1);
+}
+
+.star-interactive:hover .star-empty .star-text {
+  color: #CCCCCC; /* 悬停时变亮 */
+  transform: scale(1.1);
+}

@@ -1,0 +1,184 @@
+<!--商品列表页-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-bar">
+      <input class="search-input" placeholder="搜索商品名称、规格" value="{{searchKeyword}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearchConfirm" />
+      <button class="search-btn" bindtap="onSearchConfirm">搜索</button>
+    </view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-section">
+    <view class="filter-tabs">
+      <view class="tab-item {{sortType === 'default' ? 'active' : ''}}" bindtap="changeSort" data-type="default">
+        <text>综合</text>
+      </view>
+      <view class="tab-item {{sortType === 'sales' ? 'active' : ''}}" bindtap="changeSort" data-type="sales">
+        <text>销量</text>
+        <view class="sort-icon {{sortOrder === 'desc' ? 'desc' : ''}}"></view>
+      </view>
+      <view class="tab-item {{sortType === 'price' ? 'active' : ''}}" bindtap="changeSort" data-type="price">
+        <text>价格</text>
+        <view class="sort-icon {{sortOrder === 'desc' ? 'desc' : ''}}"></view>
+      </view>
+    </view>
+    
+    <view class="filter-btn" bindtap="showFilter">
+      <text>筛选</text>
+      <icon type="search" size="14"></icon>
+    </view>
+  </view>
+
+  <!-- 筛选弹窗 -->
+  <view class="filter-modal {{showFilterModal ? 'show' : ''}}" bindtap="hideFilter">
+    <view class="filter-content" catchtap="stopPropagation">
+      <view class="filter-header">
+        <text>商品筛选</text>
+        <icon type="clear" size="20" bindtap="hideFilter"></icon>
+      </view>
+      
+      <!-- 容量筛选 -->
+      <view class="filter-group">
+        <text class="filter-title">容量</text>
+        <view class="filter-options">
+          <view class="option-item {{!selectedCapacity ? 'active' : ''}}" bindtap="selectCapacity" data-value="">
+            <text>全部</text>
+          </view>
+          <view class="option-item {{selectedCapacity === '16G' ? 'active' : ''}}" bindtap="selectCapacity" data-value="16G">
+            <text>16G</text>
+          </view>
+          <view class="option-item {{selectedCapacity === '32G' ? 'active' : ''}}" bindtap="selectCapacity" data-value="32G">
+            <text>32G</text>
+          </view>
+          <view class="option-item {{selectedCapacity === '64G' ? 'active' : ''}}" bindtap="selectCapacity" data-value="64G">
+            <text>64G</text>
+          </view>
+          <view class="option-item {{selectedCapacity === '128G' ? 'active' : ''}}" bindtap="selectCapacity" data-value="128G">
+            <text>128G</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 接口类型筛选 -->
+      <view class="filter-group">
+        <text class="filter-title">接口类型</text>
+        <view class="filter-options">
+          <view class="option-item {{!selectedInterface ? 'active' : ''}}" bindtap="selectInterface" data-value="">
+            <text>全部</text>
+          </view>
+          <view class="option-item {{selectedInterface === 'USB-A' ? 'active' : ''}}" bindtap="selectInterface" data-value="USB-A">
+            <text>USB-A</text>
+          </view>
+          <view class="option-item {{selectedInterface === 'Type-C' ? 'active' : ''}}" bindtap="selectInterface" data-value="Type-C">
+            <text>Type-C</text>
+          </view>
+          <view class="option-item {{selectedInterface === '双接口' ? 'active' : ''}}" bindtap="selectInterface" data-value="双接口">
+            <text>双接口</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 价格区间筛选 -->
+      <view class="filter-group">
+        <text class="filter-title">价格区间</text>
+        <view class="price-range">
+          <input class="price-input" placeholder="最低价" type="number" value="{{minPrice}}" bindinput="onMinPriceInput" />
+          <text class="price-separator">-</text>
+          <input class="price-input" placeholder="最高价" type="number" value="{{maxPrice}}" bindinput="onMaxPriceInput" />
+        </view>
+      </view>
+      
+      <view class="filter-actions">
+        <button class="reset-btn" bindtap="resetFilter">重置</button>
+        <button class="confirm-btn" bindtap="confirmFilter">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="product-list" wx:if="{{products.length > 0}}">
+    <view class="product-item" wx:for="{{products}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="product-image-container">
+        <!-- 占位图 -->
+        <view class="image-placeholder" wx:if="{{!item.image && !item.imageError}}">
+          <icon type="search" size="60" color="#CCCCCC"></icon>
+          <text>图片加载中...</text>
+        </view>
+        <!-- 图片 -->
+        <image src="{{item.image}}" 
+               class="product-image" 
+               mode="aspectFill"
+               bindload="onImageLoad"
+               binderror="onImageError"
+               data-index="{{index}}"
+               wx:if="{{item.image}}">
+        </image>
+        <!-- 加载状态 -->
+        <view class="image-loading" wx:if="{{item.loading}}">
+          <view class="loading-spinner"></view>
+        </view>
+        <!-- 图片错误状态 -->
+        <view class="image-error" wx:if="{{item.imageError}}">
+          <icon type="search" size="60" color="#999999"></icon>
+          <text>加载失败</text>
+        </view>
+        <!-- 商品标签 -->
+        <view class="product-tags">
+          <text class="tag" wx:if="{{item.isNew}}">新品</text>
+          <text class="tag tag-hot" wx:if="{{item.isHot}}">热销</text>
+          <text class="tag tag-discount" wx:if="{{item.discount}}">{{item.discount}}折</text>
+        </view>
+      </view>
+      
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-desc">{{item.description}}</text>
+        
+        <!-- 规格 -->
+        <view class="product-specs">
+          <text class="spec">{{item.capacity}}</text>
+          <text class="spec">{{item.interface}}</text>
+        </view>
+        
+        <!-- 核心卖点 -->
+        <view class="product-features">
+          <text class="feature" wx:for="{{item.features}}" wx:key="*this" wx:for-item="feature">{{feature}}</text>
+        </view>
+        
+        <!-- 价格、销量和操作按钮 -->
+        <view class="product-footer">
+          <view class="price-section">
+            <text class="product-price">¥{{item.price}}</text>
+            <text class="original-price" wx:if="{{item.originalPrice && item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+          </view>
+          <view class="footer-right">
+            <text class="product-sales">已售{{item.sales}}件</text>
+            <!-- 操作按钮 -->
+            <button class="add-cart-btn" catchtap="addToCart" data-product="{{item}}">
+              <icon type="success" size="16"></icon>
+              加购
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{products.length === 0 && !loading}}">
+    <image src="/images/placehold.png" class="empty-image"></image>
+    <text class="empty-text">暂无相关商品</text>
+    <button class="empty-btn" bindtap="goToHome">去首页看看</button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 没有更多数据 -->
+  <view class="no-more" wx:if="{{!hasMore && products.length > 0}}">
+    <text>没有更多商品了</text>
+  </view>
+</view>

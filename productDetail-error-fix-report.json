@@ -1,0 +1,36 @@
+{
+  "timestamp": "2025-12-08T11:55:59.266Z",
+  "error": {
+    "type": "TypeError",
+    "message": "Cannot set property 'avatar' of undefined",
+    "location": "productDetail.js:132",
+    "function": "onImageLoadError"
+  },
+  "causes": [
+    "reviews 数组为空或未初始化",
+    "index 参数超出数组范围",
+    "WXML 中的索引绑定错误",
+    "缺少边界条件检查"
+  ],
+  "solutions": [
+    {
+      "name": "增加空值检查",
+      "description": "在访问数组元素前检查是否为 undefined"
+    },
+    {
+      "name": "修复索引绑定",
+      "description": "修正 WXML 中的 data-index 绑定"
+    },
+    {
+      "name": "增强错误处理",
+      "description": "添加更详细的错误日志和边界验证"
+    }
+  ],
+  "fixStatus": "ready",
+  "testRecommendations": [
+    "重新编译小程序测试",
+    "模拟图片加载失败场景",
+    "检查控制台错误日志",
+    "验证默认图片替换功能"
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "timestamp": "2025-12-08T02:33:28.828Z",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "configuration": {
+    "environmentVariables": [
+      {
+        "key": "ENVIRONMENT",
+        "value": "production",
+        "success": true
+      },
+      {
+        "key": "DEBUG",
+        "value": "false",
+        "success": true
+      },
+      {
+        "key": "WX_PAY_ENABLED",
+        "value": "false",
+        "success": true
+      },
+      {
+        "key": "WX_PAY_MCH_ID",
+        "value": "",
+        "success": true
+      },
+      {
+        "key": "WX_PAY_API_KEY",
+        "value": "",
+        "success": true
+      },
+      {
+        "key": "ALIPAY_ENABLED",
+        "value": "false",
+        "success": true
+      },
+      {
+        "key": "ALIPAY_APP_ID",
+        "value": "",
+        "success": true
+      },
+      {
+        "key": "ALIPAY_PRIVATE_KEY",
+        "value": "",
+        "success": true
+      },
+      {
+        "key": "DATABASE_TIMEOUT",
+        "value": "5000",
+        "success": true
+      },
+      {
+        "key": "FUNCTION_TIMEOUT",
+        "value": "20",
+        "success": true
+      },
+      {
+        "key": "MAX_REQUEST_SIZE",
+        "value": "1024",
+        "success": true
+      },
+      {
+        "key": "CORS_ORIGIN",
+        "value": "*",
+        "success": true
+      },
+      {
+        "key": "LOG_LEVEL",
+        "value": "info",
+        "success": true
+      }
+    ],
+    "functionPermissions": [
+      {
+        "function": "testGoodsQuery",
+        "permissions": {
+          "database": [
+            "read"
+          ],
+          "storage": [
+            "read"
+          ],
+          "functions": []
+        },
+        "success": true
+      },
+      {
+        "function": "goodsManager",
+        "permissions": {
+          "database": [
+            "read",
+            "write",
+            "create",
+            "update",
+            "delete"
+          ],
+          "storage": [
+            "read",
+            "write"
+          ],
+          "functions": [
+            "createOrder",
+            "updateOrderStatus"
+          ]
+        },
+        "success": false,
+        "error": "无效的操作类型: createOrder"
+      },
+      {
+        "function": "createOrder",
+        "permissions": {
+          "database": [
+            "read",
+            "write",
+            "create"
+          ],
+          "storage": [
+            "write"
+          ],
+          "functions": [
+            "pay",
+            "paymentCallback"
+          ]
+        },
+        "success": false,
+        "error": "无效的操作类型: pay"
+      },
+      {
+        "function": "pay",
+        "permissions": {
+          "database": [
+            "read",
+            "write",
+            "update"
+          ],
+          "storage": [
+            "read"
+          ],
+          "functions": [
+            "paymentCallback",
+            "createOrder"
+          ]
+        },
+        "success": false,
+        "error": "无效的操作类型: paymentCallback"
+      },
+      {
+        "function": "paymentCallback",
+        "permissions": {
+          "database": [
+            "read",
+            "write",
+            "update"
+          ],
+          "storage": [
+            "read"
+          ],
+          "functions": [
+            "updateOrderStatus"
+          ]
+        },
+        "success": false,
+        "error": "无效的操作类型: updateOrderStatus"
+      }
+    ],
+    "collectionPermissions": [
+      {
+        "collection": "products",
+        "permissions": {
+          "read": [
+            "testGoodsQuery",
+            "goodsManager",
+            "createOrder",
+            "pay"
+          ],
+          "write": [
+            "goodsManager"
+          ],
+          "create": [
+            "goodsManager"
+          ],
+          "update": [
+            "goodsManager"
+          ],
+          "delete": [
+            "goodsManager"
+          ]
+        },
+        "success": true
+      },
+      {
+        "collection": "orders",
+        "permissions": {
+          "read": [
+            "createOrder",
+            "pay",
+            "paymentCallback",
+            "goodsManager"
+          ],
+          "write": [
+            "createOrder",
+            "paymentCallback"
+          ],
+          "create": [
+            "createOrder"
+          ],
+          "update": [
+            "paymentCallback",
+            "goodsManager"
+          ],
+          "delete": [
+            "goodsManager"
+          ]
+        },
+        "success": true
+      },
+      {
+        "collection": "users",
+        "permissions": {
+          "read": [
+            "createOrder",
+            "pay",
+            "paymentCallback"
+          ],
+          "write": [
+            "createOrder",
+            "pay",
+            "paymentCallback"
+          ],
+          "update": [
+            "createOrder",
+            "pay",
+            "paymentCallback"
+          ]
+        },
+        "success": true
+      },
+      {
+        "collection": "payments",
+        "permissions": {
+          "read": [
+            "pay",
+            "paymentCallback",
+            "createOrder"
+          ],
+          "write": [
+            "pay",
+            "paymentCallback"
+          ],
+          "create": [
+            "pay"
+          ],
+          "update": [
+            "paymentCallback"
+          ]
+        },
+        "success": true
+      }
+    ]
+  },
+  "validation": {
+    "functions": {
+      "total": 5,
+      "valid": 1,
+      "invalid": 4
+    },
+    "collections": {
+      "total": 4,
+      "valid": 4,
+      "invalid": 0
+    },
+    "allValid": false
+  },
+  "summary": {
+    "totalEnvVars": 13,
+    "successfulEnvVars": 13,
+    "totalFunctions": 5,
+    "successfulFunctions": 1,
+    "totalCollections": 4,
+    "successfulCollections": 4
+  },
+  "securityNotes": [
+    "微信支付已禁用（无商户号）",
+    "数据库访问权限已最小化配置",
+    "云函数间调用权限已严格控制",
+    "生产环境调试模式已关闭"
+  ]
+}

@@ -1,0 +1,1405 @@
+/**个人中心页样式**/
+
+page {
+  background-color: #F5F5F5;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 用户信息区 */
+.user-section {
+  background: linear-gradient(135deg, #FF4400 0%, #FF6B35 100%);
+  padding: 60rpx 30rpx 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.avatar-container {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* 适配小屏幕设备的头像样式 */
+@media (max-width: 320px) {
+  .avatar {
+    width: 100rpx;
+    height: 100rpx;
+  }
+}
+
+@media (max-width: 375px) {
+  .avatar {
+    width: 110rpx;
+    height: 110rpx;
+  }
+}
+
+@media (max-width: 414px) {
+  .avatar {
+    width: 115rpx;
+    height: 115rpx;
+  }
+}
+
+/* 适配大屏幕设备的头像样式 */
+@media (min-width: 768px) {
+  .avatar {
+    width: 140rpx;
+    height: 140rpx;
+    border-width: 6rpx;
+  }
+}
+
+@media (min-width: 1024px) {
+  .avatar {
+    width: 160rpx;
+    height: 160rpx;
+  }
+}
+
+.login-text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 500;
+  z-index: 2;
+  position: relative;
+}
+
+.nickname {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-align: left;
+  display: block;
+  line-height: 1.3;
+  max-width: 200rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  min-width: 0;
+}
+
+.user-id {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+}
+
+.login-btn {
+  background: rgba(255, 255, 255, 0.9);
+  color: #FF4400;
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  border-radius: 25rpx;
+  padding: 12rpx 36rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-left: 0;
+  align-self: flex-start;
+  min-width: 120rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 移动设备优化 */
+@media (max-width: 414px) {
+  .user-info {
+    gap: 20rpx;
+  }
+  
+  .nickname {
+    max-width: 160rpx;
+    font-size: 28rpx;
+  }
+  
+  .login-btn {
+    padding: 10rpx 28rpx;
+    font-size: 26rpx;
+    min-width: 100rpx;
+  }
+}
+
+/* VIP状态 */
+.vip-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20rpx 30rpx;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.vip-section:active {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(0.98);
+}
+
+.vip-arrow {
+  margin-left: 20rpx;
+}
+
+.vip-info {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.vip-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.vip-text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+.vip-benefits {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 10rpx 15rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.1);
+  display: inline-block;
+  touch-action: manipulation;
+  position: relative;
+}
+
+.vip-benefits::after {
+  content: "";
+  position: absolute;
+  right: -8rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #FFD700;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateY(-50%) scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.vip-benefits:active {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(0.95);
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.vip-benefits-hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+/* 订单统计 */
+.order-stats {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.stats-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.stats-more {
+  font-size: 28rpx;
+  color: #FF4400;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 30rpx;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.stats-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #FF4400;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 通用标题 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+/* 常用功能 */
+.function-section {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+.function-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.function-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: all 0.3s ease;
+}
+
+.function-item:last-child {
+  border-bottom: none;
+}
+
+.function-item:active {
+  background: #F8F8F8;
+}
+
+.function-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.function-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.function-name {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+/* 客服服务 */
+.service-section {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.service-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: all 0.3s ease;
+}
+
+.service-item:last-child {
+  border-bottom: none;
+}
+
+.service-item:active {
+  background: #F8F8F8;
+}
+
+.service-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.service-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.service-name {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.service-right {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.service-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 关于我们 */
+.about-section {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+.about-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: all 0.3s ease;
+}
+
+.about-item:last-child {
+  border-bottom: none;
+}
+
+.about-item:active {
+  background: #F8F8F8;
+}
+
+.about-name {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+/* 退出登录 */
+.logout-section {
+  padding: 40rpx 30rpx;
+}
+
+.logout-btn {
+  width: 100%;
+  background: #FFFFFF;
+  color: #FF4400;
+  border: 1rpx solid #FF4400;
+  border-radius: 25rpx;
+  padding: 25rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.logout-btn:active {
+  background: #FFF4E6;
+}
+
+/* 管理员功能入口 */
+.admin-section {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25rpx;
+}
+
+.admin-item-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.admin-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx;
+  background: #FFF8F5;
+  border: 1rpx solid #FFECE3;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.admin-item:active {
+  background: #FFECE3;
+  transform: translateX(10rpx);
+}
+
+.admin-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.admin-icon {
+  font-size: 36rpx;
+}
+
+.admin-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #FF4400;
+}
+
+/* 管理员功能入口 - 增强视觉提示 */
+.admin-section .section-title {
+  color: #FF4400;
+  border-bottom-color: #FFECE3;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.admin-section .section-title::before {
+  content: "🔧";
+  font-size: 32rpx;
+}
+
+/* 中文友好的功能描述 */
+.admin-desc {
+  font-size: 22rpx;
+  color: #FF8C66;
+  margin-top: 10rpx;
+  margin-left: 56rpx;
+  line-height: 1.4;
+}
+
+/* 统一轮播图管理容器 */
+.carousel-management-container {
+  margin: 20rpx 0;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid #F0F0F0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.carousel-management-container:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 轮播图管理头部 */
+.carousel-management-header {
+  padding: 30rpx 25rpx 20rpx 25rpx;
+  background: linear-gradient(135deg, #FFF8F5 0%, #FFECE3 50%, #FFE8DC 100%);
+  border-bottom: 2rpx solid #FFE0D0;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-management-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.3) 50%, 
+    transparent 100%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.management-title-section {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.management-icon {
+  font-size: 36rpx;
+}
+
+.management-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF4400;
+}
+
+.management-desc {
+  font-size: 22rpx;
+  color: #FF8C66;
+  margin-left: 48rpx;
+}
+
+/* 轮播图管理项 */
+.carousel-item {
+  padding: 25rpx;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border-bottom: 1rpx solid #F5F5F5;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4rpx;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #FF4400, transparent);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.carousel-item:hover::before {
+  transform: scaleY(1);
+}
+
+.carousel-item:last-child {
+  border-bottom: none;
+}
+
+.carousel-item:active {
+  background: #FAFAFA;
+  transform: translateX(8rpx);
+}
+
+/* 主页轮播图项 */
+.carousel-item.main-carousel-item {
+  background: #FFF8F5;
+  border-left: 4rpx solid #FF4400;
+}
+
+.carousel-item.main-carousel-item::before {
+  background: linear-gradient(180deg, transparent, #FF4400, transparent);
+}
+
+/* 详情页轮播图项 */
+.carousel-item.detail-carousel-item {
+  background: #F8FFF9;
+  border-left: 4rpx solid #4CAF50;
+}
+
+.carousel-item.detail-carousel-item::before {
+  background: linear-gradient(180deg, transparent, #4CAF50, transparent);
+}
+
+/* 轮播图项头部 */
+.carousel-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.carousel-item-title-section {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.carousel-item-icon {
+  font-size: 28rpx;
+}
+
+.carousel-item-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.carousel-item-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+
+
+/* 轮播图卡片操作按钮 */
+.carousel-btn.small {
+  padding: 10rpx 15rpx;
+  font-size: 20rpx;
+  border-radius: 20rpx;
+  border: none;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto;
+  min-width: auto;
+  white-space: nowrap;
+}
+
+.carousel-btn.small.primary {
+  background-color: #FF4400;
+  color: #FFFFFF;
+}
+
+.carousel-btn.small.secondary {
+  background-color: #F8F8F8;
+  color: #666666;
+  border: 1rpx solid #E0E0E0;
+}
+
+.carousel-btn.small:active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+/* 轮播图项统计信息 */
+.carousel-item-stats {
+  display: flex;
+  gap: 24rpx;
+  margin-left: 40rpx;
+}
+
+.stats-item {
+  font-size: 24rpx;
+  color: #666666;
+  background: #FFFFFF;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid #E0E0E0;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.main-carousel-item .stats-item {
+  border-color: #FFECE3;
+  background: #FFF8F5;
+  color: #FF4400;
+}
+
+.detail-carousel-item .stats-item {
+  border-color: #E8F5E9;
+  background: #F8FFF9;
+  color: #4CAF50;
+}
+
+/* 轮播图卡片操作按钮 */
+.carousel-actions {
+  display: flex;
+  gap: 12rpx;
+  margin-left: 44rpx;
+  flex-wrap: wrap;
+}
+
+.carousel-btn {
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  border: none;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.carousel-btn.primary {
+  background-color: #FF4400;
+  color: #FFFFFF;
+}
+
+.carousel-btn.primary:active {
+  background-color: #E63900;
+  transform: scale(0.95);
+}
+
+.carousel-btn.secondary {
+  background-color: #F8F8F8;
+  color: #666666;
+  border: 1rpx solid #E0E0E0;
+}
+
+.carousel-btn.secondary:active {
+  background-color: #F0F0F0;
+  transform: scale(0.95);
+}
+
+/* 轮播图项底部提示 */
+.carousel-item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8rpx;
+  margin-left: 40rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx dashed #E0E0E0;
+}
+
+.carousel-item-footer .footer-text {
+  font-size: 20rpx;
+  color: #999999;
+  flex: 1;
+}
+
+.carousel-item-footer icon {
+  transition: transform 0.3s ease;
+  color: #CCCCCC;
+}
+
+.carousel-item:hover .carousel-item-footer icon {
+  transform: translateX(4rpx);
+  color: #FF4400;
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .carousel-item-stats {
+    flex-direction: column;
+    gap: 8rpx;
+    margin-left: 0;
+  }
+  
+  .carousel-item-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12rpx;
+  }
+  
+  .carousel-item-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .carousel-btn {
+    flex: 1;
+    text-align: center;
+  }
+  
+  .management-desc {
+    margin-left: 0;
+    margin-top: 8rpx;
+  }
+}
+
+/* 适配不同屏幕尺寸 */
+@media (min-width: 768px) {
+  .admin-item {
+    padding: 30rpx;
+    font-size: 32rpx;
+  }
+  
+  .admin-name {
+    font-size: 32rpx;
+  }
+  
+  .carousel-item-icon {
+    font-size: 32rpx;
+  }
+  
+  .carousel-item-title {
+    font-size: 30rpx;
+  }
+  
+  .management-title {
+    font-size: 36rpx;
+  }
+  
+  .management-icon {
+    font-size: 40rpx;
+  }
+  
+  .carousel-item-stats {
+    gap: 30rpx;
+  }
+  
+  .stats-item {
+    font-size: 26rpx;
+  }
+  
+  .carousel-btn {
+    padding: 12rpx 24rpx;
+    font-size: 24rpx;
+  }
+  
+  .management-desc {
+    font-size: 24rpx;
+  }
+}
+
+@media (max-width: 320px) {
+  .admin-section {
+    padding: 20rpx;
+  }
+  
+  .admin-item {
+    padding: 20rpx;
+  }
+  
+  .admin-name {
+    font-size: 28rpx;
+  }
+  
+  .carousel-item-icon {
+    font-size: 26rpx;
+  }
+  
+  .carousel-item-title {
+    font-size: 26rpx;
+  }
+  
+  .management-title {
+    font-size: 28rpx;
+  }
+  
+  .management-icon {
+    font-size: 32rpx;
+  }
+  
+  .carousel-item-stats {
+    gap: 16rpx;
+    margin-left: 0;
+  }
+  
+  .stats-item {
+    font-size: 22rpx;
+  }
+  
+  .carousel-btn {
+    padding: 8rpx 16rpx;
+    font-size: 20rpx;
+  }
+  
+  .management-desc {
+    font-size: 20rpx;
+    margin-left: 0;
+  }
+}
+
+/* VIP模块样式 */
+.vip-module {
+  background: #FFFFFF;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+}
+
+/* 会员状态显示 */
+.vip-status {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.vip-status-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.vip-status-desc {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* VIP权益展示区 */
+.vip-benefits-section {
+  margin-bottom: 30rpx;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.benefit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.benefit-item:active {
+  background: #FFF4E6;
+}
+
+.benefit-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.benefit-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.benefit-desc {
+  font-size: 22rpx;
+  color: #666666;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* 价格方案展示 */
+.vip-price-section {
+  margin-bottom: 20rpx;
+}
+
+.price-plans {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20rpx;
+}
+
+.price-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.price-plan:active {
+  background: #FFF4E6;
+}
+
+.plan-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  min-width: 120rpx;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10rpx;
+}
+
+.current-price {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #FF4400;
+}
+
+.original-price {
+  font-size: 24rpx;
+  color: #999999;
+  text-decoration: line-through;
+}
+
+.plan-duration {
+  font-size: 24rpx;
+  color: #666666;
+  min-width: 100rpx;
+}
+
+.plan-btn {
+  background: #FF4400;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 20rpx;
+  padding: 8rpx 20rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  min-width: 100rpx;
+}
+
+.plan-btn:active {
+  background: #FF6B35;
+}
+
+/* 会员等级说明 */
+.vip-levels-section {
+  margin-bottom: 30rpx;
+}
+
+.vip-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.vip-level {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  padding: 15rpx;
+  background: #F8F8F8;
+  border-radius: 8rpx;
+}
+
+.vip-level.active {
+  background: #FFF4E6;
+  border-left: 4rpx solid #FF4400;
+}
+
+.level-number {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FF4400;
+  color: #FFFFFF;
+  border-radius: 50%;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.level-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5rpx;
+}
+
+.level-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.level-desc {
+  font-size: 22rpx;
+  color: #666666;
+}
+
+/* 开通/续费入口 */
+.vip-entry-section {
+  margin-bottom: 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.vip-entry-btn {
+  background: linear-gradient(135deg, #FF4400 0%, #FF6B35 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 25rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.vip-entry-btn:active {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF4400 100%);
+}
+
+/* 适配不同屏幕尺寸 */
+@media (min-width: 768px) {
+  .benefits-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .price-plans {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .price-plan {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15rpx;
+  }
+  
+  .plan-name {
+    min-width: auto;
+  }
+  
+  .plan-duration {
+    min-width: auto;
+  }
+  
+  .plan-btn {
+    min-width: 120rpx;
+  }
+}
+
+/* 适配小屏幕设备 */
+@media (max-width: 320px) {
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .price-plans {
+    grid-template-columns: 1fr;
+  }
+  
+  .plan-price {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5rpx;
+  }
+}
+
+/* 头像容器交互效果 */
+.avatar-container:hover {
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.avatar-container:active {
+  transform: scale(0.95);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* 添加微妙的动画效果 */
+.avatar-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 70%
+  );
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+  opacity: 0;
+}
+
+.avatar-container:hover::before {
+  opacity: 1;
+  animation: shine 0.6s ease-in-out;
+}
+
+@keyframes shine {
+  0% {
+    transform: rotate(45deg) translateX(-100%);
+  }
+  100% {
+    transform: rotate(45deg) translateX(100%);
+  }
+}
+
+/* 个人中心页面响应式优化 */
+@media (max-width: 320px) {
+  .avatar-container {
+    width: 100rpx;
+    height: 100rpx;
+  }
+  
+  .login-text {
+    font-size: 24rpx;
+  }
+  
+  .nickname {
+    font-size: 26rpx;
+  }
+  
+  .user-details {
+    gap: 6rpx;
+  }
+  
+  .login-btn {
+    font-size: 24rpx;
+    padding: 8rpx 24rpx;
+  }
+}
+
+@media (max-width: 375px) {
+  .avatar-container {
+    width: 110rpx;
+    height: 110rpx;
+  }
+  
+  .login-text {
+    font-size: 26rpx;
+  }
+  
+  .nickname {
+    font-size: 28rpx;
+  }
+}
+
+@media (max-width: 414px) {
+  .avatar-container {
+    width: 115rpx;
+    height: 115rpx;
+  }
+  
+  .login-text {
+    font-size: 27rpx;
+  }
+}
+
+@media (min-width: 768px) {
+  .user-info {
+    gap: 40rpx;
+  }
+  
+  .avatar-container {
+    width: 140rpx;
+    height: 140rpx;
+    border-width: 6rpx;
+  }
+  
+  .login-text {
+    font-size: 32rpx;
+  }
+  
+  .nickname {
+    font-size: 34rpx;
+  }
+  
+  .user-details {
+    gap: 12rpx;
+  }
+  
+  .user-id {
+    font-size: 26rpx;
+  }
+  
+  .login-btn {
+    font-size: 30rpx;
+    padding: 12rpx 36rpx;
+  }
+}
+
+@media (min-width: 1024px) {
+  .avatar-container {
+    width: 160rpx;
+    height: 160rpx;
+  }
+  
+  .login-text {
+    font-size: 36rpx;
+  }
+  
+  .nickname {
+    font-size: 38rpx;
+  }
+}
+
+/* member-bar 样式 */
+.member-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FF4400;
+  padding: 8px 15px;
+  position: relative; /* 确保子元素层级生效 */
+}
+
+.normal-member {
+  color: #fff;
+  font-size: 14px;
+}
+
+.vip-btn {
+  background: #fff;
+  color: #FF4400;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  /* 确保无遮挡：z-index设为较高值 */
+  z-index: 10;
+  position: relative;
+}

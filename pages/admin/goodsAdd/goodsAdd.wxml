@@ -1,0 +1,116 @@
+<!-- pages/admin/goodsAdd/goodsAdd.wxml -->
+<view class="container">
+  <view class="header">
+    <view class="title">新增商品</view>
+  </view>
+
+  <form class="goods-form" bindsubmit="submitForm">
+    <!-- Basic Info -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      
+      <!-- Product Name -->
+      <view class="form-item">
+        <text class="label">商品名称 <text class="required">*</text></text>
+        <input class="input" name="goodsName" placeholder="请输入商品名称" required="required" value="{{goodsForm.goodsName}}"></input>
+      </view>
+
+      <!-- Price Info -->
+      <view class="form-item price-row">
+        <text class="label">售价 <text class="required">*</text></text>
+        <view class="price-inputs">
+          <input class="input price-input" type="digit" name="price" placeholder="售价" required="required" value="{{goodsForm.price}}"></input>
+          <text class="price-separator">/</text>
+          <input class="input price-input" type="digit" name="originalPrice" placeholder="原价" value="{{goodsForm.originalPrice}}"></input>
+        </view>
+      </view>
+
+      <!-- USB Specific Fields -->
+      <view class="form-item">
+        <text class="label">存储介质</text>
+        <input class="input" name="storageType" placeholder="如：高速MLC闪存" value="{{goodsForm.storageType}}"></input>
+      </view>
+
+      <view class="form-item">
+        <text class="label">支持音频格式</text>
+        <input class="input" name="supportedFormats" placeholder="如：MP3,FLAC,WAV" value="{{goodsForm.supportedFormats}}"></input>
+      </view>
+
+      <view class="form-item">
+        <text class="label">接口类型</text>
+        <input class="input" name="interfaceType" placeholder="如：USB3.0+Type-C" value="{{goodsForm.interfaceType}}"></input>
+      </view>
+
+      <!-- Product Tags -->
+      <view class="form-item">
+        <text class="label">商品标签</text>
+        <input class="input" name="tags" placeholder="如：无损音质,车载专用，用逗号分隔" value="{{goodsForm.tags}}"></input>
+      </view>
+    </view>
+
+    <!-- Specs Section -->
+    <view class="form-section">
+      <view class="section-title">规格设置</view>
+      
+      <view class="specs-container">
+        <view class="spec-item" wx:for="{{goodsForm.specs}}" wx:key="index">
+          <view class="spec-row">
+            <view class="spec-field">
+              <text class="label">容量</text>
+              <input class="input" type="text" placeholder="如：64G" value="{{item.size}}" bindinput="onSpecInput" data-index="{{index}}" data-field="size"></input>
+            </view>
+            <view class="spec-field">
+              <text class="label">库存</text>
+              <input class="input" type="number" placeholder="0" value="{{item.stock}}" bindinput="onSpecInput" data-index="{{index}}" data-field="stock"></input>
+            </view>
+            <view class="spec-actions">
+              <button class="remove-spec-btn" wx:if="{{goodsForm.specs.length > 1}}" type="warn" size="mini" bindtap="removeSpec" data-index="{{index}}">-</button>
+              <button class="add-spec-btn" wx:if="{{index === goodsForm.specs.length - 1}}" type="primary" size="mini" bindtap="addSpec">+</button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Image Upload -->
+    <view class="form-section">
+      <view class="section-title">图片上传</view>
+      
+      <!-- Main Image -->
+      <view class="image-upload-section">
+        <text class="label">主图 <text class="required">*</text></text>
+        <view class="upload-container main-image-upload">
+          <image class="upload-image" src="{{goodsForm.mainImgTemp}}" mode="aspectFill" wx:if="{{goodsForm.mainImgTemp}}"></image>
+          <view class="upload-placeholder" wx:else>
+            <text class="upload-text">点击上传主图</text>
+            <text class="upload-hint">建议尺寸：800x800px</text>
+          </view>
+          <button class="upload-btn" type="primary" size="mini" bindtap="chooseMainImage">选择图片</button>
+          <button class="delete-btn" type="warn" size="mini" wx:if="{{goodsForm.mainImgTemp}}" bindtap="deleteMainImage">删除</button>
+        </view>
+      </view>
+
+      <!-- Detail Images -->
+      <view class="image-upload-section">
+        <text class="label">详情图（最多16张）</text>
+        <view class="detail-images-upload">
+          <view class="detail-image-item" wx:for="{{goodsForm.detailImgsTemp}}" wx:key="index">
+            <image class="detail-image" src="{{item}}" mode="aspectFill"></image>
+            <button class="delete-detail-btn" type="warn" size="mini" bindtap="deleteDetailImage" data-index="{{index}}">删除</button>
+          </view>
+          <view class="add-detail-image" wx:if="{{goodsForm.detailImgsTemp.length < 16}}" bindtap="chooseDetailImages">
+            <view class="add-image-placeholder">
+              <text class="upload-text">+</text>
+              <text class="upload-hint">添加详情图</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Submit Button -->
+    <button class="submit-btn" type="primary" form-type="submit" loading="{{submitting}}">
+      {{submitting ? '提交中...' : '提交'}}
+    </button>
+  </form>
+</view>

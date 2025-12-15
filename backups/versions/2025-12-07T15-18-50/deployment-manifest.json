@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "envId": "cloud1-5gx7973w470e3dad",
+  "deploymentTime": "2025-12-07T15-18-50",
+  "components": {
+    "miniprogram": {
+      "files": [
+        "app.js",
+        "app.json",
+        "app.wxss",
+        "pages/",
+        "components/",
+        "utils/"
+      ],
+      "status": "ready"
+    },
+    "cloudFunctions": {
+      "count": 15,
+      "functions": [
+        "testConnection",
+        "goodsManager",
+        "userManager",
+        "createOrder",
+        "orderManager",
+        "pay",
+        "paymentCallbackEnhanced",
+        "wechatPayment",
+        "alipayPayment",
+        "paymentSync",
+        "paymentSecurity",
+        "paymentRecovery",
+        "paymentErrorHandler",
+        "updateOrderStatus",
+        "login"
+      ],
+      "status": "deployed"
+    },
+    "database": {
+      "collections": [
+        "goods",
+        "orders",
+        "userInfo",
+        "paymentLogs",
+        "paymentTokens",
+        "errorLogs"
+      ],
+      "status": "configured"
+    },
+    "storage": {
+      "path": "user-uploads/",
+      "status": "configured"
+    }
+  },
+  "dependencies": {
+    "wxServerSdk": "~2.6.3",
+    "miniprogramLib": "3.11.1"
+  },
+  "environment": {
+    "nodeEnv": "production",
+    "region": "ap-shanghai"
+  }
+}

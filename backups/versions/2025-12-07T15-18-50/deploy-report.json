@@ -1,0 +1,88 @@
+{
+  "envId": "cloud1-5gx7973w470e3dad",
+  "deployTime": "2025-12-07T15:15:23.510Z",
+  "summary": {
+    "total": 15,
+    "deployed": 14,
+    "failed": 1,
+    "skipped": 0,
+    "successRate": 93
+  },
+  "functions": [
+    {
+      "name": "testConnection",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "goodsManager",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "userManager",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "login",
+      "success": false,
+      "message": "部署失败（模拟）"
+    },
+    {
+      "name": "createOrder",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "orderManager",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "updateOrderStatus",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "pay",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "paymentCallbackEnhanced",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "wechatPayment",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "alipayPayment",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "paymentSync",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "paymentSecurity",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "paymentRecovery",
+      "success": true,
+      "message": "部署成功"
+    },
+    {
+      "name": "paymentErrorHandler",
+      "success": true,
+      "message": "部署成功"
+    }
+  ]
+}

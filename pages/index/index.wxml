@@ -1,0 +1,205 @@
+<!--首页-数码U盘商城-->
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-input" bindtap="goToSearch">
+      <icon type="search" size="14"></icon>
+      <text class="search-placeholder">搜索车载U盘、音乐U盘</text>
+    </view>
+  </view>
+
+  <!-- 轮播图分类标签栏 -->
+  <view class="banner-category-container">
+    <scroll-view class="category-tabs" scroll-x="true" scroll-into-view="{{currentTabId}}" enhanced="true" show-scrollbar="false">
+      <view class="tab-item {{currentCategory === 'discount' ? 'active' : ''}}" 
+            bindtap="switchCategory" 
+            data-category="discount" 
+            id="tab-discount">
+        <view class="tab-content">
+          <view class="tab-icon discount-icon">
+            <text class="icon-char">🏷️</text>
+          </view>
+          <text class="tab-text">限时优惠</text>
+        </view>
+      </view>
+      <view class="tab-item {{currentCategory === 'new' ? 'active' : ''}}" 
+            bindtap="switchCategory" 
+            data-category="new" 
+            id="tab-new">
+        <view class="tab-content">
+          <view class="tab-icon new-icon">
+            <text class="icon-char">✨</text>
+          </view>
+          <text class="tab-text">新品上市</text>
+        </view>
+      </view>
+      <view class="tab-item {{currentCategory === 'hot' ? 'active' : ''}}" 
+            bindtap="switchCategory" 
+            data-category="hot" 
+            id="tab-hot">
+        <view class="tab-content">
+          <view class="tab-icon hot-icon">
+            <text class="icon-char">🔥</text>
+          </view>
+          <text class="tab-text">热门推荐</text>
+        </view>
+      </view>
+      <view class="tab-item {{currentCategory === 'member' ? 'active' : ''}}" 
+            bindtap="switchCategory" 
+            data-category="member" 
+            id="tab-member">
+        <view class="tab-content">
+          <view class="tab-icon member-icon">
+            <text class="icon-char">👑</text>
+          </view>
+          <text class="tab-text">会员专享</text>
+        </view>
+      </view>
+      <view class="tab-item {{currentCategory === 'festival' ? 'active' : ''}}" 
+            bindtap="switchCategory" 
+            data-category="festival" 
+            id="tab-festival">
+        <view class="tab-content">
+          <view class="tab-icon festival-icon">
+            <text class="icon-char">🎉</text>
+          </view>
+          <text class="tab-text">节日活动</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 轮播图 -->
+  <swiper class="banner" 
+          animation="{{bannerAnimation}}"
+          indicator-dots="true" 
+          indicator-color="rgba(255, 255, 255, 0.3)"
+          indicator-active-color="#FF4400"
+          autoplay="{{bannerConfig.autoplay}}" 
+          interval="{{bannerConfig.interval}}" 
+          duration="{{bannerConfig.duration}}" 
+          circular="{{bannerConfig.circular}}"
+          current="{{currentBannerIndex}}"
+          bindchange="onBannerChange">
+    <swiper-item wx:for="{{currentBanners}}" wx:key="id" wx:for-index="index">
+      <view class="banner-item {{loadingStates[index] ? 'loading' : ''}}" bindtap="onBannerTap" data-product-id="{{item.productId}}" data-index="{{index}}">
+        <!-- 骨架屏 -->
+        <view class="banner-skeleton" wx:if="{{loadingStates[index]}}">
+          <view class="skeleton-shimmer"></view>
+        </view>
+        
+        <!-- 轮播图片 -->
+        <image src="{{item.image}}" 
+               mode="aspectFill" 
+               class="banner-image" 
+               bindload="onBannerImageLoad" 
+               binderror="onBannerImageError" 
+               data-index="{{index}}" 
+               lazy-load="true"
+               style="opacity: {{loadingStates[index] ? 0 : 1}}"></image>
+        
+        <!-- 点击动画提示 -->
+        <view class="click-hint {{showClickHint[index] ? 'show' : ''}}" wx:if="{{!loadingStates[index]}}">
+          <view class="click-circle"></view>
+          <view class="click-ripple"></view>
+        </view>
+        
+        <!-- 轮播图信息 -->
+        <view class="banner-info" wx:if="{{item.title && !loadingStates[index]}}">
+          <text class="banner-title">{{item.title}}</text>
+          <text class="banner-subtitle" wx:if="{{item.description}}">{{item.description}}</text>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+  
+  <!-- 轮播页数指示 -->
+  <view class="page-indicator">{{currentBannerIndex + 1}} / 5</view>
+
+  <!-- 分类入口 -->
+  <view class="category-section">
+    <view class="category-item" bindtap="goToCategory" data-type="car">
+      <image src="{{defaultCategoryIcon}}" class="category-icon" binderror="onCategoryImageError"></image>
+      <text class="category-name">车载U盘</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="music">
+      <image src="{{defaultCategoryIcon}}" class="category-icon" binderror="onCategoryImageError"></image>
+      <text class="category-name">音乐U盘</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="hot">
+      <image src="{{defaultCategoryIcon}}" class="category-icon" binderror="onCategoryImageError"></image>
+      <text class="category-name">热销商品</text>
+    </view>
+    <view class="category-item" bindtap="goToCategory" data-type="new">
+      <image src="{{defaultCategoryIcon}}" class="category-icon" binderror="onCategoryImageError"></image>
+      <text class="category-name">新品上市</text>
+    </view>
+  </view>
+
+  <!-- 促销横幅 -->
+  <view class="promo-banner">
+    <view class="promo-left">
+      <text class="promo-title">限时特惠</text>
+      <text class="promo-subtitle">全场满99包邮</text>
+    </view>
+    <view class="promo-right">
+      <text class="promo-countdown">{{countdown}}</text>
+    </view>
+  </view>
+
+  <!-- 热销商品 -->
+  <view class="hot-products">
+    <view class="section-header">
+      <text class="section-title">热销商品</text>
+      <text class="section-more" bindtap="goToProductList">查看更多 ></text>
+    </view>
+    <view class="product-grid">
+      <view class="product-item" wx:for="{{hotProducts}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="product-image-container">
+          <image src="{{item.image}}" class="product-image" mode="aspectFill" binderror="onProductImageError" data-index="{{index}}"></image>
+          <!-- 商品标签 -->
+          <view class="product-tags">
+            <text class="tag" wx:if="{{item.isNew}}" wx:key="new">新品</text>
+            <text class="tag tag-hot" wx:if="{{item.isHot}}" wx:key="hot">热销</text>
+          </view>
+        </view>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-desc">{{item.description}}</text>
+          <view class="product-specs">
+            <text class="spec">{{item.capacity}}</text>
+            <text class="spec">{{item.interface}}</text>
+          </view>
+          <view class="product-price-row">
+            <text class="product-price">¥{{item.price}}</text>
+            <text class="product-sales">已售{{item.sales}}件</text>
+          </view>
+          <!-- 核心卖点 -->
+          <view class="product-features">
+            <text class="feature" wx:for="{{item.features}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保障说明 -->
+  <view class="guarantee-section">
+    <view class="guarantee-item">
+      <icon type="success" size="16" color="#FF4400"></icon>
+      <text class="guarantee-text">正品保障</text>
+    </view>
+    <view class="guarantee-item">
+      <icon type="success" size="16" color="#FF4400"></icon>
+      <text class="guarantee-text">7天无理由退换</text>
+    </view>
+    <view class="guarantee-item">
+      <icon type="success" size="16" color="#FF4400"></icon>
+      <text class="guarantee-text">极速发货</text>
+    </view>
+    <view class="guarantee-item">
+      <icon type="success" size="16" color="#FF4400"></icon>
+      <text class="guarantee-text">售后无忧</text>
+    </view>
+  </view>
+</view>

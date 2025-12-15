@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "openapi": [],
+    "db": [
+      {
+        "resource": "goods",
+        "action": [
+          "collection.get",
+          "collection.add",
+          "collection.update",
+          "collection.count"
+        ]
+      }
+    ]
+  },
+  "environment": "cloud1-5gx7973w470e3dad",
+  "timeout": 20,
+  "memorySize": 256
+}

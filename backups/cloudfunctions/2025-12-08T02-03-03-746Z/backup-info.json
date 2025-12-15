@@ -1,0 +1,12 @@
+{
+  "timestamp": "2025-12-08T02:03:05.381Z",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "functionsBackedUp": [
+    "goodsManager",
+    "testGoodsQuery",
+    "common"
+  ],
+  "backupCount": 3,
+  "backupErrors": [],
+  "description": "部署修复后的商品查询云函数前的备份"
+}

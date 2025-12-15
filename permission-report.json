@@ -1,0 +1,30 @@
+{
+  "timestamp": "2025-12-08T02:06:03.012Z",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "configurations": [
+    {
+      "functionName": "testGoodsQuery",
+      "configured": true,
+      "permissions": [
+        "database.query.collection",
+        "database.collection.get",
+        "database.collection.count"
+      ],
+      "environment": "cloud1-5gx7973w470e3dad"
+    },
+    {
+      "functionName": "goodsManager",
+      "configured": true,
+      "permissions": [
+        "database.query.collection",
+        "database.collection.get",
+        "database.collection.add",
+        "database.collection.update",
+        "database.collection.remove",
+        "database.collection.count"
+      ],
+      "environment": "cloud1-5gx7973w470e3dad"
+    }
+  ],
+  "summary": "所有函数配置成功"
+}

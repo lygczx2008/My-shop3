@@ -1,0 +1,14 @@
+{
+  "name": "paymentRecovery",
+  "version": "1.0.0",
+  "description": "支付异常处理和错误恢复机制云函数",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  },
+  "author": "Your Name",
+  "license": "ISC"
+}

@@ -1,0 +1,71 @@
+<!-- 优惠券列表页面 -->
+<scroll-view class="container" scroll-y>
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">我的优惠券</text>
+  </view>
+
+  <!-- 定位信息 -->
+  <view class="location-section" bindtap="refreshLocation">
+    <view class="location-left">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{currentLocation || '获取位置中...'}}</text>
+    </view>
+    <text class="refresh-icon">🔄</text>
+  </view>
+
+  <!-- 优惠券列表 -->
+  <view class="coupon-section">
+    <!-- 可用优惠券 -->
+    <view class="coupon-type">
+      <text class="type-title">可用优惠券</text>
+      <text class="type-count">({{availableCoupons.length}})</text>
+    </view>
+    
+    <view class="coupon-list">
+      <block wx:if="{{availableCoupons.length > 0}}">
+        <view class="coupon-item" wx:for="{{availableCoupons}}" wx:key="id" bindtap="goToCouponDetail" data-coupon="{{item}}">
+          <view class="coupon-left">
+            <view class="coupon-amount">¥{{item.amount}}</view>
+            <view class="coupon-condition">满{{item.condition}}元可用</view>
+          </view>
+          <view class="coupon-right">
+            <view class="coupon-name">{{item.name}}</view>
+            <view class="coupon-desc">{{item.desc}}</view>
+            <view class="coupon-expire">有效期至：{{item.expireDate}}</view>
+          </view>
+        </view>
+      </block>
+      <view class="empty-coupon" wx:else>
+        <text class="empty-icon">🎫</text>
+        <text class="empty-text">暂无可用优惠券</text>
+      </view>
+    </view>
+
+    <!-- 已过期优惠券 -->
+    <view class="coupon-type">
+      <text class="type-title">已过期优惠券</text>
+      <text class="type-count">({{expiredCoupons.length}})</text>
+    </view>
+    
+    <view class="coupon-list">
+      <block wx:if="{{expiredCoupons.length > 0}}">
+        <view class="coupon-item expired" wx:for="{{expiredCoupons}}" wx:key="id">
+          <view class="coupon-left">
+            <view class="coupon-amount">¥{{item.amount}}</view>
+            <view class="coupon-condition">满{{item.condition}}元可用</view>
+          </view>
+          <view class="coupon-right">
+            <view class="coupon-name">{{item.name}}</view>
+            <view class="coupon-desc">{{item.desc}}</view>
+            <view class="coupon-expire">有效期至：{{item.expireDate}}</view>
+          </view>
+        </view>
+      </block>
+      <view class="empty-coupon" wx:else>
+        <text class="empty-icon">📅</text>
+        <text class="empty-text">暂无已过期优惠券</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

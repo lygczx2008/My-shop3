@@ -1,0 +1,91 @@
+<!-- 客服聊天页面 -->
+<view class="chat-container">
+  <!-- 聊天头部 -->
+  <view class="chat-header">
+    <view class="header-left" bindtap="goBack">
+      <icon type="back" size="24" color="#333"></icon>
+      <!-- 移除重复的"客服中心"标题，使用导航栏标题即可 -->
+    </view>
+    <view class="header-right">
+      <icon type="more" size="24" color="#333"></icon>
+    </view>
+  </view>
+
+  <!-- 聊天消息区域 -->
+  <scroll-view class="chat-messages" scroll-y scroll-into-view="{{scrollToView}}" scroll-with-animation>
+    <!-- 系统消息 -->
+    <view class="system-message" wx:if="{{messages.length === 0}}">
+      <text>您好，有什么可以帮助您的？</text>
+    </view>
+
+    <!-- 消息列表 -->
+    <view class="message-item" wx:for="{{messages}}" wx:key="id" id="msg-{{index}}" 
+          class="{{item.type === 'user' ? 'user-message' : 'service-message'}}">
+      <!-- 用户消息 -->
+      <view class="user-message-content" wx:if="{{item.type === 'user'}}">
+        <view class="message-bubble user-bubble">
+          <!-- 文本消息 -->
+          <text class="message-text" wx:if="{{item.content && !item.imageUrl}}">{{item.content}}</text>
+          <!-- 图片消息 -->
+          <image wx:if="{{item.imageUrl}}" src="{{item.imageUrl}}" class="message-image" mode="aspectFit" bindtap="previewImage" data-url="{{item.imageUrl}}" binderror="onImageLoadError" data-message-id="{{item.id}}"></image>
+          <view class="message-status" wx:if="{{item.status}}">
+            <text wx:if="{{item.status === 'sending'}}">发送中...</text>
+            <text wx:elif="{{item.status === 'sent'}}">已发送</text>
+            <text wx:elif="{{item.status === 'delivered'}}">已送达</text>
+            <text wx:elif="{{item.status === 'failed'}}">发送失败</text>
+          </view>
+        </view>
+        <!-- 用户头像 -->
+        <image class="message-avatar user-avatar" src="{{item.avatar || userInfo.avatarUrl || defaultAvatar}}" mode="aspectFill"></image>
+      </view>
+
+      <!-- 客服消息 -->
+      <view class="service-message-content" wx:elif="{{item.type === 'service'}}">
+        <!-- 客服头像 -->
+        <image class="message-avatar service-avatar" src="{{item.avatar || serviceAvatar}}" mode="aspectFill"></image>
+        <view class="message-bubble service-bubble">
+          <!-- 文本消息 -->
+          <text class="message-text" wx:if="{{item.content && !item.imageUrl}}">{{item.content}}</text>
+          <!-- 图片消息 -->
+          <image wx:if="{{item.imageUrl}}" src="{{item.imageUrl}}" class="message-image" mode="aspectFit" bindtap="previewImage" data-url="{{item.imageUrl}}" binderror="onImageLoadError" data-message-id="{{item.id}}"></image>
+        </view>
+      </view>
+    </view>
+
+    <!-- 滚动锚点 -->
+    <view id="scrollBottom"></view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <view class="input-container">
+      <view class="input-left">
+        <icon type="image" size="32" color="#666" bindtap="goToImageAnalysis"></icon>
+        <view class="input-with-upload">
+          <input class="message-input" placeholder="请输入您的问题..." value="{{inputContent}}" bindinput="onInput" bindconfirm="sendMessage" />
+          <!-- 嵌入输入框的图片上传按钮 -->
+          <view class="embedded-upload-btn" bindtap="chooseImage">
+            <text class="upload-btn-text">+</text>
+          </view>
+        </view>
+      </view>
+      <!-- 发送按钮 -->
+      <button class="send-btn" bindtap="sendMessage" disabled="{{!isSendBtnEnabled}}">发送</button>
+    </view>
+  </view>
+  
+  <!-- 图片预览区域 -->
+  <view class="image-preview-area" wx:if="{{previewImageUrl}}">
+    <image src="{{previewImageUrl}}" class="preview-image" mode="aspectFit"></image>
+    <view class="preview-actions">
+      <button class="preview-btn cancel-btn" bindtap="cancelImagePreview">取消</button>
+      <button class="preview-btn upload-btn" bindtap="uploadImage" loading="{{isUploading}}">上传</button>
+      <button class="preview-btn reselect-btn" bindtap="chooseImage">重新选择</button>
+    </view>
+    <!-- 上传进度显示 -->
+    <view class="upload-progress" wx:if="{{isUploading}}">
+      <progress percent="{{uploadProgress}}" stroke-width="4" activeColor="#2196F3" backgroundColor="#E0E0E0"></progress>
+      <text class="progress-text">{{uploadProgress}}%</text>
+    </view>
+  </view>
+</view>

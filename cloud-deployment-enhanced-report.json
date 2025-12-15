@@ -1,0 +1,71 @@
+{
+  "deployment": {
+    "environment": "cloud1-5gx7973w470e3dad",
+    "version": "2025-12-08T02-31-28",
+    "timestamp": "2025-12-08T02:31:46.836Z",
+    "mode": "production"
+  },
+  "summary": {
+    "totalFunctions": 5,
+    "successfulDeployments": 5,
+    "failedDeployments": 0,
+    "totalConfigs": 2,
+    "successfulConfigs": 2
+  },
+  "results": {
+    "functions": [
+      {
+        "success": true,
+        "function": "testGoodsQuery",
+        "version": "2025-12-08T02-31-28",
+        "timestamp": "2025-12-08T02:31:33.986Z"
+      },
+      {
+        "success": true,
+        "function": "goodsManager",
+        "version": "2025-12-08T02-31-28",
+        "timestamp": "2025-12-08T02:31:37.149Z"
+      },
+      {
+        "success": true,
+        "function": "createOrder",
+        "version": "2025-12-08T02-31-28",
+        "timestamp": "2025-12-08T02:31:40.274Z"
+      },
+      {
+        "success": true,
+        "function": "pay",
+        "version": "2025-12-08T02-31-28",
+        "timestamp": "2025-12-08T02:31:43.404Z"
+      },
+      {
+        "success": true,
+        "function": "paymentCallback",
+        "version": "2025-12-08T02-31-28",
+        "timestamp": "2025-12-08T02:31:46.525Z"
+      }
+    ],
+    "configs": [
+      {
+        "config": "cloudbaserc.json",
+        "success": true
+      },
+      {
+        "config": "project.config.json",
+        "success": true
+      }
+    ],
+    "backup": {
+      "success": true,
+      "backupDir": "D:\\My shop3\\backups\\deployment\\cloud1-5gx7973w470e3dad\\2025-12-08T02-31-28"
+    }
+  },
+  "backup": {
+    "success": true,
+    "backupDir": "D:\\My shop3\\backups\\deployment\\cloud1-5gx7973w470e3dad\\2025-12-08T02-31-28"
+  },
+  "nextSteps": [
+    "部署成功，可以进行环境变量配置",
+    "执行云端服务可用性验证"
+  ]
+}

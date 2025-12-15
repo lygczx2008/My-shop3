@@ -1,0 +1,31 @@
+<!-- privacy.wxml - 隐私政策页面 -->
+<scroll-view class="container" scroll-y>
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">{{privacyContent.title}}</text>
+    <text class="last-update">最后更新：{{privacyContent.lastUpdate}}</text>
+  </view>
+
+  <!-- 隐私政策内容 -->
+  <view class="privacy-content">
+    <view class="section" wx:for="{{privacyContent.sections}}" wx:key="id">
+      <view class="section-header" bindtap="toggleSectionExpanded" data-section-id="{{item.id}}">
+        <text class="section-title">{{item.title}}</text>
+        <icon 
+          type="{{expandedSectionId === item.id ? 'arrowup' : 'arrowdown'}}" 
+          size="16" 
+          color="#999999" 
+          class="section-arrow"
+        />
+      </view>
+      <view class="section-content" wx:if="{{expandedSectionId === item.id || !expandedSectionId}}">
+        <text class="section-text">{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer">
+    <text class="footer-text">感谢您使用U乐数码铺小程序！</text>
+  </view>
+</scroll-view>

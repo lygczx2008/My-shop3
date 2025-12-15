@@ -1,0 +1,47 @@
+{
+  "timestamp": "2025-12-08T07:59:58.799Z",
+  "error": {
+    "code": "ResourceInUse.FunctionName",
+    "message": "指定的FunctionName已存在，请勿重复创建",
+    "function": "generateGoodsId",
+    "environment": "cloud1-5gx7973w470e3dad"
+  },
+  "solutions": [
+    {
+      "name": "更新现有函数",
+      "priority": "high",
+      "description": "使用微信开发者工具的更新部署功能",
+      "steps": [
+        "右键 generateGoodsId 文件夹",
+        "选择 \"上传并部署：云端安装依赖\"",
+        "等待部署完成"
+      ]
+    },
+    {
+      "name": "同步云函数列表",
+      "priority": "medium",
+      "description": "先同步云端函数状态",
+      "steps": [
+        "右键 cloudfunctions 文件夹",
+        "选择 \"同步云函数列表\"",
+        "重新尝试部署"
+      ]
+    },
+    {
+      "name": "删除后重创建",
+      "priority": "low",
+      "description": "删除现有函数后重新创建",
+      "steps": [
+        "在云开发控制台删除函数",
+        "重新本地部署",
+        "谨慎使用，可能影响线上服务"
+      ]
+    }
+  ],
+  "prevention": [
+    "部署前先检查云端函数状态",
+    "使用更新而非创建的方式部署",
+    "保持本地和云端函数同步"
+  ],
+  "status": "resolvable"
+}

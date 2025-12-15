@@ -1,0 +1,96 @@
+<!-- 我的评价列表页面 -->
+<scroll-view class="container" scroll-y>
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">我的评价</text>
+  </view>
+
+  <!-- 评价列表 -->
+  <view class="reviews-section">
+    <!-- 评价类型筛选 -->
+    <view class="filter-tabs">
+      <view class="filter-tab {{activeTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">已评价</view>
+      <view class="filter-tab {{activeTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">未评价</view>
+    </view>
+
+    <!-- 评价列表 -->
+    <view class="reviews-list">
+      <!-- 加载状态 -->
+      <view class="loading-state" wx:if="{{loading}}">
+        <text class="loading-text">加载中...</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:elif="{{!loading && reviews.length === 0}}">
+        <text class="empty-icon">💬</text>
+        <text class="empty-text">暂无评价记录</text>
+        <text class="empty-desc">你还没有发表过评价</text>
+      </view>
+
+      <!-- 评价列表 -->
+      <view class="review-item" wx:for="{{reviews}}" wx:key="id">
+        <!-- 商品信息 -->
+        <view class="product-info" bindtap="goToProductDetail" data-product-id="{{item.productId}}">
+          <image class="product-image" wx:if="{{item.productImage}}" src="{{item.productImage}}" mode="aspectFill"></image>
+          <view class="product-details">
+            <text class="product-name">{{item.productName}}</text>
+            <text class="product-spec">{{item.productSpec || ''}}</text>
+            <text class="product-price">¥{{item.productPrice}}</text>
+          </view>
+        </view>
+
+        <!-- 评价内容 -->
+        <view class="review-content" wx:if="{{item.reviewed}}">
+          <!-- 评分 -->
+          <view class="review-rating">
+            <view class="rating-container">
+              <star-rating 
+                wx:if="{{item.score}}" 
+                rating="{{item.score}}" 
+                show-score="{{false}}"
+                size="28rpx"
+                max-stars="5"
+              />
+              <text wx:else class="no-rating">暂无评分</text>
+            </view>
+            <text class="review-time">{{item.reviewTime}}</text>
+          </view>
+          <!-- 评价文字 -->
+          <text class="review-text">{{item.reviewText}}</text>
+          <!-- 评价图片 -->
+          <view class="review-images" wx:if="{{item.reviewImages && item.reviewImages.length > 0}}">
+            <image 
+              class="review-image" 
+              wx:for="{{item.reviewImages}}" 
+              wx:for-item="img" 
+              wx:key="index" 
+              wx:if="{{img}}" 
+              src="{{img}}" 
+              mode="aspectFill"
+              binderror="onImageError"
+              bindtap="previewImage"
+              data-review-id="{{item.id}}"
+              data-img-index="{{index}}"
+              data-img-list="{{item.reviewImages}}"
+            ></image>
+          </view>
+          <!-- 评价状态 -->
+          <view class="review-status" wx:if="{{item.status !== 'normal'}}">
+            <text class="status-text {{item.status === 'hidden' ? 'hidden' : ''}}">{{item.status === 'hidden' ? '已隐藏' : '已删除'}}</text>
+          </view>
+        </view>
+
+        <!-- 未评价操作 -->
+        <view class="review-actions" wx:if="{{!item.reviewed}}">
+          <button class="action-btn review-btn" bindtap="writeReview" data-id="{{item.id}}">去评价</button>
+        </view>
+
+        <!-- 已评价操作 -->
+        <view class="review-actions" wx:if="{{item.reviewed}}">
+          <button class="action-btn edit-btn" bindtap="editReview" data-id="{{item.id}}">编辑</button>
+          <button class="action-btn delete-btn" bindtap="deleteReview" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

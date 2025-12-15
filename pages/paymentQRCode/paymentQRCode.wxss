@@ -1,0 +1,365 @@
+/* 支付宝二维码支付页面样式 */
+page {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  height: 100vh;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* 头部导航 */
+.header {
+  background: #1677FF;
+  color: white;
+  padding-top: 44rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding: 0 30rpx;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 10rpx;
+  border-radius: 8rpx;
+  transition: background-color 0.2s ease;
+}
+
+.nav-left:active {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.back-icon {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.back-text {
+  font-size: 28rpx;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  flex: 1;
+  text-align: center;
+  margin: 0 -60rpx;
+}
+
+.nav-right {
+  width: 60rpx;
+}
+
+/* 内容区域 */
+.content {
+  flex: 1;
+  padding: 40rpx 30rpx;
+}
+
+/* 支付信息 */
+.payment-info {
+  background: white;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.info-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.info-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.info-desc {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* 二维码区域 */
+.qrcode-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  min-height: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #1677FF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.error-icon {
+  font-size: 60rpx;
+}
+
+.error-text {
+  font-size: 28rpx;
+  color: #FF4400;
+  margin-bottom: 10rpx;
+}
+
+.retry-btn {
+  background: #1677FF;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 16rpx 32rpx;
+  font-size: 26rpx;
+}
+
+.qrcode-container {
+  width: 100%;
+}
+
+.qrcode-image {
+  width: 400rpx;
+  height: 400rpx;
+  margin-bottom: 30rpx;
+  border: 2rpx solid #E0E0E0;
+  border-radius: 8rpx;
+}
+
+.status-check {
+  text-align: center;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #666666;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.check-btn {
+  background: transparent;
+  color: #1677FF;
+  border: 1rpx solid #1677FF;
+  border-radius: 20rpx;
+  padding: 12rpx 24rpx;
+  font-size: 24rpx;
+}
+
+.check-btn:active {
+  background-color: #F0F5FF;
+}
+
+/* 操作按钮 */
+.action-section {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.action-btn.primary {
+  background: #1677FF;
+  color: white;
+}
+
+.action-btn.primary:active {
+  background: #0056D2;
+  transform: scale(0.98);
+}
+
+.action-btn.secondary {
+  background: white;
+  color: #1677FF;
+  border: 1rpx solid #1677FF;
+}
+
+.action-btn.secondary:active {
+  background: #F0F5FF;
+  transform: scale(0.98);
+}
+
+.btn-icon {
+  font-size: 32rpx;
+}
+
+.btn-text {
+  font-weight: 500;
+}
+
+/* 帮助说明 */
+.help-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.help-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.help-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.help-item:last-child {
+  margin-bottom: 0;
+}
+
+.help-number {
+  width: 40rpx;
+  height: 40rpx;
+  background: #1677FF;
+  color: white;
+  border-radius: 50%;
+  font-size: 22rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.help-text {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.5;
+  flex: 1;
+  padding-top: 6rpx;
+}
+
+/* 安全提示 */
+.security-tips {
+  background: linear-gradient(135deg, #E6F0FF 0%, #F0F5FF 100%);
+  border: 1rpx solid #1677FF;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.tips-icon {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.tips-content {
+  flex: 1;
+}
+
+.tips-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #1677FF;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.tips-text {
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* 响应式设计 */
+@media screen and (min-width: 768px) {
+  .content {
+    max-width: 600rpx;
+    margin: 0 auto;
+    padding: 60rpx 40rpx;
+  }
+  
+  .qrcode-image {
+    width: 500rpx;
+    height: 500rpx;
+  }
+  
+  .action-section {
+    max-width: 400rpx;
+    margin: 0 auto 30rpx;
+  }
+}
+
+/* 动画效果 */
+.qrcode-container {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

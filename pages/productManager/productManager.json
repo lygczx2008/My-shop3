@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "商品管理",
+  "navigationBarBackgroundColor": "#1E40AF",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F9FAFB",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 100,
+  "usingComponents": {}
+}

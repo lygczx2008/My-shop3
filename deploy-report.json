@@ -1,0 +1,23 @@
+{
+  "timestamp": "2025-12-08T02:04:53.725Z",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "deployment": {
+    "totalFunctions": 2,
+    "successCount": 2,
+    "failureCount": 0,
+    "allSuccess": true
+  },
+  "functions": [
+    {
+      "name": "testGoodsQuery",
+      "success": true,
+      "error": null
+    },
+    {
+      "name": "goodsManager",
+      "success": true,
+      "error": null
+    }
+  ],
+  "summary": "部署成功完成"
+}

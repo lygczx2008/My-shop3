@@ -1,0 +1,196 @@
+<!--商品详情页-->
+<scroll-view class="container" scroll-y bindscroll="onScroll">
+  <!-- 商品图片轮播 -->
+  <swiper class="product-images" indicator-dots="true" autoplay="false" interval="3000" duration="500" circular="true">
+    <swiper-item wx:for="{{product.images}}" wx:key="*this">
+      <image src="{{item}}" mode="aspectFit" class="product-image" 
+             bindtap="previewImage" data-urls="{{product.images}}" data-current="{{item}}"
+             binderror="onImageLoadError" data-index="{{index}}" data-type="product"></image>
+    </swiper-item>
+    <!-- 至少显示一个轮播项，避免空白 -->
+    <swiper-item wx:if="{{!product.images || product.images.length === 0}}">
+      <image src="{{defaultImage}}" mode="aspectFit" class="product-image"></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 商品基本信息 -->
+  <view class="product-basic-info">
+    <view class="price-section">
+      <text class="current-price">¥{{product.price}}</text>
+      <text class="original-price" wx:if="{{product.originalPrice && product.originalPrice > product.price}}">¥{{product.originalPrice}}</text>
+      <view class="discount-tag" wx:if="{{product.discount}}">{{product.discount}}折</view>
+    </view>
+    
+    <view class="product-title">
+      <text class="title-text">{{product.name}}</text>
+      <view class="share-btn" bindtap="shareProduct">
+        <icon type="info" size="16"></icon>
+        分享
+      </view>
+    </view>
+    
+    <view class="product-subtitle">{{product.description}}</view>
+    
+    <!-- 核心卖点 -->
+    <view class="product-features" wx:if="{{product.features.length > 0}}">
+      <text class="feature" wx:for="{{product.features}}" wx:key="*this" wx:for-item="feature">{{feature}}</text>
+    </view>
+  </view>
+
+  <!-- 规格选择 -->
+  <view class="spec-section">
+    <view class="spec-row">
+      <text class="spec-label">容量</text>
+      <view class="spec-options">
+        <view class="spec-option {{selectedCapacity === item ? 'active' : ''}}" 
+              wx:for="{{product.capacityOptions}}" wx:key="*this" 
+              bindtap="selectCapacity" data-value="{{item}}">
+          <text>{{item}}</text>
+          <text class="spec-price" wx:if="{{item.price}}">+¥{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="spec-row">
+      <text class="spec-label">接口</text>
+      <view class="spec-options">
+        <view class="spec-option {{selectedInterface === item ? 'active' : ''}}" 
+              wx:for="{{product.interfaceOptions}}" wx:key="*this" 
+              bindtap="selectInterface" data-value="{{item}}">
+          {{item}}
+        </view>
+      </view>
+    </view>
+    
+    <view class="quantity-row">
+      <text class="spec-label">数量</text>
+      <view class="quantity-selector">
+        <view class="quantity-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="decreaseQuantity">-</view>
+        <input class="quantity-input" type="number" value="{{quantity}}" bindinput="onQuantityInput" />
+        <view class="quantity-btn {{quantity >= stock ? 'disabled' : ''}}" bindtap="increaseQuantity">+</view>
+      </view>
+      <text class="stock-info">库存{{stock}}件</text>
+    </view>
+  </view>
+
+  <!-- 商品服务保障 -->
+  <view class="service-section">
+    <view class="service-item">
+      <icon type="success" size="16" color="#FF4400"></icon>
+      <text>正品保障</text>
+    </view>
+    <view class="service-item">
+      <icon type="success" size="16" color="#FF4400"></icon>
+      <text>7天无理由退换</text>
+    </view>
+    <view class="service-item">
+      <icon type="success" size="16" color="#FF4400"></icon>
+      <text>极速发货</text>
+    </view>
+    <view class="service-item">
+      <icon type="success" size="16" color="#FF4400"></icon>
+      <text>三年质保</text>
+    </view>
+  </view>
+
+  <!-- 商品详细信息 -->
+  <view class="detail-section">
+    <view class="section-header">
+      <text>商品详情</text>
+    </view>
+    
+    <!-- 商品参数 -->
+    <view class="params-list">
+      <view class="param-item">
+        <text class="param-label">品牌</text>
+        <text class="param-value">{{product.brand || '数码优品'}}</text>
+      </view>
+      <view class="param-item">
+        <text class="param-label">型号</text>
+        <text class="param-value">{{product.model || 'USB-001'}}</text>
+      </view>
+      <view class="param-item">
+        <text class="param-label">材质</text>
+        <text class="param-value">{{product.material || '金属+ABS'}}</text>
+      </view>
+      <view class="param-item">
+        <text class="param-label">颜色</text>
+        <text class="param-value">{{product.color || '银色/黑色'}}</text>
+      </view>
+      <view class="param-item">
+        <text class="param-label">包装</text>
+        <text class="param-value">{{product.package || '精美包装盒'}}</text>
+      </view>
+    </view>
+    
+    <!-- 商品详情图片 -->
+    <view class="detail-images">
+      <image wx:for="{{product.detailImages}}" wx:key="*this" src="{{item}}" mode="widthFix" class="detail-image" lazy-load="true"
+             binderror="onImageLoadError" data-index="{{index}}" data-type="detail"></image>
+    </view>
+  </view>
+
+  <!-- 用户评价 -->
+  <view class="review-section">
+    <view class="section-header">
+      <text>用户评价</text>
+      <text class="review-count" bindtap="goToReviews">查看全部 ></text>
+    </view>
+    
+    <view class="review-summary">
+      <star-rating 
+        rating="{{product.rating}}" 
+        show-score="{{true}}"
+        size="32rpx"
+        max-stars="5"
+      />
+      <text class="total-reviews">{{product.reviewCount || 0}}条评价</text>
+    </view>
+    
+    <view class="review-list">
+      <view class="review-item" wx:for="{{reviews}}" wx:key="id" wx:for-index="parentIndex">
+        <view class="review-user">
+          <image src="{{item.avatar}}" class="user-avatar" 
+                 binderror="onImageLoadError" data-index="{{index}}" data-type="avatar"></image>
+          <view class="user-info">
+            <text class="user-name">{{item.userName}}</text>
+            <star-rating 
+              rating="{{item.rating}}" 
+              show-score="{{false}}"
+              size="24rpx"
+              max-stars="5"
+            />
+          </view>
+          <text class="review-date">{{item.date}}</text>
+        </view>
+        <text class="review-content">{{item.content}}</text>
+        <view class="review-images" wx:if="{{item.images.length > 0}}">
+          <image wx:for="{{item.images}}" wx:key="*this" wx:for-item="img" 
+               src="{{img}}" class="review-image" 
+                 bindtap="previewReviewImage" 
+                 data-urls="{{item.images}}" 
+                 data-current="{{img}}"
+                 binderror="onImageLoadError" data-index="{{index}}" data-type="review" data-review-index="{{parentIndex}}"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+
+<!-- 底部操作栏 -->
+<view class="bottom-actions">
+  <view class="action-left">
+    <view class="action-item" bindtap="contactService">
+      <icon type="info" size="24"></icon>
+      <text>客服</text>
+    </view>
+  </view>
+  
+  <view class="action-right" wx:if="{{from !== 'payPage'}}">
+    <button class="add-cart-btn" bindtap="addToCart">加入购物车</button>
+    <button class="buy-now-btn" bindtap="buyNow">立即购买</button>
+  </view>
+  
+  <!-- 支付页来源时显示返回按钮 -->
+  <button class="back-pay-btn" wx:elif="{{from === 'payPage'}}" bindtap="backToPayPage">返回订单支付</button>
+</view>

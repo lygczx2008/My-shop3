@@ -1,0 +1,71 @@
+{
+  "timestamp": "2025-12-08T02:36:24.327Z",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "fixesApplied": [
+    "移除无效的函数间调用权限",
+    "简化权限模型为数据库+存储",
+    "应用最小权限原则",
+    "保持微信支付禁用状态"
+  ],
+  "fixedFunctionPermissions": {
+    "testGoodsQuery": {
+      "database": [
+        "read"
+      ],
+      "storage": [
+        "read"
+      ]
+    },
+    "goodsManager": {
+      "database": [
+        "read",
+        "write",
+        "create",
+        "update",
+        "delete"
+      ],
+      "storage": [
+        "read",
+        "write"
+      ]
+    },
+    "createOrder": {
+      "database": [
+        "read",
+        "write",
+        "create"
+      ],
+      "storage": [
+        "write"
+      ]
+    },
+    "pay": {
+      "database": [
+        "read",
+        "write",
+        "update"
+      ],
+      "storage": [
+        "read"
+      ]
+    },
+    "paymentCallback": {
+      "database": [
+        "read",
+        "write",
+        "update"
+      ],
+      "storage": [
+        "read"
+      ]
+    }
+  },
+  "fixedEnvVars": {
+    "ENVIRONMENT": "production",
+    "DEBUG": "false",
+    "WX_PAY_ENABLED": "false",
+    "DATABASE_TIMEOUT": "5000",
+    "LOG_LEVEL": "info"
+  },
+  "securityLevel": "enhanced"
+}

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "openapi": [],
+    "db": [
+      {
+        "resource": "userInfo",
+        "action": [
+          "collection.add",
+          "collection.get",
+          "collection.update"
+        ]
+      }
+    ]
+  }
+}

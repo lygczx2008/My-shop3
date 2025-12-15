@@ -1,0 +1,48 @@
+{
+  "timestamp": "2025-12-08T02:27:17.303Z",
+  "environment": "cloud1-5gx7973w470e3dad",
+  "mode": "无微信支付商户号",
+  "summary": {
+    "totalConfigs": 4,
+    "validConfigs": 4,
+    "optimizedConfigs": 0
+  },
+  "configs": {
+    "cloudbaserc": {
+      "valid": true,
+      "optimized": false,
+      "saved": true,
+      "changes": false
+    },
+    "projectConfig": {
+      "valid": true,
+      "optimized": false,
+      "saved": true,
+      "changes": false
+    },
+    "appConfig": {
+      "valid": true,
+      "optimized": false,
+      "saved": true,
+      "changes": false
+    },
+    "appJs": {
+      "valid": true,
+      "optimized": false,
+      "saved": true,
+      "changes": false
+    }
+  },
+  "environmentVariables": {
+    "ENVIRONMENT": "production",
+    "DEBUG": "false",
+    "WX_PAY_ENABLED": "false"
+  },
+  "criticalFunctions": [
+    "testGoodsQuery",
+    "goodsManager",
+    "createOrder",
+    "pay",
+    "paymentCallback"
+  ]
+}

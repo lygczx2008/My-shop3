@@ -1,0 +1,356 @@
+/* VIP开通成功页面样式 */
+
+page {
+  background-color: #F5F5F5;
+  min-height: 100vh;
+}
+
+.success-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 成功动画区域 */
+.success-animation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 60rpx;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.success-circle {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #52C41A 0%, #FF6B35 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+  position: relative;
+  animation: scaleIn 0.6s ease-out 0.3s both;
+  box-shadow: 0 8rpx 24rpx rgba(82, 196, 26, 0.2);
+}
+
+.success-check {
+  width: 60rpx;
+  height: 60rpx;
+  position: relative;
+}
+
+.check-mark {
+  width: 40rpx;
+  height: 40rpx;
+  position: absolute;
+  top: 10rpx;
+  left: 10rpx;
+}
+
+.check-mark::before {
+  content: "";
+  position: absolute;
+  width: 40rpx;
+  height: 4rpx;
+  background: #FFFFFF;
+  top: 20rpx;
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 0 0;
+}
+
+.check-mark::after {
+  content: "";
+  position: absolute;
+  width: 20rpx;
+  height: 4rpx;
+  background: #FFFFFF;
+  top: 20rpx;
+  left: 0;
+  transform: rotate(-45deg);
+  transform-origin: 0 0;
+}
+
+.success-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 15rpx;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.success-subtitle {
+  font-size: 28rpx;
+  color: #666666;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* 会员信息 */
+.vip-info-section {
+  margin-bottom: 40rpx;
+}
+
+.vip-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.vip-header {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.vip-crown {
+  width: 40rpx;
+  height: 40rpx;
+  animation: shine 2s infinite;
+}
+
+.vip-level-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.vip-details {
+  display: flex;
+  flex-direction: column;
+  gap: 25rpx;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item.highlight {
+  background: #FFF4E6;
+  margin: -20rpx -30rpx;
+  padding: 20rpx 30rpx;
+  border-radius: 8rpx;
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+.info-value.discount {
+  color: #FF4400;
+  background: #FFF4E6;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+/* 权益说明 */
+.benefits-section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 25rpx;
+  display: block;
+}
+
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.8s ease-out 0.8s both;
+}
+
+.benefit-item:active {
+  background: #E8E8E8;
+  transform: scale(0.98);
+}
+
+.benefit-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-top: 5rpx;
+}
+
+.benefit-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.benefit-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.benefit-desc {
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 1.3;
+}
+
+/* 操作按钮 */
+.actions-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: auto;
+  animation: fadeInUp 0.8s ease-out 1s both;
+}
+
+.action-btn {
+  border-radius: 25rpx;
+  padding: 25rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #FF4400 0%, #FF6B35 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 20rpx rgba(255, 68, 0, 0.15);
+}
+
+.action-btn.primary:active {
+  transform: translateY(3rpx);
+  box-shadow: 0 4rpx 12rpx rgba(255, 68, 0, 0.2);
+}
+
+.action-btn.secondary {
+  background: #FFFFFF;
+  color: #FF4400;
+  border: 2rpx solid #FF4400;
+}
+
+.action-btn.secondary:active {
+  background: #FFF4E6;
+  transform: translateY(2rpx);
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shine {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+/* 适配不同屏幕尺寸 */
+@media (min-width: 768px) {
+  .success-container {
+    max-width: 600rpx;
+    margin: 0 auto;
+    padding: 60rpx 40rpx;
+  }
+  
+  .vip-details {
+    gap: 30rpx;
+  }
+  
+  .benefits-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25rpx;
+  }
+  
+  .actions-section {
+    flex-direction: row;
+    gap: 30rpx;
+  }
+  
+  .action-btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 320px) {
+  .success-container {
+    padding: 30rpx 20rpx;
+  }
+  
+  .success-title {
+    font-size: 36rpx;
+  }
+  
+  .success-subtitle {
+    font-size: 26rpx;
+  }
+  
+  .vip-card {
+    padding: 30rpx 20rpx;
+  }
+  
+  .vip-level-name {
+    font-size: 32rpx;
+  }
+  
+  .section-title {
+    font-size: 28rpx;
+  }
+}

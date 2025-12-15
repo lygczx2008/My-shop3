@@ -1,0 +1,459 @@
+/* 编辑轮播图页面样式 */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  padding: 0;
+  margin: 0;
+}
+
+/* 页面头部 */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: #FFFFFF;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left, .header-right {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.save-btn {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #FF4400;
+  cursor: pointer;
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.save-btn:active {
+  background-color: #FFF4E6;
+  transform: scale(0.95);
+}
+
+/* 编辑表单区域 */
+.edit-form {
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+/* 表单项目 */
+.form-item {
+  background-color: #FFFFFF;
+  padding: 25rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.form-label {
+  display: inline-block;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.form-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.validate-image-btn {
+  background-color: #007AFF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 15rpx;
+  padding: 6rpx 12rpx;
+  font-size: 20rpx;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.validate-image-btn:active {
+  background-color: #0056D6;
+  transform: scale(0.95);
+}
+
+.validate-btn-text {
+  font-size: 20rpx;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0 20rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #333333;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  text-align: center;
+  height: 80rpx;
+  line-height: 80rpx;
+  vertical-align: middle;
+  margin-top: 15rpx;
+}
+
+.form-input:focus {
+  border-color: #FF4400;
+  box-shadow: 0 0 0 2rpx rgba(255, 68, 0, 0.1);
+}
+
+.form-textarea {
+  width: 100%;
+  padding: 20rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #333333;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  min-height: 120rpx;
+  max-height: 300rpx;
+  line-height: 1.5;
+  margin-top: 15rpx;
+}
+
+.form-textarea:focus {
+  border-color: #FF4400;
+  box-shadow: 0 0 0 2rpx rgba(255, 68, 0, 0.1);
+}
+
+/* 底部操作区域 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  background-color: #FFFFFF;
+  padding: 20rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+  z-index: 100;
+}
+
+/* 保存按钮样式 */
+.bottom-actions .save-btn {
+  background-color: #FF4400;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 25rpx;
+  padding: 15rpx 40rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.bottom-actions .save-btn:active {
+  background-color: #E63900;
+  transform: scale(0.95);
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 表单区域底部内边距，避免被底部按钮遮挡 */
+.edit-form {
+  padding-bottom: 120rpx;
+}
+
+/* 图片上传区域 */
+.image-uploader {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+  margin-top: 15rpx;
+}
+
+.uploader-area {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  border: 2rpx dashed #E0E0E0;
+  border-radius: 8rpx;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.uploader-area:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uploader-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.uploader-area:hover .uploader-overlay {
+  opacity: 1;
+}
+
+.uploader-text {
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.uploader-tip {
+  font-size: 20rpx;
+  color: #999999;
+  text-align: center;
+}
+
+/* 排序控制 */
+.order-control {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  margin-top: 15rpx;
+}
+
+.order-btn {
+  width: 60rpx;
+  height: 60rpx;
+  background-color: #F8F8F8;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.order-btn:active:not(:disabled) {
+  background-color: #FFECE3;
+  color: #FF4400;
+  border-color: #FF4400;
+  transform: scale(0.95);
+}
+
+.order-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.order-input {
+  flex: 1;
+  text-align: center;
+  padding: 0 20rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #333333;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  height: 80rpx;
+  line-height: 80rpx;
+  vertical-align: middle;
+}
+
+.order-input:focus {
+  border-color: #FF4400;
+  box-shadow: 0 0 0 2rpx rgba(255, 68, 0, 0.1);
+}
+
+/* 状态行样式 */
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10rpx;
+  margin-top: 0;
+}
+
+/* 状态文本包装器样式 */
+.status-text-wrapper {
+  padding: 8rpx 16rpx;
+  border: 1px solid #E5E7EB;
+  border-radius: 4rpx;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: auto;
+  letter-spacing: 0.5rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 修复移动端初始渲染异常 */
+.status-text-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  z-index: -1;
+}
+
+/* 已启用状态样式 */
+.status-active {
+  background-color: #FFF4E6 !important;
+  border-color: #FFD5B6 !important;
+  box-shadow: 0 2rpx 4rpx rgba(255, 68, 0, 0.08);
+}
+
+.status-active .status-text {
+  color: #FF4400 !important;
+  font-weight: 600 !important;
+}
+
+/* 已禁用状态样式 */
+.status-inactive {
+  background-color: #F9FAFB !important;
+  border-color: #E5E7EB !important;
+  opacity: 0.8;
+}
+
+.status-inactive .status-text {
+  color: #6B7280 !important;
+}
+
+.status-text {
+  font-size: 24rpx !important;
+  color: #666666 !important;
+  font-weight: 500 !important;
+}
+
+/* 开关按钮样式 */
+switch {
+  margin: 0;
+  transform: scale(0.9);
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .edit-form {
+    padding: 20rpx;
+  }
+  
+  .form-item {
+    padding: 20rpx;
+  }
+  
+  .uploader-area {
+    height: 200rpx;
+  }
+  
+  .order-control {
+    flex-direction: column;
+  }
+  
+  .order-btn {
+    width: 100%;
+  }
+  
+  .order-input {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .uploader-area {
+    height: 500rpx;
+  }
+  
+  .status-text-wrapper {
+    font-size: 22rpx;
+    padding: 10rpx 18rpx;
+  }
+}
+
+/* 超大屏幕优化 */
+@media (min-width: 1440px) {
+  .status-text-wrapper {
+    font-size: 20rpx;
+    padding: 12rpx 20rpx;
+    border-radius: 8rpx;
+  }
+}
+
+/* 触控设备优化 */
+@media (hover: none) and (pointer: coarse) {
+  .status-text-wrapper {
+    min-height: 60rpx;
+    min-width: 120rpx;
+    padding: 12rpx 20rpx;
+  }
+  
+  .status-text-wrapper:active {
+    transform: scale(0.95);
+  }
+}
+
+/* 高分辨率屏幕优化 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .status-text-wrapper {
+    border-width: 0.5px;
+  }
+}
+
+/* 暗色模式支持 */
+@media (prefers-color-scheme: dark) {
+  .status-text-wrapper {
+    background-color: #2A2A2A;
+    border-color: #4A4A4A;
+  }
+  
+  .status-active {
+    background-color: #3A1A00;
+    border-color: #FF6B35;
+  }
+  
+  .status-inactive {
+    background-color: #2D3748;
+    border-color: #4A5568;
+  }
+}

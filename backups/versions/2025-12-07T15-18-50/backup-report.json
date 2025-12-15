@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "timestamp": "2025-12-07T15-18-50",
+  "backupDir": "backups\\versions\\2025-12-07T15-18-50",
+  "summary": {
+    "totalFiles": 10,
+    "successfulBackups": 10,
+    "cloudFunctionsBackup": true,
+    "cloudFunctionsCount": 16
+  },
+  "files": [
+    {
+      "success": true,
+      "file": "cloudbaserc.json",
+      "type": "config",
+      "description": "云开发环境配置文件"
+    },
+    {
+      "success": true,
+      "file": "project.config.json",
+      "type": "config",
+      "description": "微信小程序项目配置文件"
+    },
+    {
+      "success": true,
+      "file": "app.json",
+      "type": "config",
+      "description": "小程序应用配置文件"
+    },
+    {
+      "success": true,
+      "file": "app.js",
+      "type": "code",
+      "description": "小程序入口文件"
+    },
+    {
+      "success": true,
+      "file": "config.js",
+      "type": "config",
+      "description": "云函数公共配置文件"
+    },
+    {
+      "success": true,
+      "file": "permissions.js",
+      "type": "code",
+      "description": "权限管理配置文件"
+    },
+    {
+      "success": true,
+      "file": "database.js",
+      "type": "code",
+      "description": "数据库管理封装文件"
+    },
+    {
+      "success": true,
+      "file": "deploy-report.json",
+      "type": "report",
+      "description": "云函数部署报告"
+    },
+    {
+      "success": true,
+      "file": "verification-report.json",
+      "type": "report",
+      "description": "云服务验证报告"
+    },
+    {
+      "success": true,
+      "file": "支付功能开发文档.md",
+      "type": "doc",
+      "description": "支付功能开发文档"
+    }
+  ],
+  "cloudFunctions": {
+    "success": true,
+    "functionsCount": 16
+  },
+  "versionInfo": {
+    "success": true
+  },
+  "manifest": {
+    "success": true
+  },
+  "history": {
+    "success": true,
+    "totalVersions": 1
+  },
+  "guide": {
+    "success": true
+  }
+}
